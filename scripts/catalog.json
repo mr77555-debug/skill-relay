@@ -1,0 +1,131 @@
+[
+  {
+    "name": "xlsx",
+    "purpose": "스프레드시트 편집 · Spreadsheets",
+    "tags": [
+      "엑셀",
+      "스프레드시트",
+      "xlsx",
+      "excel",
+      "csv",
+      "spreadsheet"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/xlsx/SKILL.md"
+  },
+  {
+    "name": "pdf",
+    "purpose": "PDF 처리 · PDF documents",
+    "tags": [
+      "pdf",
+      "피디에프"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md"
+  },
+  {
+    "name": "docx",
+    "purpose": "워드 문서 · Word documents",
+    "tags": [
+      "워드",
+      "docx",
+      "word"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md"
+  },
+  {
+    "name": "pptx",
+    "purpose": "발표 자료 · Presentations",
+    "tags": [
+      "ppt",
+      "pptx",
+      "powerpoint",
+      "슬라이드",
+      "발표자료",
+      "발표",
+      "프레젠테이션"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md"
+  },
+  {
+    "name": "skill-creator",
+    "purpose": "스킬 제작 · Skill authoring",
+    "tags": [
+      "스킬제작",
+      "스킬만들",
+      "skill-creator",
+      "create-skill"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md"
+  },
+  {
+    "name": "frontend-design",
+    "purpose": "웹 UI 디자인 · Frontend design",
+    "tags": [
+      "프론트엔드",
+      "웹디자인",
+      "랜딩페이지",
+      "frontend",
+      "landing"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+  },
+  {
+    "name": "mcp-builder",
+    "purpose": "MCP 서버 제작 · MCP servers",
+    "tags": [
+      "mcp"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md"
+  },
+  {
+    "name": "webapp-testing",
+    "purpose": "웹 앱 테스트 · Web testing",
+    "tags": [
+      "웹테스트",
+      "웹앱테스트",
+      "브라우저테스트",
+      "webapp"
+    ],
+    "url": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md"
+  },
+  {
+    "name": "gh-fix-ci",
+    "purpose": "CI 오류 분석 · GitHub Actions",
+    "tags": [
+      "ci",
+      "actions",
+      "빌드실패"
+    ],
+    "url": "https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/SKILL.md"
+  },
+  {
+    "name": "transcribe",
+    "purpose": "음성 전사 · Transcription",
+    "tags": [
+      "녹취",
+      "전사",
+      "transcribe",
+      "transcription"
+    ],
+    "url": "https://github.com/openai/skills/blob/main/skills/.curated/transcribe/SKILL.md"
+  },
+  {
+    "name": "notion-meeting-intelligence",
+    "purpose": "Notion 회의 준비 · Meeting prep",
+    "tags": [
+      "회의준비",
+      "미팅준비",
+      "meeting"
+    ],
+    "url": "https://github.com/openai/skills/blob/main/skills/.curated/notion-meeting-intelligence/SKILL.md"
+  },
+  {
+    "name": "playwright",
+    "purpose": "브라우저 자동화 · Browser automation",
+    "tags": [
+      "playwright",
+      "브라우저자동화",
+      "browser"
+    ],
+    "url": "https://github.com/openai/skills/blob/main/skills/.curated/playwright/SKILL.md"
+  }
+]
