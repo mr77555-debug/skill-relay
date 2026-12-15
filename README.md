@@ -2,6 +2,8 @@
 
 Find agent skills in Korean or English. Search 12 GitHub skill references locally with Node.js 20+. No install, network, telemetry or third-party dependencies are required for the CLI.
 
+[Download v0.3.0-beta.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download) · [Online ranking](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)
+
 ## Quick start
 
 Download and extract the [source ZIP](https://github.com/mr77555-debug/skill-relay/archive/refs/heads/main.zip). Open a terminal in the extracted folder and run the following commands.
@@ -73,3 +75,9 @@ node scripts/verify.mjs pdf "/path/to/downloaded/SKILL.md"
 ## Privacy and contributions
 
 Sharing events with a separate dashboard is optional and requires consent. Never include prompts, private paths or credentials. The local CLI sends nothing. For a catalog update, review the source and update the link, commit lock, hash, related phrases and positive and negative tests together.
+
+## v0.3 beta · optional online ranking
+
+Run `node scripts/online.mjs "엑셀 pdf"` only when you want online ranking. It requests the full community score list from https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/v1. The service receives normal network metadata. Search terms stay local. The command never submits feedback. Server scores can only reorder pinned local matches of the same kind. The review link contains public skill names in its fragment. Sign in to view personal results and explicitly record use or feedback. The ranking API and ZIP are public. Only signed-in users can save, change or remove their own feedback. If unavailable, the CLI returns local order. No access secret is distributed.
+
+Each signed-in account can record one current result per skill. The server retains a site-specific account hash, public skill name, rating or use-only flag and last update time until replaced or deleted. Use-only does not affect scores. Personal votes affect signed-in web results immediately. At five or more distinct rating accounts per skill, community score = (positive + 2) / (ratings + 4). Delete a record on the site to withdraw its contribution. Run `node online-test.mjs` to check client behavior with fixtures.
