@@ -1,12 +1,36 @@
 # Skill Relay
 
-Find agent skills in Korean or English. Search 12 GitHub skill references locally with Node.js 20+. No install, network, telemetry or third-party dependencies are required for the CLI.
+**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.3.0-beta.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download)**　·　[한국어 안내](#한국어-안내)
 
-[Download v0.3.0-beta.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download) · [Online ranking](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)
+Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in English or Korean to compare up to three candidates from 12 GitHub skills. See why each matched and inspect its source at a pinned commit.
+
+**한국어 스킬 추천** · 업무를 입력하면 관련 스킬과 추천 근거, 원본 링크를 보여줍니다. 브라우저에서 먼저 확인하고 오프라인 검색이 필요하면 ZIP을 받으세요.
+
+| Try a task · 업무 예시 | Candidate · 추천 후보 |
+| --- | --- |
+| `fix GitHub Actions CI` | `gh-fix-ci` |
+| `엑셀 PDF` | `xlsx`, `pdf` |
+| `회의 안건` | `notion-meeting-intelligence` |
+| `웹 자동화` | `playwright` |
+
+The browser demo includes related matches by default. Use `--broad` for the same search mode in the CLI. Ranking can change the order. Your task text stays on your device. The ZIP endpoint counts user-initiated requests by hour. Installation and usage are never reported automatically by Skill Relay.
+
+웹 체험은 연관 후보를 기본으로 포함합니다. 검색 문장은 기기에 남고 ZIP 다운로드 요청은 시간대별 건수만 집계합니다. 스킬 설치와 평가 제출은 사용자가 선택합니다.
+
+<details>
+<summary>Verify the beta ZIP · 다운로드 파일 확인</summary>
+
+SHA-256 for the linked beta ZIP only. The GitHub source archive has a different digest.
+
+```text
+bfc5be55c3c0cb4b03f5c50066d7dc1e243004a4ee66a61a519c9640a36313b8
+```
+
+</details>
 
 ## Quick start
 
-Download and extract the [source ZIP](https://github.com/mr77555-debug/skill-relay/archive/refs/heads/main.zip). Open a terminal in the extracted folder and run the following commands.
+Use Node.js 20+ for the local CLI. Extract the beta ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
 
 ```sh
 node scripts/relay.mjs "fix GitHub Actions CI"
@@ -80,4 +104,4 @@ Sharing events with a separate dashboard is optional and requires consent. Never
 
 Run `node scripts/online.mjs "엑셀 pdf"` only when you want online ranking. It requests the full community score list from https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/v1. The service receives normal network metadata. Search terms stay local. The command never submits feedback. Server scores can only reorder pinned local matches of the same kind. The review link contains public skill names in its fragment. Sign in to view personal results and explicitly record use or feedback. The ranking API and ZIP are public. Only signed-in users can save, change or remove their own feedback. If unavailable, the CLI returns local order. No access secret is distributed.
 
-Each signed-in account can record one current result per skill. The server retains a site-specific account hash, public skill name, rating or use-only flag and last update time until replaced or deleted. Use-only does not affect scores. Personal votes affect signed-in web results immediately. At five or more distinct rating accounts per skill, community score = (positive + 2) / (ratings + 4). Delete a record on the site to withdraw its contribution. Run `node online-test.mjs` to check client behavior with fixtures.
+Each signed-in account can record one current result per skill. The server retains a site-specific account hash, public skill name, rating or use-only flag and last update time until replaced or deleted. Use-only does not affect scores. Personal votes affect signed-in web results immediately. At five or more distinct rating accounts per skill, community score = (positive + 2) / (ratings + 4). Below that threshold, a recent skills.sh install count may add up to 0.01 to the default score of 0.5. This is a popularity signal. Delete a record on the site to withdraw its contribution. Run `node online-test.mjs` to check client behavior with fixtures.
