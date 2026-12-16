@@ -55,6 +55,13 @@ try{
  assert.equal((await plan()).sharing,'skipped')
  await grant('both')
  const before=calls.length
+ for(const query of ['README를 쉬운 영어로 다듬어줘','rewrite instructions in plain English']){
+  const result=await run('plan',query)
+  assert.deepEqual(result.plan.manualReferences.map(x=>x.name),['simple-english'])
+  assert.deepEqual(result.plan.items,[])
+  assert.equal(result.sharing,'skipped')
+  assert.equal(calls.length,before)
+ }
  for(const query of ['PDF 제외하고 쇼핑몰 결제 실패 안내 문구','카드 결제 실패 안내 문구','checkout failure message without PDF']){
   const result=await run('plan',query)
   assert.deepEqual(result.plan.manualReferences.map(r=>r.name),['ux-writing'])

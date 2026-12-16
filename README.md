@@ -53,7 +53,11 @@ Sharing is off by default. You can decline, customize or withdraw in chat. 기�
 
 [Search public candidates · 공개 스킬 검토 후보](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) · [Candidate API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates)
 
-The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) and v0.5.4 list four reviewed references outside the 12 ranked skills. The [online store example](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) now includes an optional checkout copy example. Try `node scripts/plan.mjs --en "checkout error messages"` in v0.5.4. Review the source before use. Additional templates and Figma access are outside the review.
+On the website and main branch, try **“Sales report in plain English”**. Alongside the three reporting steps, see [Simple English](https://github.com/aminblg/simpleenglish/blob/734fff77690391ec107790eb8faebf2af599d28d/skills/simple-english/SKILL.md) as a fifth optional reference. Only the basic writing guidance was reviewed. Extra scripts and agents are untested. [Try a fictional forecast](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/report).
+
+웹과 main에서 **“매출 보고서를 쉬운 영어로 작성”**을 검색하면 보고서 작업 순서와 별도로 쉬운 영어 작성 자료가 표시됩니다. [가상 매출 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report)에서 예상과 실제 수치를 구분하는 방법을 확인하세요. 이 추가 자료는 v0.5.4 ZIP에 포함되지 않습니다.
+
+The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) lists five reviewed references outside the 12 ranked skills. The v0.5.4 ZIP includes four reference links. The [online store example](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) now includes an optional checkout copy example. Try `node scripts/plan.mjs --en "checkout error messages"` in v0.5.4. Review the source before use. Additional templates and Figma access are outside the review.
 
 웹과 v0.5.4에서 ‘쇼핑몰 결제 오류 문구’ 또는 ‘빈 장바구니 안내 문구’를 검색하면 UX 문구 작성 자료를 확인할 수 있습니다. [쇼핑몰 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store)에서 선택 자료를 펼쳐 보세요. v0.5.3 ZIP에는 이 자료가 포함되지 않습니다.
 

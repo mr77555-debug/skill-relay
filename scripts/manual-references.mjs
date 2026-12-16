@@ -7,6 +7,15 @@ const license={name:'MIT',url:base+'LICENSE',sha256:'0e7ac423bf2c6e223b7c5b156f8
 const uxRepo='content-designer/ux-writing-skill'
 const uxRevision='98cacde4ba2dd10ed28df43a8d53eef1e321c539'
 const uxBase='https://github.com/'+uxRepo+'/blob/'+uxRevision+'/'
+const plainRepo='aminblg/simpleenglish'
+const plainRev='734fff77690391ec107790eb8faebf2af599d28d'
+const plainBase='https://github.com/'+plainRepo+'/blob/'+plainRev+'/'
+function wantsPlain(q){
+ if(/광고|마케팅|브랜드|홍보|회화|단어장|영어\s*(?:공부|학습)|\b(?:marketing|advertising|ad copy|branding|slogan|vocabulary|lessons?|wikipedia)\b/.test(q))return false
+ return /\bsimple-english\b/.test(q)||(
+  /(?:쉬운|간단한|평이한|알기\s*쉬운)\s*영어|영(?:어|문).{0,16}(?:쉽게|쉬운|간결하게)|\b(?:plain|simplified technical|simple|easy[ -]to[ -]read) english\b/.test(q)&&
+  /(?:문서|보고서|안내|가이드|매뉴얼|설명|문구|다듬|고쳐|재작성|풀어|바꿔|작성|번역|릴리스\s*노트)|\b(?:readme|docs?|documentation|reports?|guides?|instructions?|explain|rewrite|write|simplify|summarize|messages?|release notes|translate)\b/.test(q))
+}
 const copyIntent=/\b(?:ux[- ]writing|microcopy|(?:checkout|payment|cart|onboarding|empty state|sign[- ]?up|button|interface|ui) (?:(?:button|failure|failed|error|confirmation|success) ){0,2}(?:messages?|labels?|text|copy|wording))\b|(?:ux\s*라이팅|마이크로카피|(?:결제|구매|주문|가입|로그인|버튼|장바구니|빈\s*화면|온보딩|화면|ui)(?:\s*(?:오류|실패|완료|성공|버튼|안내|에러|확인|대기|취소)){0,3}\s*(?:문구|메시지|레이블|라벨|카피))/
 function wantsCopy(q){
  return copyIntent.test(q)&&!/(?:원인\s*(?:분석|확인|파악)|디버깅|버그\s*수정|\b(?:debug|troubleshoot|root cause)\b)/.test(q)
@@ -30,6 +39,12 @@ const entries=[
   warningKo:'현재 폴더에 Markdown 파일을 씁니다. 저장 위치와 기존 파일을 확인하고 외부 전달 전 내용을 검토하세요.',
   warningEn:'Writes Markdown in the working folder. Check for existing files and review the draft before sharing.',
   match:/\b(?:to-questionnaire|questionnaires?|stakeholder questions|interview questions)\b|질문지|설문지|인터뷰\s*질문|요구사항\s*질문/},
+ {name:'simple-english',sha256:'ba835a288aedefa620ac15699f46e1b1afb04224b5416abecf6a1ba058c58777',
+  ko:'영문 보고서와 사용 안내를 비전문가도 읽기 쉽게 다듬습니다. 숫자와 조건, 불확실한 표현은 원문과 대조하세요.',
+  en:'Rewrite English reports and instructions for non-specialists. Check numbers, conditions and uncertainty against the original.',
+  warningKo:'3.0.1의 기본 작성 지침만 검토했습니다. 추가 스크립트와 에이전트는 검증하지 않았습니다. 광고 문구나 표준 준수 판정에는 사용하지 마세요.',
+  warningEn:'Only the basic writing guidance in 3.0.1 was reviewed. Scripts and extra agents are untested. Avoid marketing copy and compliance decisions.',
+  match:{test:wantsPlain}},
  {name:'handoff',sha256:'b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05',
   ko:'현재 대화의 진행 상황과 다음 작업을 에이전트 인수인계 문서로 정리합니다.',
   en:'Summarize the current session for another agent to resume.',
@@ -38,7 +53,10 @@ const entries=[
   match:/\b(?:handoff|hand-off|session handover|agent handover|resume in a new chat)\b|(?:대화|채팅|에이전트|세션).{0,12}(?:인수인계|인계|넘기기|이어가기)|(?:인수인계|인계).{0,12}(?:채팅|세션|에이전트)/}
 ]
 export function references(){
- return entries.map(({match,...entry})=>entry.name==='ux-writing'?{
+ return entries.map(({match,...entry})=>entry.name==='simple-english'?{
+  ...entry,id:plainRepo+'/simple-english',revision:plainRev,url:plainBase+'skills/simple-english/SKILL.md',mode:'manual-reference',
+  license:{name:'MIT',url:plainBase+'LICENSE',sha256:'10b2f9435643bae609e4c1a7690131b2aeb6941e9d867e934bc80619935a6f8f'}
+ }:entry.name==='ux-writing'?{
   ...entry,id:uxRepo+'/ux-writing',revision:uxRevision,url:uxBase+'SKILL.md',mode:'manual-reference',
   license:{name:'MIT',url:uxBase+'LICENSE',sha256:'6f3b004f129a7de55824bef23ca8fdde66adda81c5055bb6f357a4b769186a3b'}
  }:{...entry,id:repo+'/'+entry.name,revision,license:{...license},
