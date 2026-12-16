@@ -70,6 +70,28 @@ for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
 
 ## Agent setup
 
+Choose one installation method to avoid duplicate skills. 중복 설치를 피하려면 아래 방법 중 하나만 선택하세요.
+
+### Codex plugin
+
+Requires Node.js 20+ and a Codex CLI with `codex plugin add`. Review the [marketplace](.agents/plugins/marketplace.json) and [plugin files](plugins/skill-relay) first. The first command registers a source in your Codex configuration. The second lists available plugins. Only the last command installs the skill.
+
+Node.js 20 이상과 `codex plugin add`를 지원하는 CLI에서 사용할 수 있습니다. 첫 명령은 Codex 설정에 이 저장소를 등록하고, 두 번째는 목록을 표시합니다. 설치하려면 마지막 명령을 실행하세요.
+
+```sh
+codex plugin marketplace add mr77555-debug/skill-relay
+codex plugin list --marketplace skill-relay-tools
+codex plugin add skill-relay@skill-relay-tools
+```
+
+Start a new session and ask Skill Relay to compare skills for a task, such as fixing GitHub Actions CI. 새 세션에서 “Skill Relay로 엑셀과 PDF 작업에 맞는 스킬을 비교해 줘”라고 요청해 보세요.
+
+**Remove · 제거**
+
+```sh
+codex plugin remove skill-relay@skill-relay-tools
+codex plugin marketplace remove skill-relay-tools
+```
 ### Claude Code plugin
 
 Use this route **or** the skills CLI below to avoid duplicate skills. In a trusted project, review [the marketplace](.claude-plugin/marketplace.json), [plugin manifest](.claude-plugin/plugin.json) and [skill](SKILL.md) before running these commands. The first registers this repository locally. The second installs Skill Relay for you in this project. Node.js 20+ is required for search.
