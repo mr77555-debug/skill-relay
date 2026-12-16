@@ -1,6 +1,10 @@
 # Skill Relay
 
-**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.3.0-beta.2](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=beta.2&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
+**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.4.0](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.0&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
+
+**0.4.0** · [Skill combinations and consent · 조합 추천과 동의](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect) · [CLI guide · 설치본 연동](CONNECT.md) · [Verify ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.0&verify=1)
+
+SHA-256 `ccbf5d51d84050f8e522c813c881b6419c3b6590312d88802bf975543f7eab91`
 
 Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in English or Korean to compare up to three candidates from 12 GitHub skills. See why each matched and inspect its source at a pinned commit.
 

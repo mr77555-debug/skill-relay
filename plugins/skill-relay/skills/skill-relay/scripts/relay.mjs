@@ -98,12 +98,21 @@ const related = {
     "automate a website"
   ]
 }
+function webDesignPhrase(q) {
+  if (/번역|맞춤법|채용|연봉|면접|디자인\s*(?:이\s*아닌|말고)|\b(?:translat\w*|salary|hiring|interview|instead of)\b/u.test(q)) return
+  const phrase = /웹\s*(?:ui|유아이|인터페이스)(?:를|을)?\s*디자인(?![어너])|\b(?:web[ -]+(?:ui|interface)[ -]+design|design (?:a |the )?web[ -]+(?:ui|interface))\b/u
+  return q.match(phrase)?.[0]
+}
 export function match(query, {broad=false}={}) {
   const q = query.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim()
   const words = new Set(q.split(/[^a-z0-9]+/))
   const compact = q.replaceAll(' ', '')
   return catalog.map(s => {
     const hits=s.tags.filter(t=>matches(t,q,compact,words))
+    if (s.name==='frontend-design') {
+      const phrase=webDesignPhrase(q)
+      if (phrase) hits.push(phrase)
+    }
     if (s.name==='pptx' && compact.includes('파워포인트')) hits.push('파워포인트')
     if (s.name==='docx' && /\bword processing\b/.test(q)) hits.push('word processing')
     if (s.name==='transcribe') {
