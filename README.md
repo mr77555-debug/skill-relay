@@ -279,6 +279,24 @@ for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
 
 `sha256` covers the pinned SKILL.md only. Review the full source and license before use. `popularityBonus` is an optional tie-breaker up to 0.01 from public skills.sh install counts. A missing or stale signal returns `null`. `researchAt` is Unix time in milliseconds or `null`. Popularity does not establish safety or task fit.
 
+## Check installed files
+
+[Check a folder locally](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install#check-install) · [내 기기에서 설치 폴더 검사](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install#check-install)
+
+Choose the Skill Relay folder containing `SKILL.md` and `scripts`. The checker compares SHA-256 for 14 required files in v0.5.9 and v0.5.8. It reads no sharing settings and does not run or upload the selected files. Extra files and live chat invocation are outside this check.
+
+If your browser cannot select folders, review and save [check-install.mjs](check-install.mjs) separately. Use Node.js 20+ to run the trusted checker from its own folder. Replace the placeholder with your installation path.
+
+```sh
+node check-install.mjs "<skill-relay-folder>"
+```
+
+- `version` identifies a matching release. `lineEndings` lists files that match only after CRLF conversion.
+- `mixed` flags inconsistent release files. `problems` identifies missing, unreadable or modified files. A checkout of a newer main branch may differ intentionally.
+- If the release is unknown, compare the source before running it. Extract a fresh copy separately and preserve the old folder. After verifying a trusted copy, see [chat settings](CHAT.md) to check the current agent's choice.
+
+브라우저에서 폴더 선택이 안 되면 위 검사기를 별도로 저장해 실행하세요. 설치본의 필수 파일 14개만 비교하며 설정을 읽거나 파일을 전송하지 않습니다. 줄바꿈 차이는 따로 표시합니다. 버전이 섞였거나 파일이 다르면 실행 전에 소스를 대조하고, 기존 폴더는 보존한 채 새 폴더에 압축을 푸세요. 실제 앱의 채팅 연결 여부는 별도로 확인해야 합니다.
+
 ## Agent setup
 
 **Windows CLI checks · 2026-12-16**
