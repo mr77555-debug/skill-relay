@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skill-relay",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Find GitHub skills for a task, plan a workflow and check for overlap in English or Korean. Offline search requires Node.js 20+.",
   "extensions": {
     "com.openai": {

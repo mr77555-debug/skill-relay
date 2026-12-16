@@ -4,7 +4,7 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 하려는 업무를 설명하면 관련 GitHub 스킬과 작업 순서를 추천합니다. 설치된 스킬의 기능 중복과 비용도 기기에서 확인할 수 있습니다.
 
-**[Download ZIP · v0.5.4 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
+**[Download ZIP · v0.5.5 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.5&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.5&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
 
 [Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
 
@@ -30,7 +30,8 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 | Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
 | --- | --- | --- |
-| [v0.5.4 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&src=readme) | Checkout copy and testing, bilingual starter · 결제 문구와 기능 테스트 구분 및 시작 예시 · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&verify=1) |
+| [v0.5.5 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.5&src=readme) | Reviewed reading suggestions · 업무별 참고 자료 추천 및 쉬운 영어 작성 · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.5&verify=1) |
+| [v0.5.4 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&src=readme) | Checkout copy and testing, bilingual starter · 결제 문구와 기능 테스트 구분 및 시작 예시 · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.4/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&verify=1) |
 | [v0.5.3 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.3&src=readme) | One-time sharing notice and alternative skill pairs · 첫 채팅 공유 선택과 대체 조합 · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.3/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.3&verify=1) |
 | [v0.5.2 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.2&src=readme) | Korean and English exclusions in goal plans · 추천 단계 제외 개선 · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.2/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.2&verify=1) |
 | [v0.5.1 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme) | Goal packages, local audits, manual references and opt-in discovery · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.1/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) |
@@ -39,6 +40,7 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 Sharing is off by default. You can decline, customize or withdraw in chat. 기존 웹 공유 기록은 [웹에서 별도 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
 
+- v0.5.5 · 40,087 bytes · `5fc98c954b5454d8a55f607c207bf6bf0d6d4b2fbb614d7632958ae7b0bac6f2`
 - v0.5.4 · 37,713 bytes · `43b109c8db55cbe105db811cb53ee4cf57a761ac71e4b05ba3c9b9e1c7aeaeae`
 - v0.5.3 · 35,885 bytes · `2b595d3072b6199c405e5ae60774e5754926dfd1a100a65e86b1e8e764294219`
 - v0.5.2 · 34,453 bytes · `240f9a6919613f51a743d5e45b9b32feed5d4d9198e355ea2849c7d20c959067`
@@ -57,15 +59,15 @@ The [package API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/pac
 
 업무별 패키지 화면에서는 검토한 공개 원문과 일치하고 해당 업무에 적합한 자료 중 성공 보고가 모인 자료를 최대 2개까지 추가로 제안합니다. 같은 업무 분류에서 실패 보고가 없는 성공 키가 5개 이상이고 실패 키보다 많아야 합니다. 선택은 기본 해제이며, 자료의 공개 여부와 실제 사용 보고를 구분합니다. 공유 철회 후에는 남은 기록으로 다시 계산합니다.
 
-The main branch also recognizes the reviewed root-level `ux-writing` source when reporting confirmed use with consent. The v0.5.4 ZIP only recognizes sources in named subdirectories.
+The v0.5.5 ZIP also recognizes the reviewed root-level `ux-writing` source when reporting confirmed use with consent. The v0.5.4 ZIP only recognizes sources in named subdirectories.
 
 On the website and main branch, try **“Sales report in plain English”**. Alongside the three reporting steps, see [Simple English](https://github.com/aminblg/simpleenglish/blob/734fff77690391ec107790eb8faebf2af599d28d/skills/simple-english/SKILL.md) as a fifth optional reference. Only the basic writing guidance was reviewed. Extra scripts and agents are untested. [Try a fictional forecast](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/report).
 
-웹과 main에서 **“매출 보고서를 쉬운 영어로 작성”**을 검색하면 보고서 작업 순서와 별도로 쉬운 영어 작성 자료가 표시됩니다. [가상 매출 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report)에서 예상과 실제 수치를 구분하는 방법을 확인하세요. 이 추가 자료는 v0.5.4 ZIP에 포함되지 않습니다.
+웹과 main에서 **“매출 보고서를 쉬운 영어로 작성”**을 검색하면 보고서 작업 순서와 별도로 쉬운 영어 작성 자료가 표시됩니다. [가상 매출 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report)에서 예상과 실제 수치를 구분하는 방법을 확인하세요. v0.5.5 ZIP에서 이 자료의 링크를 제공합니다.
 
-The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) lists five reviewed references outside the 12 ranked skills. The v0.5.4 ZIP includes four reference links. The [online store example](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) now includes an optional checkout copy example. Try `node scripts/plan.mjs --en "checkout error messages"` in v0.5.4. Review the source before use. Additional templates and Figma access are outside the review.
+The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) lists five reviewed references outside the 12 ranked skills. The v0.5.5 ZIP includes five reference links. The [online store example](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) now includes an optional checkout copy example. Try `node scripts/plan.mjs --en "checkout error messages"` in v0.5.5. Review the source before use. Additional templates and Figma access are outside the review.
 
-웹과 v0.5.4에서 ‘쇼핑몰 결제 오류 문구’ 또는 ‘빈 장바구니 안내 문구’를 검색하면 UX 문구 작성 자료를 확인할 수 있습니다. [쇼핑몰 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store)에서 선택 자료를 펼쳐 보세요. v0.5.3 ZIP에는 이 자료가 포함되지 않습니다.
+웹과 v0.5.5에서 ‘쇼핑몰 결제 오류 문구’ 또는 ‘빈 장바구니 안내 문구’를 검색하면 UX 문구 작성 자료를 확인할 수 있습니다. [쇼핑몰 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store)에서 선택 자료를 펼쳐 보세요. v0.5.3 ZIP에는 이 자료가 포함되지 않습니다.
 
 The v0.5.3 planner links to three references. Try `node scripts/plan.mjs "stress-test my plan"` for a planning interview that asks subagents to check facts using files or tools. Review permissions before invoking it. To reproduce the release ZIP, build from the v0.5.3 tag.
 
@@ -79,7 +81,7 @@ Search public project lockfiles by skill or repository. Where available, check t
 
 ## Goal packages · 목표를 스킬 조합으로
 
-On the main branch, compare a local plan with public usage evidence. The optional command fetches the full [package API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/packages). Your query stays local. It does not submit usage or change sharing preferences.
+In v0.5.5, compare a local plan with public usage evidence. The optional command fetches the full [package API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/packages). Your query stays local. It does not submit usage or change sharing preferences.
 
 ```sh
 node scripts/connect.mjs package --en "start an online store"
@@ -87,9 +89,9 @@ node scripts/connect.mjs package "재고 관리 PDF 없이"
 node scripts/connect.mjs package "매출 보고서"
 ```
 
-The web app and GitHub main can suggest optional reading when at least five distinct sharing keys report success for a related task and successful keys outnumber failures. The reviewed revision and both content and license hashes must match the local catalog. Restricted requests skip these suggestions. The v0.5.4 ZIP lacks this feature.
+The web app and GitHub main can suggest optional reading when at least five distinct sharing keys report success for a related task and successful keys outnumber failures. The reviewed revision and both content and license hashes must match the local catalog. Restricted requests skip these suggestions. Available in ZIP v0.5.5.
 
-웹과 GitHub main은 관련 업무에서 성공을 보고한 공유 키가 5개 이상이고 실패보다 많을 때 검토한 참고 자료를 별도로 제안할 수 있습니다. 성공과 실패를 모두 보고한 키는 성공 수에서 뺍니다. 제외 조건이 있으면 추가 자료를 제안하지 않습니다. 자동 설치는 없으며 v0.5.4 ZIP에는 이 기능이 없습니다.
+웹과 GitHub main은 관련 업무에서 성공을 보고한 공유 키가 5개 이상이고 실패보다 많을 때 검토한 참고 자료를 별도로 제안할 수 있습니다. 성공과 실패를 모두 보고한 키는 성공 수에서 뺍니다. 제외 조건이 있으면 추가 자료를 제안하지 않습니다. 자동 설치는 없으며 v0.5.5 ZIP에서도 사용할 수 있습니다.
 
 웹과 v0.5.3에서는 1위 조합에 제외한 스킬이 있으면 남은 단계에서 다음 조합을 찾습니다. 웹 계정 5개 이상이 해당 업무에서 함께 사용한 조합을 우선합니다. 이 근거가 없으면 서로 다른 공유 키 5개 이상에서 함께 사용한 조합을 따로 표시합니다. 공유 키는 사용자 수를 뜻하지 않으며 원래 업무나 성공 여부는 알 수 없습니다. 자료가 부족하거나 연결이 끊기면 기존 로컬 계획을 유지합니다.
 
@@ -277,9 +279,9 @@ copilot plugin marketplace remove skill-relay-tools
 
 ### Skills CLI
 
-Review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. Use Node.js 22.20+ and npm. Choose one source. The website offers the pinned v0.5.4 ZIP. GitHub offers the current main branch. Commands with `--list` preview the files without installing Skill Relay. Installation commands may skip interactive prompts in automated environments.
+Review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. Use Node.js 22.20+ and npm. Choose one source. The website offers the pinned v0.5.5 ZIP. GitHub offers the current main branch. Commands with `--list` preview the files without installing Skill Relay. Installation commands may skip interactive prompts in automated environments.
 
-먼저 위 파일을 검토하고 Node.js 22.20 이상과 npm 환경에서 배포 경로 하나를 선택하세요. 사이트는 v0.5.4 ZIP을, GitHub는 main의 최신 코드를 제공합니다. `--list`로 목록만 확인할 수 있습니다. 자동화 환경에서 설치 명령은 별도 확인 없이 진행될 수 있습니다.
+먼저 위 파일을 검토하고 Node.js 22.20 이상과 npm 환경에서 배포 경로 하나를 선택하세요. 사이트는 v0.5.5 ZIP을, GitHub는 main의 최신 코드를 제공합니다. `--list`로 목록만 확인할 수 있습니다. 자동화 환경에서 설치 명령은 별도 확인 없이 진행될 수 있습니다.
 
 The third-party [skills CLI](https://github.com/vercel-labs/skills) has its own telemetry. To opt out, set `DISABLE_TELEMETRY=1` before either command. 외부 도구의 통계 전송을 원하지 않으면 실행 전에 해당 환경 변수를 설정하거나 ZIP을 사용하세요.
 
@@ -313,7 +315,7 @@ npx skills@1.11.0 add mr77555-debug/skill-relay --skill skill-relay
 
 ## Quick start
 
-Use Node.js 20+ for the local CLI. Extract the v0.5.4 ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
+Use Node.js 20+ for the local CLI. Extract the v0.5.5 ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
 
 ```sh
 node scripts/relay.mjs "fix GitHub Actions CI"

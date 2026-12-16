@@ -1,4 +1,4 @@
-# Skill Relay 0.5.4
+# Skill Relay 0.5.5
 
 ## 빠른 시작
 
@@ -38,3 +38,9 @@ node scripts/plan.mjs --en "agent handoff"
 For agent integration, preview the destination with the command above. Choose codex, claude or copilot. If the destination is available, copy SKILL.md, LICENSE and the complete scripts folder into it. Ask a compatible agent to use Skill Relay to plan an online store. The archive links to third-party skills. It never installs them.
 
 Sharing is optional. Ask for “Skill Relay sharing settings” to reopen the first-run choices. Prior 0.4.2 consent does not enable expanded reports. See [chat preferences and withdrawal](CHAT.md) before opting in. Only supported agent workflows can report observed use. The standalone planner never sends your queries. For aggregate pair suggestions, explicitly request public data with `node scripts/connect.mjs package --en "start an online store"`. See [local audit](AUDIT.md) to compare costs and overlaps.
+
+## 선택 사항 · Optional online suggestions
+
+오프라인에서 `node scripts/plan.mjs "매출 보고서를 쉬운 영어로 작성"`을 실행하면 쉬운 영어 작성 자료를 확인할 수 있습니다. 온라인 추천을 원하면 `node scripts/connect.mjs package "매출 보고서"`를 사용하세요. 공개 집계만 가져오며 검색어와 사용 기록을 보내지 않습니다. 근거가 부족하면 로컬 계획을 유지합니다.
+
+Try `node scripts/plan.mjs --en "sales report in plain English"` offline. To check public evidence, run `node scripts/connect.mjs package --en "sales report"`. Queries stay local. Optional references are links for review. Nothing is installed automatically.
