@@ -245,6 +245,14 @@ The browser demo includes related matches by default. Use `--broad` for the same
 
 웹 체험은 연관 후보를 기본으로 포함합니다. 검색 문장은 기기에 남고 ZIP 요청은 시간대와 링크 종류별로 집계하며, 미분류 요청은 ZIP 버전별로도 구분합니다. 스킬 설치와 평가 제출은 사용자가 선택합니다.
 
+## Agent guide · 에이전트용 공개 자료
+
+[Read the guide](llms.txt) · [Live index](https://skill-relay-online-v03.kisikisi89.chatgpt.site/llms.txt) · [English examples](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages) · [한국어 업무 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages)
+
+For a task like launching an online store and managing inventory, fetch the public package list and inspect the combined workflow locally. Keep private messages out of URLs. Check candidate sources before recommending them and ask before installing anything.
+
+쇼핑몰 개설과 재고 관리를 함께 요청하면 공개 패키지 목록의 복합 업무 항목에서 공통 단계를 확인할 수 있습니다. 대화 내용은 URL에 넣지 마세요. 검토 대기 후보의 출처를 먼저 확인하고 설치 전에는 사용자에게 물어보세요.
+
 ## Combined workflow API · 복합 업무 추천 API
 
 Fetch [all workflow templates](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/packages) once. Choose the two goals locally. The same request works for every combination, so the agent can keep the conversation and selected goals on the device.
