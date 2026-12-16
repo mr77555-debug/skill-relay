@@ -1,6 +1,7 @@
 import {catalog} from './verify.mjs'
 import {site} from './online.mjs'
 import {match} from './relay.mjs'
+import {recommendPlan} from './plan.mjs'
 import {lstatSync} from 'node:fs'
 import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -34,12 +35,44 @@ export async function suggest(task,query,request=fetch){
  }catch{}
  return {mode:'local',local}
 }
+const categories={
+ inventory:['documents','automation'],store:['design','development','automation','documents'],
+ site:['design','development','automation'],pitch:['documents'],report:['documents'],
+ meeting:['meetings'],agent:['development','automation']
+}
+export async function suggestPackage(query,en=false,request=fetch){
+ const plan=recommendPlan(query,en)
+ const fallback={plan,mode:'local',pair:null}
+ if(plan.unsupported||plan.items.length<2||!Object.hasOwn(categories,plan.id))return fallback
+ const allowed=plan.items.map(x=>x.name)
+ try{
+  const r=await request(site+'/api/packages',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000)})
+  if(!r.ok)return fallback
+  const d=await r.json()
+  if(d.version!==1||d.threshold!==5)return fallback
+  for(const mode of ['account','chat']){
+   const chat=mode==='chat'
+   const row=(chat?d.chatPairs:d.community)?.[plan.id]
+   if(!row||(chat?d.chatThreshold!==5||row.task!=='other':!categories[plan.id].includes(row.task)))continue
+   const {skills,score}=row
+   if(!Array.isArray(skills)||skills.length!==2||new Set(skills).size!==2||
+    !skills.every(n=>allowed.includes(n))||!Number.isFinite(score)||score<0||score>1)continue
+   return {plan,mode,pair:{skills:allowed.filter(n=>skills.includes(n)),score,threshold:5,
+    unit:chat?'sharing keys':'accounts',task:chat?null:row.task}}
+  }
+ }catch{}
+ return fallback
+}
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const [cmd,...args]=process.argv.slice(2)
  try{
-  if(cmd==='inventory'&&args.length===1)console.log(JSON.stringify(inventory(args[0])))
+  if(cmd==='package'&&args.length){
+   const en=args[0]==='--en'
+   console.log(JSON.stringify(await suggestPackage(args.slice(Number(en)).join(' '),en),null,2))
+  }
+  else if(cmd==='inventory'&&args.length===1)console.log(JSON.stringify(inventory(args[0])))
   else if(cmd==='preview')console.log(preview(args))
   else if(cmd==='recommend'&&args.length>=2)console.log(JSON.stringify(await suggest(args[0],args.slice(1).join(' '))))
-  else console.log('inventory <skills-directory> (local only)\npreview codex documents used xlsx pdf (local only)\nReview and submit one record at '+site+'/connect\nrecommend documents "Excel" (downloads public rankings, query stays local)')
+  else console.log('package --en "start an online store" (public package rankings only)\ninventory <skills-directory> (local only)\npreview codex documents used xlsx pdf (local only)\nReview and submit one record at '+site+'/connect\nrecommend documents "Excel" (downloads public rankings, query stays local)')
  }catch{console.error('Check arguments and local folder. No observation was sent.');process.exitCode=1}
 }
