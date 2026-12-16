@@ -266,13 +266,29 @@ copilot plugin marketplace remove skill-relay-tools
 
 ### Skills CLI
 
-To use Skill Relay from an agent, review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. With Node.js 22.20+ and npm, the first command fetches the repository and lists available skills without installing them. The second starts interactive setup. Choose your agent and project before confirming.
+Review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. Use Node.js 22.20+ and npm. Choose one source. The website offers the pinned v0.5.4 ZIP. GitHub offers the current main branch. Commands with `--list` preview the files without installing Skill Relay. Installation commands may skip interactive prompts in automated environments.
 
-에이전트에서 사용하려면 먼저 위 파일을 검토하세요. Node.js 22.20 이상과 npm 환경에서 첫 명령은 저장소를 가져와 목록만 보여줍니다. 설치를 원할 때만 두 번째 명령을 실행하고 대상 에이전트와 프로젝트를 확인하세요.
+먼저 위 파일을 검토하고 Node.js 22.20 이상과 npm 환경에서 배포 경로 하나를 선택하세요. 사이트는 v0.5.4 ZIP을, GitHub는 main의 최신 코드를 제공합니다. `--list`로 목록만 확인할 수 있습니다. 자동화 환경에서 설치 명령은 별도 확인 없이 진행될 수 있습니다.
 
 The third-party [skills CLI](https://github.com/vercel-labs/skills) has its own telemetry. To opt out, set `DISABLE_TELEMETRY=1` before either command. 외부 도구의 통계 전송을 원하지 않으면 실행 전에 해당 환경 변수를 설정하거나 ZIP을 사용하세요.
 
-**Preview · 목록 확인**
+**Website · 사이트에서 목록 확인**
+
+The [discovery index](https://skill-relay-online-v03.kisikisi89.chatgpt.site/.well-known/agent-skills/index.json) lists one archive and its SHA-256 digest. The CLI fetches the archive even for previews. These requests are excluded from the website download counter.
+
+목록 확인 시에도 CLI가 ZIP을 가져옵니다. 이 경로의 요청은 사이트 다운로드 수에 포함하지 않습니다.
+
+```sh
+npx skills@1.11.0 add https://skill-relay-online-v03.kisikisi89.chatgpt.site --list
+```
+
+**Website install · 사이트에서 선택 설치**
+
+```sh
+npx skills@1.11.0 add https://skill-relay-online-v03.kisikisi89.chatgpt.site --skill skill-relay
+```
+
+**GitHub preview · 저장소 목록 확인**
 
 ```sh
 npx skills@1.11.0 add mr77555-debug/skill-relay --list
