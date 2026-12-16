@@ -93,7 +93,7 @@ const finished=[
  ko:new RegExp('(?:'+ko+')(?: ?제작)?(?:은|는|을|를|도)? *(?:이미 *|벌써 *)?(?:(?:완료했|완료됐|완성했|끝냈|끝났|만들었|해 ?놨|해 ?뒀|했)(?:어요?|고|는데|습니다|다|음|죠)|완료됨|완료되었습니다|완료(?! *(?:예정|목표|요청|전|후|못|안|필요|해야|부탁|가능|여부)))(?=$|[ .,!?])(?! *[?？])','g'),
  en:new RegExp("\\b(?:already (?:have|made|created|finished|completed|built) (?:an? |the |my |our )?(?:"+en+")|(?:"+en+") (?:is|are) (?:already )?(?:done|finished|complete|ready))\\b(?![ ?]*\\?| (?:template|example|draft|idea|for review)\\b)",'g')
 }))
-function workflowStatus(scope,excluded){
+function workflowStatus(scope,excluded,record){
  let q=scope.replace(/(?:회의 ?)?녹음(?: ?파일| ?자료| ?본)?(?:은|는|이|가|도)? *없(?:습니다|어요|어|고|음|는데|다|는|$)|\b(?:(?:don['’]t|do not) have |there (?:isn['’]t|is not) |no )(?:a |any |the )?(?:meeting )?(?:audio|recordings?)\b(?! (?:device|equipment|software|issues?)\b)/g,()=>{
   excluded.add('transcribe')
   return ' '
@@ -104,33 +104,105 @@ function workflowStatus(scope,excluded){
  }
  if(/다시|수정|고쳐|검토|보완|개선|끝낸 게 아니|(?:아직|완료) ?안|완료하지|\b(?:not|never|don['’]t|haven['’]t|hasn['’]t|redo|revisit|update|review|improve|revise|edit|fix|redesign|rework|check|audit|unfinished|incomplete)\b/.test(q))return q
  for(const {id,ko,en} of finished){
-  const omit=()=>{excluded.add(id);return ' '}
+  const omit=phrase=>{record(id,phrase);excluded.add(id);return ' '}
   q=q.replace(ko,omit).replace(en,omit)
  }
  return q
 }
-export function constraints(scope){
+export function constraints(scope,record=(_id,_phrase)=>{}){
  const excluded=new Set()
  let ambiguousList=false
- const query=workflowStatus(scope,excluded).replace(negative,(phrase,offset)=>{
+ const query=workflowStatus(scope,excluded,record).replace(negative,(phrase,offset)=>{
   const prefix=/^(?:without|excluding|exclude|skip|omit|no) /.test(phrase)
   if(prefix ? /^\s*(?:,|\/|&|\band\b|\bor\b)/.test(scope.slice(offset+phrase.length))
             : /(?:,|\/|&|와|과|하고|및|또는)\s*$/.test(scope.slice(0,offset)))ambiguousList=true
   for(const term of phrase.match(new RegExp(token,'g'))??[]){
    const label=labels.find(x=>x.rx.test(term))
-   if(label)excluded.add(label.id)
+   if(label){record(label.id,term);excluded.add(label.id)}
   }
   return ' '
  })
  return {excluded,q:query.trim(),ambiguousList}
 }
+
+// Compose exactly two named workflows. The link carries only known workflow IDs.
+export function resolveWorkflow(id,list,en=false){
+ if(typeof id!=="string")return null
+ const presets=definitions(list,en)
+ const single=presets.find(x=>x.id===id)
+ if(single)return single
+ const pair=/^joint-([a-z]+)-([a-z]+)(?:-([a-f]{1,3}))?$/.exec(id)
+ if(!pair||pair[1]===pair[2])return null
+ const parts=pair.slice(1,3).map(k=>presets.find(x=>x.id===k))
+ if(!parts[0]||!parts[1])return null
+ const items=[]
+ const skip=pair[3]||''
+ if(skip!==[...new Set(skip)].sort().join(''))return null
+ const omitted=new Set()
+ for(const [n,part] of parts.entries())for(const [i,item] of part.items.entries()){
+  if(skip.includes('abcdef'[n*3+i])){
+   if(omitted.has(item.name))return null
+   omitted.add(item.name)
+   if(!parts[1-n].items.some(other=>other.name===item.name&&other.step!==item.step))return null
+   continue
+  }
+  const optional=part.id==='inventory'&&i>0
+  const same=items.find(x=>x.name===item.name)
+  if(!same)items.push({...item,optional})
+  else{
+   same.optional=same.optional&&optional
+   if(same.step!==item.step){
+    same.step+=' + '+item.step
+    same.instruction+=' '+item.instruction
+   }
+  }
+ }
+ items.sort((a,b)=>Number(a.optional)-Number(b.optional))
+ return {id,title:parts.map(x=>x.title).join(' + '),limit:parts.map(x=>x.limit).join(' '),items}
+}
+// An omitted deliverable can share a skill with work that is still needed.
+// Encode only its fixed position in the pair, never the original wording.
+function remainingRoles(joint,omissions,excluded){
+ const ids=joint.split('-').slice(1)
+ const steps=ids.flatMap(id=>goals.find(g=>g[0]===id)[4].map(k=>roles[k]))
+ const skip=[]
+ for(const [name,phrases] of omissions){
+  const same=steps.filter(r=>r[0]===name)
+  if(same.length!==2||same[0]===same[1])continue
+  const matches=phrases.map(phrase=>{
+   const text=phrase.replaceAll(' ','')
+   return same.find(r=>[r[1],r[2].toLowerCase()].some(label=>text.includes(label.replaceAll(' ',''))))
+  })
+  if(!matches[0]||!matches.every(r=>r===matches[0]))continue
+  excluded.delete(name)
+  skip.push('abcdef'[steps.indexOf(matches[0])])
+ }
+ return skip.length?joint+'-'+skip.sort().join(''):joint
+}
+function joinedGoal(q){
+ if(/또는|아니면|말고|빼고|하지 ?마|필요 ?없|대신|제외|없이|\b(?:or|instead|not|without|skip|exclude|except|no)\b/.test(q))return null
+ const matches=goals.filter(r=>r[3].test(q))
+ if(matches.length!==2)return null
+ const clauses=q.split(/그리고|이어서|그다음|다음으로|하고|만들고|열고|및|[+&]|[와과](?=\s)|\b(?:and|then|also|plus)\b/)
+ const order=[]
+ for(const clause of clauses){
+  const hits=matches.filter(r=>r[3].test(clause))
+  if(hits.length>1)return null
+  if(hits.length&&!order.includes(hits[0][0]))order.push(hits[0][0])
+ }
+ return order.length===2?'joint-'+order.join('-'):null
+}
 export function planGoal(input,list,match,en=false,broad=true){
  const text=context(input)
  const scope=text.split(/말고|대신|아니라/).pop().trim()
- const {q,excluded}=constraints(scope)
+ const omissions=new Map()
+ const {q,excluded}=constraints(scope,(id,phrase)=>{
+  if(!omissions.has(id))omissions.set(id,[])
+  omissions.get(id).push(phrase)
+ })
  if((!q&&!excluded.size)||/번역|맞춤법|단어 뜻|쇼핑몰에서.{0,10}(?:구매|환불|사고|사려)|\b(?:translate|spelling|definition|buy from)\b/.test(q))return null
  const rule=goals.find(r=>r[3].test(q))||goals.find(r=>scope!==text&&r[3].test(constraints(text).q)&&!new RegExp('(?:재고|쇼핑몰|회의|홈페이지)\\s*(?:말고|대신)').test(text))
- const id=rule?.[0]||'custom'
+ const primary=rule?.[0]||'custom'
  const seen=new Set(Object.entries(cues).filter(([,rx])=>rx.test(q)).map(([n])=>n))
  const hits=match(q,{broad})
  for(const h of hits)if(h.kind==='keyword'||!rule)seen.add(h.name)
@@ -140,12 +212,15 @@ export function planGoal(input,list,match,en=false,broad=true){
  const narrow=/(?:(?<![했됐냈났있없하]지)만(?:\s|$|해|하|정리|필요|원해)|만으로|only\b)/.test(q.replace(/나머지만|\bonly (?:(?:need|want|show me) )?(?:the )?remaining (?:steps|tasks)\b/g,' '))
  const launch=/시작|창업|오픈|런칭|출시|구축|전반|패키지|launch|start|set up/.test(q)
  const blocked=/세금|세무|사업자\s*등록|광고\s*집행|결제\s*연동|상표권|payment integration|run ads|tax filing/.test(q)
- const preset=definitions(list,en).find(g=>g.id===id)
+ const joint=rule&&!blocked&&!narrow&&joinedGoal(q)
+ const id=joint?remainingRoles(joint,omissions,excluded):primary
+ const preset=resolveWorkflow(id,list,en)
  const items=[]
  const add=(x,optional=false)=>{if(!excluded.has(x.name)&&!items.some(y=>y.name===x.name))items.push({...x,optional})}
  if(preset){
   for(const [i,x] of preset.items.entries()){
-   if(seen.has(x.name)||(id==='inventory'&&i===0&&narrow&&!seen.size&&!blocked&&/재\s*고|수불|입출고|inventory/.test(q)))add(x)
+   if(joint)add(x,x.optional&&!seen.has(x.name))
+   else if(seen.has(x.name)||(id==='inventory'&&i===0&&narrow&&!seen.size&&!blocked&&/재\s*고|수불|입출고|inventory/.test(q)))add(x)
    else if(!blocked&&!narrow&&(!seen.size||launch||(id==='inventory'&&i===0)))add(x,id==='inventory'&&i>0)
   }
  }

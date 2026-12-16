@@ -1,5 +1,5 @@
 import {searchReferences,catalogQuery} from './manual-references.mjs'
-import {planGoal,context,definitions} from './packages.mjs'
+import {planGoal,context,resolveWorkflow} from './packages.mjs'
 import {match} from './relay.mjs'
 import {catalog} from './verify.mjs'
 import {pathToFileURL} from 'node:url'
@@ -15,7 +15,7 @@ export function recommendPlan(input,en=false){
 // A link describes catalog steps only. It never carries task text or external URLs.
 export function planLink(plan,en=false){
  if(!plan||!Array.isArray(plan.items)||!plan.items.length||plan.items.length>6)return null
- if(!definitions(catalog).some(p=>p.id===plan.id)&&plan.id!=='custom')return null
+ if(!resolveWorkflow(plan.id,catalog)&&plan.id!=='custom')return null
  const seen=new Set()
  const steps=[]
  for(const item of plan.items){

@@ -37,6 +37,19 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 ## Compare workflows · 업무별 구성 비교
 
+### Two goals in one plan · 두 업무를 한 번에
+
+[Open a store and inventory plan](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=joint-store-inventory:xlsx,frontend-design,webapp-testing,pdf~,docx~) · [쇼핑몰과 재고 관리 예시 열기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=joint-store-inventory:xlsx,frontend-design,webapp-testing,pdf~,docx~)
+
+Try this on the web or from GitHub main. The v0.5.7 ZIP handles one preset at a time. Connect two of the seven workflows with “and”. Shared skills appear once with both instructions. If the product catalog is finished, the inventory ledger still needs `xlsx`. To skip both, say “without Excel”.
+
+웹이나 GitHub main에서 두 업무를 함께 입력하세요. v0.5.7 ZIP은 한 번에 한 가지 기본 업무를 처리합니다. 쇼핑몰과 재고 관리를 함께 요청하면 상품 관리표와 수불표를 엑셀 한 단계로 묶습니다. 상품 관리표만 끝냈다면 수불표가 남습니다. 두 작업 모두 빼려면 “엑셀 제외”라고 입력하세요.
+
+```sh
+node scripts/plan.mjs --link "쇼핑몰 시작과 재고 관리 상품 관리표는 이미 만들었어"
+node scripts/plan.mjs --en --link "launch an online store and manage inventory without product catalog"
+```
+
 **Continue a task · 이어서 하기** (web and v0.5.7)
 
 Try `start an online store. I already have a product page` to keep the catalog and checkout tests. To revisit an existing page, say `review my product page` in the same request. The planner recognizes common phrases and can miss context. Check the steps before use.
