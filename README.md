@@ -133,6 +133,10 @@ Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in En
 
 **Share a workflow** · Try [a two-step store plan](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=store:xlsx,frontend-design) with checkout testing left out. Select **Copy plan link** to share up to six steps in order. It includes the workflow category, skill IDs and option flags. Recipients can switch languages and copy a prompt. Your original chat stays on your device.
 
+**Add references** · [Preview a sales report with a plain English guide](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan2=report:xlsx,docx:simple-english~734fff77690391ec107790eb8faebf2af599d28d~ba835a288aedefa620ac15699f46e1b1afb04224b5416abecf6a1ba058c58777~10b2f9435643bae609e4c1a7690131b2aeb6941e9d867e934bc80619935a6f8f). Select a reference to include it in a plan link, JSON export or agent prompt. The link identifies the reviewed revision and file hashes. If the reference changes, request a new link. Opening the plan does not install any skills.
+
+**참고 자료 추가** · [매출 보고서와 쉬운 영어 작성 자료](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan2=report:xlsx,docx:simple-english~734fff77690391ec107790eb8faebf2af599d28d~ba835a288aedefa620ac15699f46e1b1afb04224b5416abecf6a1ba058c58777~10b2f9435643bae609e4c1a7690131b2aeb6941e9d867e934bc80619935a6f8f)를 확인하세요. 선택한 자료는 패키지 링크, JSON 목록, 에이전트용 요청에 포함됩니다. 링크에는 검토한 버전과 파일 해시도 담깁니다. 검토 버전이 변경되면 새 링크를 요청하세요. 링크를 열어도 스킬은 설치되지 않습니다.
+
 **패키지 공유** · [구매 흐름 검사를 뺀 쇼핑몰 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=store:xlsx,frontend-design)를 열어 보세요. **패키지 링크 복사**를 누르면 업무 유형과 선택한 스킬의 순서, 선택 사항과 제한 표시를 공유합니다. 받는 사람은 언어를 바꾸거나 에이전트용 요청을 복사할 수 있습니다. 대화 원문은 링크에 포함되지 않습니다.
 
 Open a shortlist to review the original skills. The ZIP contains the Skill Relay search tool. To share your own results, [search for a task](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en) and select **Copy shortlist link**. The link includes only skill names.
