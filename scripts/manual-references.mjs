@@ -3,7 +3,17 @@ const repo='mattpocock/skills'
 const revision='4cf254eb8ad1036500595515332f8b3030c25cce'
 const base='https://github.com/'+repo+'/blob/'+revision+'/'
 const license={name:'MIT',url:base+'LICENSE',sha256:'0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5'}
+const uxRepo='content-designer/ux-writing-skill'
+const uxRevision='98cacde4ba2dd10ed28df43a8d53eef1e321c539'
+const uxBase='https://github.com/'+uxRepo+'/blob/'+uxRevision+'/'
+const copyIntent=/\b(?:ux[- ]writing|microcopy|(?:checkout|payment|cart|onboarding|empty state|sign[- ]?up|button|interface|ui) (?:button )?(?:error messages?|messages?|labels?|text|copy|wording))\b|(?:ux\s*라이팅|마이크로카피|(?:결제|구매|주문|가입|로그인|버튼|장바구니|빈\s*화면|온보딩|화면|ui)\s*(?:오류|실패|완료|성공|버튼|안내|에러)?\s*(?:문구|메시지|레이블|라벨|카피))/
 const entries=[
+ {name:'ux-writing',sha256:'67dda2a5ba7e26f69860e1018a37068ca201735ff8ae98199c143138d91b4550',
+  ko:'결제 오류 문구, 빈 장바구니 안내와 버튼 이름을 사용자가 다음 행동을 알 수 있게 다듬습니다.',
+  en:'Write checkout error messages, empty cart guidance and button labels that explain the next step.',
+  warningKo:'영문 지침입니다. 예시에는 가상 데이터를 쓰고 실제 주문·결제 상태를 확인하세요. Figma 연결과 외부 자료는 검증하지 않았습니다.',
+  warningEn:'Use sample data and verify the actual order or payment state. Extra resources and the Figma integration are untested.',
+  match:copyIntent},
  {name:'grilling',sha256:'f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb',
   ko:'계획 검토를 위한 질문을 여러 차례 주고받으며 사업 아이디어나 설계의 가정과 미결정을 점검합니다.',
   en:'Stress-test a plan or design in rounds of questions about assumptions and unresolved decisions.',
@@ -24,11 +34,20 @@ const entries=[
   match:/\b(?:handoff|hand-off|session handover|agent handover|resume in a new chat)\b|(?:대화|채팅|에이전트|세션).{0,12}(?:인수인계|인계|넘기기|이어가기)|(?:인수인계|인계).{0,12}(?:채팅|세션|에이전트)/}
 ]
 export function references(){
- return entries.map(({match,...entry})=>({...entry,id:repo+'/'+entry.name,revision,license:{...license},
-  url:base+'skills/productivity/'+entry.name+'/SKILL.md',mode:'manual-reference'}))
+ return entries.map(({match,...entry})=>entry.name==='ux-writing'?{
+  ...entry,id:uxRepo+'/ux-writing',revision:uxRevision,url:uxBase+'SKILL.md',mode:'manual-reference',
+  license:{name:'MIT',url:uxBase+'LICENSE',sha256:'6f3b004f129a7de55824bef23ca8fdde66adda81c5055bb6f357a4b769186a3b'}
+ }:{...entry,id:repo+'/'+entry.name,revision,license:{...license},
+  url:base+'skills/productivity/'+entry.name+'/SKILL.md',mode:'manual-reference'})
 }
 export function catalogQuery(text){
  const interview=entries.find(r=>r.name==='grilling')
+ // A copy-only request does not require a store launch or a checkout test.
+ if(copyIntent.test(text)){
+  const rest=text.replace(copyIntent,' ').replace(/빈\s*장바구니|\bempty cart\b/g,' ')
+  if(!/(?:시작|오픈|구축|제작|디자인|설계|개발|테스트|재고|엑셀|상품\s*관리|보고서|연동|자동화|그리고|함께|\b(?:start|launch|build|design|implement|test(?:s|ing)?|inventory|and|plus|webapp)\b)/.test(rest))
+   return rest.replace(/쇼핑몰|스마트스토어|장바구니|\b(?:online store|shopify|checkout|cart)\b/g,' ').trim()
+ }
  return text.replace(interview.match,' ').trim()
 }
 export function searchReferences(text){
@@ -38,5 +57,6 @@ export function searchReferences(text){
 }
 export function reviewedPin(pin){
  return references().some(x=>x.id===pin?.id&&x.revision===pin.ref&&x.sha256===pin.sha256&&
-  x.license.sha256===pin.license?.sha256&&pin.license.path==='LICENSE'&&pin.path==='skills/productivity/'+x.name+'/SKILL.md')
+  x.license.sha256===pin.license?.sha256&&pin.license.path==='LICENSE'&&
+  x.url==='https://github.com/'+pin.id.split('/').slice(0,2).join('/')+'/blob/'+pin.ref+'/'+pin.path)
 }

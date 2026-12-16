@@ -51,7 +51,11 @@ Sharing is off by default. You can decline, customize or withdraw in chat. 기�
 
 [Search public candidates · 공개 스킬 검토 후보](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) · [Candidate API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates)
 
-The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) and v0.5.3 planner link to three text-reviewed resources outside the 12 ranked skills. Try `node scripts/plan.mjs "stress-test my plan"` in v0.5.3. This suggests a planning interview that asks subagents to check facts using files or tools. Review permissions before invoking it. The v0.5.2 ZIP includes only handoff and questionnaire references. To reproduce that ZIP, build from the v0.5.2 tag.
+The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) and main branch list four reviewed references outside the 12 ranked skills. The [online store example](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) now includes an optional checkout copy example. Try `node scripts/plan.mjs --en "checkout error messages"` on main. Review the source before use. Additional templates and Figma access are outside the review.
+
+웹과 main에서 ‘쇼핑몰 결제 오류 문구’ 또는 ‘빈 장바구니 안내 문구’를 검색하면 UX 문구 작성 자료를 확인할 수 있습니다. [쇼핑몰 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store)에서 선택 자료를 펼쳐 보세요. v0.5.3 ZIP에는 이 자료가 포함되지 않습니다.
+
+The v0.5.3 planner links to three references. Try `node scripts/plan.mjs "stress-test my plan"` for a planning interview that asks subagents to check facts using files or tools. Review permissions before invoking it. To reproduce the release ZIP, build from the v0.5.3 tag.
 
 웹과 v0.5.3에서 ‘계획 검토 질문’을 검색하면 계획의 허점을 점검할 수 있는 자료가 나옵니다. 하위 에이전트가 파일이나 도구에 접근할 수 있으므로 실행 전 권한을 확인하세요. v0.5.2 ZIP에는 ‘대화 인수인계’와 ‘요구사항 질문지’만 포함됩니다. 세 자료 모두 원본 문서와 저장소 라이선스를 검토했으며 실행 환경별 테스트는 하지 않았습니다. 검색으로 파일이 생성되거나 사용 기록이 전송되지 않습니다.
 
