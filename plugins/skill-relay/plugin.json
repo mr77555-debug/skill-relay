@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skill-relay",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Compare 12 GitHub skills in English or Korean using offline Node.js search, pinned sources and file hashes."
 }

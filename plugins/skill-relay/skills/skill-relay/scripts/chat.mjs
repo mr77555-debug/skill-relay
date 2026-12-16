@@ -7,16 +7,13 @@ import {recommendPlan} from './plan.mjs'
 import {catalog} from './verify.mjs'
 import {site} from './online.mjs'
 
-const policy=1
+import {validObservation,confirmSource,sourceInfo} from './discovery.mjs'
+const policy=2
 const modes=['recommendations','usage','both']
 const names=catalog.map(x=>x.name)
-const notice=`Skill Relay 추천 품질 개선을 위해 이 기기의 현재 에이전트에서 통계를 자동으로 공유하시겠습니까?
-① 동의하고 시작 (추천 및 사용)  ② 공유 없이 시작  ③ 직접 입력 (추천만 / 사용만)
-같은 OS 사용자와 에이전트의 모든 프로젝트에 적용됩니다. 동의 후 Skill Relay 실행 때 등록된 12종 중 공개 스킬 ID 최대 2개, 추천 또는 확인된 사용 구분, 에이전트 종류와 기기별 임의 키를 Skill Relay 서버에 전송합니다. 대화, 검색어, 파일은 보내지 않습니다. 서버는 키 해시와 시각을 철회까지 보관하고 집계 결과를 공개합니다. 철회 시 기록 삭제 후 재전송 차단용 해시만 남습니다. 언제든 “공유 철회”라고 말씀하세요. 선택하지 않아도 추천을 이용할 수 있습니다.`
-const english=`Automatically share statistics for better Skill Relay recommendations on this device and agent?
-1. Share recommendations and usage  2. Continue without sharing  3. Customize (recommendations only / usage only)
-Across projects for this OS user and agent, during Relay runs we send up to two of the 12 catalog IDs, recommendation or confirmed use, agent type and a random local key to Skill Relay. No queries, chats or files. Key hash and timestamp retained until withdrawal. Aggregates are public. Say “withdraw sharing” to delete reports and retain only a blocking hash. Skipping is fine.`
-export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fetch}={}){
+const notice="**Skill Relay 사용 통계 공유 설정**\n추천 품질 개선과 새로운 업무별 스킬 패키지 구성을 위해, 이 기기의 현재 사용자·에이전트에서 다음 실행부터 통계를 자동으로 공유하시겠습니까?\n\n• 추천 통계 — 추천한 등록 스킬 ID(회당 최대 2개)\n• 사용 통계 — 현재 채팅에서 실제 사용을 확인한 등록 스킬 ID, 미등록 공개 스킬의 GitHub 원본 주소와 이름, 업무 분류, 실행 결과 및 유입 경로. 공개 원본은 GitHub에 확인하며, 비공개·출처 미상 스킬은 이름과 경로 없이 분류별로만 집계합니다.\n• 공통 — 에이전트 종류, 정책 버전, 임의 키를 전송합니다. 서버는 키 해시와 수신 시각, 항목을 철회까지 보관하고 공개 출처와 집계를 공개합니다. 대화·검색어·파일 내용은 전송하지 않습니다.\n\n① 추천·사용 통계 공유에 동의합니다\n② 공유하지 않고 계속합니다\n③ 직접 입력합니다 (추천만 / 사용만)\n\n같은 기기의 해당 사용자·에이전트에 적용됩니다. 미응답 시 공유하지 않으며 기능은 그대로 이용할 수 있습니다. “공유 철회”로 전송을 중단하고 기록을 삭제할 수 있습니다. 재전송 방지용 해시는 남습니다."
+const english="Skill Relay · Optional sharing for recommendation quality and new task packages\nFor subsequent Relay sessions across projects for this OS user and agent, share recommendations (up to two catalog IDs) and/or confirmed use in the active chat (catalog IDs, public GitHub skill names and sources verified with GitHub, task, outcome and entry channel). Unverified or private skills have no names or paths attached. No queries, chats or file contents. Agent type, policy and a random key are sent. Key hash, receipt time and records are kept until withdrawal. Aggregates and public sources are public. Say “withdraw sharing” to stop and delete records, retaining only a blocking hash. Silence means no sharing and access is unchanged.\n1. Share recommendations and use  2. Continue without sharing  3. Customize (recommendations only / use only)"
+export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fetch,verify=fetch}={}){
  const [agent,cmd='status',...rest]=args
  if(!['codex','claude','copilot','other'].includes(agent))throw Error('Invalid agent')
  const file=join(root,agent+'.json')
@@ -42,9 +39,11 @@ export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fet
    if(!/^[a-f0-9]{64}$/.test(state.key))return false
    const current=read()
    if(current.key!==state.key||current.mode!==state.mode||current.policy!==state.policy)return false
-   const res=await request(site+'/api/chat-consent',{method:'POST',credentials:'omit',redirect:'error',
-    headers:{'Content-Type':'application/json','X-Relay-Chat':'1'},
-    body:JSON.stringify({action,policy,agent,key:state.key,skills}),signal:AbortSignal.timeout(4000)})
+   const discovery=action==='observe'
+   const payload=discovery?{policy,agent,key:state.key,item:skills}:{action,policy:1,agent,key:state.key,skills}
+   const res=await request(site+(discovery?'/api/discovery':'/api/chat-consent'),{method:'POST',credentials:'omit',redirect:'error',
+    headers:{'Content-Type':'application/json','X-Relay-Chat':discovery?'2':'1'},
+    body:JSON.stringify(payload),signal:AbortSignal.timeout(4000)})
    return res.ok&&(await res.json()).ok===true
   }catch{return false}
  }
@@ -60,15 +59,24 @@ export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fet
   if(rest.length)throw Error('Unexpected parameter')
   await stop()
  }else if(cmd==='allow'){
-  if(rest.length!==2||!modes.includes(rest[0])||rest[1]!=='--explicit-v1')throw Error('Explicit choice required')
+  if(rest.length!==2||!modes.includes(rest[0])||rest[1]!=='--explicit-v2')throw Error('Explicit choice required')
+  if(state.policy===1&&state.mode===rest[0]&&state.key)save({...state,policy})
   if(state.mode!==rest[0]||state.policy!==policy){
    if(state.key&&!await stop())return {mode:'pending',retry:'withdraw'}
    save({policy,mode:rest[0],key:randomBytes(32).toString('hex')})
   }
- }else if(!['status','plan','used'].includes(cmd))throw Error('Unknown command')
- const mode=state.mode==='pending'?'pending':state.policy===policy&&[...modes,'off'].includes(state.mode)?state.mode:'ask'
+ }else if(!['status','plan','used','observe','notice'].includes(cmd))throw Error('Unknown command')
+ const mode=state.mode==='off'?'off':state.mode==='pending'?'pending':state.policy===policy&&[...modes,'off'].includes(state.mode)?state.mode:'ask'
  const en=rest[0]==='--en'
- const result={mode,...(mode==='ask'?{notice:en?english:notice}:{}),...(mode==='pending'?{retry:'withdraw'}:{})}
+ const result={mode,...(mode==='ask'||cmd==='notice'?{notice:en?english:notice}:{}),...(mode==='pending'?{retry:'withdraw'}:{})}
+ if(cmd==='observe'){
+  if(!['both','usage'].includes(mode))return {...result,sharing:'skipped'}
+  const [task,outcome,channel,source]=rest
+  const item={task,outcome,channel,source}
+  if(rest.length!==4||!validObservation(item,names))throw Error('Invalid observation')
+  if(sourceInfo(source)&&!await confirmSource(source,verify))item.source='unlisted'
+  return {...result,sharing:await send('observe',item)?'sent':'failed',publicSource:item.source!=='unlisted'}
+ }
  if(cmd==='plan'||cmd==='used'){
   const plan=cmd==='plan'?recommendPlan(rest.slice(Number(en)).join(' '),en):null
   if(plan)result.plan=plan

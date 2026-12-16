@@ -16,7 +16,7 @@ const run=(...args)=>chat(['codex',...args],{root,request:async(url,options)=>{
  return {ok:true,json:async()=>({ok:true})}
 }})
 const plan=()=>run('plan','PDF privateword')
-const grant=m=>run('allow',m,'--explicit-v1')
+const grant=m=>run('allow',m,'--explicit-v2')
 try{
  assert.ok((await plan()).notice)
  await run('off')

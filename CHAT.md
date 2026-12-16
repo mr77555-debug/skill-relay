@@ -1,33 +1,23 @@
-# 채팅에서 선택하는 통계 공유 · Optional chat sharing
+# Skill Relay · 채팅 공유 설정 v2
 
-GitHub main 설치본에서 “Skill Relay로 쇼핑몰 개설에 맞는 스킬을 추천해 줘”라고 요청하세요. Codex, Claude, Copilot에서 이 스킬의 지시와 Node.js 명령 실행을 지원해야 합니다. 기존 v0.4.1 ZIP은 채팅 선택을 지원하지 않습니다. 에이전트의 파일·인터넷 권한과 별도입니다.
+**Skill Relay 사용 통계 공유 설정**
+추천 품질 개선과 새로운 업무별 스킬 패키지 구성을 위해, 이 기기의 현재 사용자·에이전트에서 다음 실행부터 통계를 자동으로 공유하시겠습니까?
 
-> Skill Relay 추천 품질 개선을 위해 이 기기의 현재 에이전트에서 통계를 자동으로 공유하시겠습니까?
->
-> ① 동의하고 시작 (추천 및 사용)
->
-> ② 공유 없이 시작
->
-> ③ 직접 입력 (추천만 / 사용만)
+• 추천 통계 — 추천한 등록 스킬 ID(회당 최대 2개)
+• 사용 통계 — 현재 채팅에서 실제 사용을 확인한 등록 스킬 ID, 미등록 공개 스킬의 GitHub 원본 주소와 이름, 업무 분류, 실행 결과 및 유입 경로. 공개 원본은 GitHub에 확인하며, 비공개·출처 미상 스킬은 이름과 경로 없이 분류별로만 집계합니다.
+• 공통 — 에이전트 종류, 정책 버전, 임의 키를 전송합니다. 서버는 키 해시와 수신 시각, 항목을 철회까지 보관하고 공개 출처와 집계를 공개합니다. 대화·검색어·파일 내용은 전송하지 않습니다.
 
-첫 추천은 전송하지 않습니다. 선택 후 같은 OS 사용자와 에이전트의 모든 프로젝트에 적용됩니다. 다른 사람과 계정을 공유하면 오프라인 명령만 사용하세요. 설정 확인은 “Skill Relay 공유 상태”, 중단은 “Skill Relay 공유 철회”라고 요청하세요. 웹에서 따로 입력한 기록은 [웹에서 철회](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
+① 추천·사용 통계 공유에 동의합니다
+② 공유하지 않고 계속합니다
+③ 직접 입력합니다 (추천만 / 사용만)
 
-동의 범위 안에서 다음 실행부터 공개 스킬 ID 1~2개, 추천 또는 확인된 사용 구분, 에이전트 종류, 정책 버전, 무작위 키를 Skill Relay 서버에 전송합니다. 대화·검색어·파일·개인 계정 정보는 전송 항목에서 제외합니다. 서버는 키 해시, 항목, 최초 수신 시각을 철회까지 저장합니다. 같은 조합은 중복 집계하지 않습니다. 사용은 에이전트가 확인할 수 있는 경우에만 기록합니다. 집계 수치와 키 5개 이상이 사용한 조합의 점수가 공개됩니다. 키 수는 사용자 수가 아닙니다. 웹 계정 순위와 분리합니다.
+같은 기기의 해당 사용자·에이전트에 적용됩니다. 미응답 시 공유하지 않으며 기능은 그대로 이용할 수 있습니다. “공유 철회”로 전송을 중단하고 기록을 삭제할 수 있습니다. 재전송 방지용 해시는 남습니다.
 
-## Agent and CLI guide
+Skill Relay · Optional sharing for recommendation quality and new task packages
+For subsequent Relay sessions across projects for this OS user and agent, share recommendations (up to two catalog IDs) and/or confirmed use in the active chat (catalog IDs, public GitHub skill names and sources verified with GitHub, task, outcome and entry channel). Unverified or private skills have no names or paths attached. No queries, chats or file contents. Agent type, policy and a random key are sent. Key hash, receipt time and records are kept until withdrawal. Aggregates and public sources are public. Say “withdraw sharing” to stop and delete records, retaining only a blocking hash. Silence means no sharing and access is unchanged.
+1. Share recommendations and use  2. Continue without sharing  3. Customize (recommendations only / use only)
 
-On main, the agent presents the full notice in chat. Choose both, off, or customize with recommendations only or usage only. No login required. Preferences apply across projects for this OS user and agent. The CLI trusts the local caller to relay your explicit choice. It cannot verify who typed an answer. Use only trusted agents. The planner works offline without a response. No daemon or monitoring of other agents.
-
-```sh
-node scripts/chat.mjs codex status --en
-node scripts/chat.mjs codex plan --en "PDF Excel"
-node scripts/chat.mjs codex off
-node scripts/chat.mjs codex withdraw
-```
-
-After reading the notice, only if you opt in, use `node scripts/chat.mjs codex allow recommendations --explicit-v1`. Replace recommendations with usage or both for those choices. Use `node scripts/chat.mjs codex used pdf` only for confirmed use. Supported agents are codex, claude and copilot. Bare plan.mjs remains offline.
-
-Each scoped report sends up to two catalog IDs, agent, policy version, recommendation or observed use, and a random key to Skill Relay. No query, transcript or file content. The server deduplicates by key hash, signal and combination, retains first receipt time until withdrawal and publishes aggregate totals. Rankings require five distinct keys and remain separate from verified account reports. A key does not identify a unique person.
+공유 선택과 철회에는 웹 로그인이 필요 없습니다. 기존 웹 기록만 /connect에서 별도로 관리합니다. 이전 버전의 공유 동의는 새 범위에 적용되지 않습니다. 같은 범위의 v1 설정을 다시 승인하면 기존 키를 유지합니다. 설정 범위를 변경하면 기존 기록 삭제 후 키를 교체합니다. 기기 키는 고유 사용자 수를 뜻하지 않습니다. 같은 키의 동일 스킬·분류·결과·경로는 한 번만 집계합니다. 비공개 스킬은 동일 조건에서 구별할 수 없습니다.
 
 **철회 전 설정 파일을 지우지 마세요.** 오프라인 철회 시 로컬 전송이 중단됩니다. pending이면 인터넷 연결 후 같은 기기에서 철회를 재시도하세요. 삭제가 완료되면 재전송을 막는 해시만 남습니다.
 

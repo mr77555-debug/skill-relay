@@ -1,12 +1,14 @@
 # Skill Relay
 
-[채팅에서 공유 설정 · Chat preferences](CHAT.md) — GitHub main · 기본 꺼짐 · Off by default. No web sign-in required. 기존 ZIP은 별도 웹 동의 방식을 사용합니다.
+[v0.5.0 · 확장 미리보기 ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/skill-relay-v0.5.0.zip) · SHA-256 `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
+
+[채팅에서 공유 설정 · Chat preferences](CHAT.md) — GitHub main · 기본 꺼짐 · Off by default. No web sign-in required. v0.5.0은 미등록 공개 스킬 발견과 패키지 분류를 지원합니다. v0.4.2는 등록 12종만, v0.4.1은 별도 웹 공유만 지원합니다.
 
 [스킬 진단 · Local audit](https://skill-relay-online-v03.kisikisi89.chatgpt.site/audit) · [CLI (main)](AUDIT.md) · 웹과 main에서 제공하며 기존 v0.4.1 ZIP에는 포함되지 않습니다. Available on the web and main branch only.
 
-**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.4.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.1&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
+**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Stable ZIP · v0.4.2](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
 
-**0.4.1** · [Skill combinations and consent · 조합 추천과 동의](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect) · [CLI guide · 설치본 연동](CONNECT.md) · [Verify ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.1&verify=1)
+**0.4.2** · [Existing web records · 기존 웹 기록 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect) · [CLI guide · 설치본 연동](CONNECT.md) · [Verify ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1)
 
 SHA-256 `0fa102e63233289b59801360a5b2cbce20e77afb17427c96b760d4b9aacc0be8`
 
@@ -268,7 +270,7 @@ On the [web demo](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en), yo
 
 [웹 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko)에서 다운로드할 때마다 파일 검증과 성공 결과 공유를 선택할 수 있습니다. 크기와 SHA-256이 일치하면 브라우저가 저장을 요청하고 5분간 유효한 일회용 코드를 돌려보냅니다. 서버는 사용 또는 정리 시점까지 코드의 해시를 보관합니다. 검증 성공은 ZIP 요청 중 일부이며 기기 저장이나 설치를 확인하지 않습니다. 직접 다운로드 링크에서는 검증 결과를 보내지 않습니다.
 
-Sharing events with a separate dashboard is optional and requires consent. Never include prompts, private paths or credentials. The local CLI sends nothing. For a catalog update, review the source and update the link, commit lock, hash, related phrases and positive and negative tests together.
+Sharing events with a separate dashboard is optional and requires consent. Never include prompts, private paths or credentials. Standalone relay.mjs and plan.mjs send nothing. Optional chat.mjs reporting requires explicit consent. For a catalog update, review the source and update the link, commit lock, hash, related phrases and positive and negative tests together.
 
 ## v0.3 beta · optional online ranking
 
