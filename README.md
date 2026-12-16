@@ -34,9 +34,9 @@ Open a shortlist to review the original skills. The ZIP contains the Skill Relay
 
 추천 목록에서 각 스킬의 원본을 확인하세요. ZIP에는 Skill Relay 검색 도구가 들어 있습니다. [직접 검색](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko)한 뒤 **추천 목록 링크 복사**를 누르면 스킬 이름만 담긴 링크를 공유할 수 있습니다.
 
-The browser demo includes related matches by default. Use `--broad` for the same search mode in the CLI. Ranking can change the order. Your task text stays on your device. The ZIP endpoint counts user-initiated requests by hour and link type. Installation and usage are never reported automatically by Skill Relay.
+The browser demo includes related matches by default. Use `--broad` for the same search mode in the CLI. Ranking can change the order. Your task text stays on your device. The ZIP endpoint counts user-initiated requests by hour and link type. Requests without a recognized link label are also grouped by ZIP version. Installation and usage are never reported automatically by Skill Relay.
 
-웹 체험은 연관 후보를 기본으로 포함합니다. 검색 문장은 기기에 남고 ZIP 요청은 시간대와 링크 종류별로 집계합니다. 스킬 설치와 평가 제출은 사용자가 선택합니다.
+웹 체험은 연관 후보를 기본으로 포함합니다. 검색 문장은 기기에 남고 ZIP 요청은 시간대와 링크 종류별로 집계하며, 미분류 요청은 ZIP 버전별로도 구분합니다. 스킬 설치와 평가 제출은 사용자가 선택합니다.
 
 <details>
 <summary>Verify the beta ZIP · 다운로드 파일 확인</summary>
