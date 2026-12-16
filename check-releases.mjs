@@ -21,6 +21,38 @@ const counts=registry.files.map(f=>{
  assert.ok(Number.isSafeInteger(asset.download_count)&&asset.download_count>=0)
  return {tag:f.tag,id:f.id,downloads:asset.download_count}
 })
+// Optional public metadata audit. Never follow a redirect or fetch a ZIP.
+let delivery
+if(process.argv.includes('--delivery')){
+ const origin='https://skill-relay-online-v03.kisikisi89.chatgpt.site'
+ const read=async path=>{
+  const response=await fetch(origin+path,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)})
+  assert.equal(response.status,200,path)
+  assert.match(response.headers.get('content-type')??'',/^application\/json/i)
+  return response.json()
+ }
+ const latest=await fetch('https://api.github.com/repos/mr77555-debug/skill-relay/releases/latest',{redirect:'error',signal:AbortSignal.timeout(15000)})
+ assert.ok(latest.ok,'GitHub latest release unavailable')
+ const tag=(await latest.json()).tag_name
+ const file=registry.files.find(f=>f.tag===tag&&!f.prerelease)
+ assert.ok(file,'Latest stable release missing from releases.json')
+ const version=tag.slice(1)
+ assert.match(version,/^\d+\.\d+\.\d+$/)
+ const [bare,pinned,index]=await Promise.all([
+  read('/api/download?verify=1'),read('/api/download?version='+version+'&verify=1'),
+  read('/.well-known/agent-skills/index.json')
+ ])
+ assert.deepEqual(bare,pinned,'Default download and versioned metadata differ')
+ assert.equal(bare.counted,false)
+ assert.equal(bare.version,version)
+ assert.equal(bare.bytes,file.size)
+ assert.equal('sha256:'+bare.sha256,file.digest)
+ const entries=index.skills.filter(skill=>skill.name==='skill-relay')
+ assert.equal(entries.length,1)
+ assert.equal(entries[0].digest,file.digest)
+ assert.equal(entries[0].url,origin+'/api/download?version='+version+'&preview=1')
+ delivery={tag,digest:file.digest,metadataMatched:true}
+}
 const trackedTotal=counts.reduce((n,a)=>n+a.downloads,0)
 assert.ok(Number.isSafeInteger(trackedTotal))
-console.log(JSON.stringify({checked:new Date().toISOString(),counts,trackedTotal}))
+console.log(JSON.stringify({checked:new Date().toISOString(),counts,trackedTotal,delivery}))
