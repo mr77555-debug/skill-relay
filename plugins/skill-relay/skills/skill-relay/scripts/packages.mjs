@@ -22,8 +22,8 @@ const goals=[
  ['inventory','재고 관리','Inventory management',/재\s*고|수불|입출고|발주서|거래명세서|창고\s*관리|\binventory\b|stock (?:management|control|levels?)|purchase orders?/,['inventory','invoice','order'],'실제 발주와 ERP 동기화는 별도로 진행하세요.','ERP synchronization and order submission require separate steps.'],
  ['store','쇼핑몰 시작','Online store',/쇼핑\s*몰|쇼핑몰|스마트\s*스토어|온라인\s*(?:판매|스토어|상점)|자사몰|이커머스|전자상거래|카페24|쇼피파이|shopify|\b(?:online (?:store|shop)|e-?commerce|webshop)\b/,['stock','product','checkout'],'결제 연동, 입점 심사, 세무와 광고 집행은 별도입니다.','Payments, store approval, taxes and ad campaigns need separate tools.'],
  ['site','웹 서비스 출시','Website launch',/웹\s*(?:사이트|서비스|앱)|홈페이지|랜딩\s*페이지|웹페이지|\b(?:website|web app|landing page)\b/,['build','test','browser'],'호스팅과 실제 배포는 포함되지 않습니다.','Hosting and deployment are separate.'],
- ['pitch','사업 계획과 투자 발표','Business planning',/사업\s*계획|투자\s*유치|피치\s*덱|\b(?:pitch deck|business plan|fundraising)\b/,['report','brief','slides'],'재무 가정과 출처를 확인하세요.','Verify financial assumptions and sources.'],
- ['report','분석 보고서','Analysis report',/(?:매출|실적|데이터|분기|시장|월간).{0,12}(?:보고|분석|발표)|\b(?:sales report|quarterly report|data analysis)\b/,['report','brief','slides'],'원본 데이터의 품질과 이용 권한을 확인하세요.','Check source quality and permissions.'],
+ ['pitch','사업 계획과 투자 발표','Business planning',/사업\s*계획|투자\s*유치|피치\s*덱|\b(?:pitch deck|business plan(?:ning)?|fundraising)\b/,['report','brief','slides'],'재무 가정과 출처를 확인하세요.','Verify financial assumptions and sources.'],
+ ['report','분석 보고서','Analysis report',/분석\s*보고서|(?:매출|실적|데이터|분기|시장|월간).{0,12}(?:보고|분석|발표)|\b(?:analysis report|sales report|quarterly report|data analysis)\b/,['report','brief','slides'],'원본 데이터의 품질과 이용 권한을 확인하세요.','Check source quality and permissions.'],
  ['meeting','회의 운영','Meeting workflow',/회의\s*(?:운영|진행|관리|록|정리|녹음|준비)|미팅\s*(?:운영|정리)|meeting (?:workflow|minutes|recording)/,['agenda','speech','brief'],'녹음이 없다면 전사를 제외하세요.','Skip transcription if there is no recording.'],
  ['agent','에이전트 도구 제작','Agent tooling',/에이전트.{0,12}(?:도구|자동화|연동)|agent (?:tooling|integration)/,['skill','mcp'],'외부 도구에 필요한 권한을 확인하세요.','Review permissions for external services.']
 ]

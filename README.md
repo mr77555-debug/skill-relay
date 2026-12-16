@@ -35,13 +35,13 @@ The response keeps the local plan. Account evidence requires five accounts in a 
 
 | English | 한국어 |
 | --- | --- |
-| [Launch an online store](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages#store) | [쇼핑몰 시작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages#store) |
-| [Manage inventory](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages#inventory) | [재고 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages#inventory) |
-| [Launch a website](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages#site) | [웹 서비스 출시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages#site) |
-| [Prepare a pitch](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages#pitch) | [사업 계획과 투자 발표](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages#pitch) |
-| [Analyze data](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages#report) | [분석 보고서](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages#report) |
-| [Plan a meeting](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages#meeting) | [회의 운영](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages#meeting) |
-| [Build agent tools](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages#agent) | [에이전트 도구 제작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages#agent) |
+| [Launch an online store](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) | [쇼핑몰 시작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store) |
+| [Manage inventory](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/inventory) | [재고 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/inventory) |
+| [Launch a website](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/site) | [웹 서비스 출시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/site) |
+| [Prepare a pitch](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/pitch) | [사업 계획과 투자 발표](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/pitch) |
+| [Analyze data](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/report) | [분석 보고서](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report) |
+| [Plan a meeting](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/meeting) | [회의 운영](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/meeting) |
+| [Build agent tools](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/agent) | [에이전트 도구 제작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/agent) |
 
 Describe the outcome in the current conversation and ask Skill Relay for a package. The agent can use the relevant task terms locally, or you can paste selected task descriptions in the [web planner](https://skill-relay-online-v03.kisikisi89.chatgpt.site/). Review the steps, remove optional skills and copy the plan. No chat upload is required.
 

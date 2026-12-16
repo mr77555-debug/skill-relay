@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import {recommendPlan} from './scripts/plan.mjs'
 const cases=[
+ ['분석 보고서','xlsx docx pptx'],
+ ['Analysis report','xlsx docx pptx'],
+ ['Business planning','xlsx docx pptx'],
  ['쇼핑몰을 해보려고 해','xlsx frontend-design webapp-testing'],
  ['쇼핑몰 주문 관리 말고 상세페이지만','frontend-design'],
  ['쇼핑몰의 재고 관리만','xlsx'],
