@@ -1,5 +1,7 @@
 # Skill Relay
 
+[스킬 진단 · Local audit](https://skill-relay-online-v03.kisikisi89.chatgpt.site/audit) · [CLI (main)](AUDIT.md) · 웹과 main에서 제공하며 기존 v0.4.1 ZIP에는 포함되지 않습니다. Available on the web and main branch only.
+
 **[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.4.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.1&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
 
 **0.4.1** · [Skill combinations and consent · 조합 추천과 동의](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect) · [CLI guide · 설치본 연동](CONNECT.md) · [Verify ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.1&verify=1)
