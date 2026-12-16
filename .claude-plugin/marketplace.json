@@ -1,0 +1,12 @@
+{
+  "name": "skill-relay-tools",
+  "description": "Bilingual GitHub skill discovery tools from the Skill Relay project.",
+  "owner": { "name": "mr77555-debug" },
+  "plugins": [
+    {
+      "name": "skill-relay",
+      "source": "./",
+      "description": "Find and compare public GitHub skills in English or Korean using a local Node.js CLI."
+    }
+  ]
+}

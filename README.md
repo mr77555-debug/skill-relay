@@ -70,6 +70,28 @@ for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
 
 ## Agent setup
 
+### Claude Code plugin
+
+Use this route **or** the skills CLI below to avoid duplicate skills. In a trusted project, review [the marketplace](.claude-plugin/marketplace.json), [plugin manifest](.claude-plugin/plugin.json) and [skill](SKILL.md) before running these commands. The first registers this repository locally. The second installs Skill Relay for you in this project. Node.js 20+ is required for search.
+
+아래 범용 설치 도구와 중복 설치하지 마세요. 신뢰하는 프로젝트에서 첫 명령으로 이 저장소를 로컬에 등록합니다. 두 번째 명령은 현재 프로젝트에서 본인만 사용할 수 있게 설치합니다. 검색에는 Node.js 20 이상이 필요합니다.
+
+```sh
+claude plugin marketplace add mr77555-debug/skill-relay --scope local
+claude plugin install skill-relay@skill-relay-tools --scope local
+```
+
+Start a new Claude Code session in that project and try `/skill-relay:skill-relay fix GitHub Actions CI`. 새 세션에서 `/skill-relay:skill-relay 파워포인트`를 입력해 보세요. The plugin provides one skill with no hooks or background servers. Matching a candidate does not install it.
+
+**Remove from this project · 프로젝트에서 제거**
+
+```sh
+claude plugin uninstall skill-relay@skill-relay-tools --scope local
+claude plugin marketplace remove skill-relay-tools --scope local
+```
+
+### Skills CLI
+
 To use Skill Relay from an agent, review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. With Node.js 22.20+ and npm, the first command fetches the repository and lists available skills without installing them. The second starts interactive setup. Choose your agent and project before confirming.
 
 에이전트에서 사용하려면 먼저 위 파일을 검토하세요. Node.js 22.20 이상과 npm 환경에서 첫 명령은 저장소를 가져와 목록만 보여줍니다. 설치를 원할 때만 두 번째 명령을 실행하고 대상 에이전트와 프로젝트를 확인하세요.
