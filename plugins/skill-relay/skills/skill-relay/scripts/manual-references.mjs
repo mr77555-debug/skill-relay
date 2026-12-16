@@ -1,4 +1,5 @@
 // Manually reviewed text references. Never infer approval from name or lockfile presence.
+import {constraints} from './packages.mjs'
 const repo='mattpocock/skills'
 const revision='4cf254eb8ad1036500595515332f8b3030c25cce'
 const base='https://github.com/'+repo+'/blob/'+revision+'/'
@@ -6,7 +7,10 @@ const license={name:'MIT',url:base+'LICENSE',sha256:'0e7ac423bf2c6e223b7c5b156f8
 const uxRepo='content-designer/ux-writing-skill'
 const uxRevision='98cacde4ba2dd10ed28df43a8d53eef1e321c539'
 const uxBase='https://github.com/'+uxRepo+'/blob/'+uxRevision+'/'
-const copyIntent=/\b(?:ux[- ]writing|microcopy|(?:checkout|payment|cart|onboarding|empty state|sign[- ]?up|button|interface|ui) (?:button )?(?:error messages?|messages?|labels?|text|copy|wording))\b|(?:ux\s*라이팅|마이크로카피|(?:결제|구매|주문|가입|로그인|버튼|장바구니|빈\s*화면|온보딩|화면|ui)\s*(?:오류|실패|완료|성공|버튼|안내|에러)?\s*(?:문구|메시지|레이블|라벨|카피))/
+const copyIntent=/\b(?:ux[- ]writing|microcopy|(?:checkout|payment|cart|onboarding|empty state|sign[- ]?up|button|interface|ui) (?:(?:button|failure|failed|error|confirmation|success) ){0,2}(?:messages?|labels?|text|copy|wording))\b|(?:ux\s*라이팅|마이크로카피|(?:결제|구매|주문|가입|로그인|버튼|장바구니|빈\s*화면|온보딩|화면|ui)(?:\s*(?:오류|실패|완료|성공|버튼|안내|에러|확인|대기|취소)){0,3}\s*(?:문구|메시지|레이블|라벨|카피))/
+function wantsCopy(q){
+ return copyIntent.test(q)&&!/(?:원인\s*(?:분석|확인|파악)|디버깅|버그\s*수정|\b(?:debug|troubleshoot|root cause)\b)/.test(q)
+}
 const entries=[
  {name:'ux-writing',sha256:'67dda2a5ba7e26f69860e1018a37068ca201735ff8ae98199c143138d91b4550',
   ko:'결제 오류 문구, 빈 장바구니 안내와 버튼 이름을 사용자가 다음 행동을 알 수 있게 다듬습니다.',
@@ -43,17 +47,20 @@ export function references(){
 export function catalogQuery(text){
  const interview=entries.find(r=>r.name==='grilling')
  // A copy-only request does not require a store launch or a checkout test.
- if(copyIntent.test(text)){
-  const rest=text.replace(copyIntent,' ').replace(/빈\s*장바구니|\bempty cart\b/g,' ')
+ if(wantsCopy(text)){
+  const rest=text.replace(new RegExp(copyIntent.source,'g'),' ').replace(/빈\s*장바구니|\bempty cart\b/g,' ')
   if(!/(?:시작|오픈|구축|제작|디자인|설계|개발|테스트|재고|엑셀|상품\s*관리|보고서|연동|자동화|그리고|함께|\b(?:start|launch|build|design|implement|test(?:s|ing)?|inventory|and|plus|webapp)\b)/.test(rest))
    return rest.replace(/쇼핑몰|스마트스토어|장바구니|\b(?:online store|shopify|checkout|cart)\b/g,' ').trim()
  }
  return text.replace(interview.match,' ').trim()
 }
 export function searchReferences(text){
- const q=text.toLowerCase().split(/말고|대신|아니라|\binstead use\b/).pop().trim()
+ const scope=text.toLowerCase().split(/말고|대신|아니라|\binstead use\b/).pop().trim()
+ // Keep ambiguous negative lists conservative, especially "no PDF or handoff".
+ const {q,ambiguousList}=constraints(scope)
+ if(ambiguousList)return []
  if(!q||/제외|없이|필요\s*없|하지\s*마|빼고|\b(?:without|not|exclude|skip|no|avoid)\b/.test(q))return []
- return references().filter((_,i)=>entries[i].match.test(q))
+ return references().filter((r,i)=>r.name==='ux-writing'?wantsCopy(q):entries[i].match.test(q))
 }
 export function reviewedPin(pin){
  return references().some(x=>x.id===pin?.id&&x.revision===pin.ref&&x.sha256===pin.sha256&&

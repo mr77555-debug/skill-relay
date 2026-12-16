@@ -68,16 +68,20 @@ const labels=Object.entries(aliases).map(([id,pattern])=>({id,rx:new RegExp('^(?
 const token='(?<![a-z0-9])(?:'+Object.values(aliases).join('|')+')(?![a-z0-9])'
 const group=token+'(?: *(?:, *(?:and |or )?|/|와|과|및|하고|and |or |&) *'+token+'){0,11}'
 const negative=new RegExp('\\b(?:without|excluding|exclude|skip|omit|no) +'+group+'|'+group+'(?:은|는|을|를|도)? *(?:빼고|제외(?!하지)|없이)','g')
-function constraints(scope){
+export function constraints(scope){
  const excluded=new Set()
- const query=scope.replace(negative,phrase=>{
+ let ambiguousList=false
+ const query=scope.replace(negative,(phrase,offset)=>{
+  const prefix=/^(?:without|excluding|exclude|skip|omit|no) /.test(phrase)
+  if(prefix ? /^\s*(?:,|\/|&|\band\b|\bor\b)/.test(scope.slice(offset+phrase.length))
+            : /(?:,|\/|&|와|과|하고|및|또는)\s*$/.test(scope.slice(0,offset)))ambiguousList=true
   for(const term of phrase.match(new RegExp(token,'g'))??[]){
    const label=labels.find(x=>x.rx.test(term))
    if(label)excluded.add(label.id)
   }
   return ' '
  })
- return {excluded,q:query.trim()}
+ return {excluded,q:query.trim(),ambiguousList}
 }
 export function planGoal(input,list,match,en=false,broad=true){
  const text=context(input)
