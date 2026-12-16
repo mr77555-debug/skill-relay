@@ -8,7 +8,7 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 [Latest ZIP · 항상 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?src=readme) · [Check current version and hash · 최신 버전과 해시 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?verify=1)
 
-[Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
+[Install from ZIP · ZIP 설치](#install-from-zip) · [Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
 
 [Cursor, Gemini CLI, OpenCode, Windsurf + 4 more](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install#project-agents) · [도구별 설치 명령과 경로 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install#project-agents)
 
@@ -278,6 +278,21 @@ for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
 ```
 
 `sha256` covers the pinned SKILL.md only. Review the full source and license before use. `popularityBonus` is an optional tie-breaker up to 0.01 from public skills.sh install counts. A missing or stale signal returns `null`. `researchAt` is Unix time in milliseconds or `null`. Popularity does not establish safety or task fit.
+
+## Install from ZIP
+
+**Codex · Claude Code · Copilot CLI** — Node.js 20+. Save [install-project.mjs](install-project.mjs) and [check-install.mjs](check-install.mjs) together in a separate trusted folder and review both. These helpers are separate from the v0.5.9 ZIP. Extract the [release ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9&src=readme) into a fresh folder. From the helpers folder, replace both paths and choose `codex`, `claude` or `copilot`. Run the first line to check the source and preview the destination. Run the second only if you want to install there.
+
+압축을 새 폴더에 풀고, 위 두 도구를 **압축 해제 폴더와 별도인 신뢰할 수 있는 폴더**에 함께 저장해 검토하세요. 해당 도구 폴더에서 두 경로를 각각 실제 프로젝트와 SKILL.md가 있는 폴더로 바꾸세요. 첫 줄로 버전과 설치 위치를 확인하고, 설치하려면 두 번째 줄을 실행하세요.
+
+```sh
+node install-project.mjs codex "<project>" --source "<extracted-folder>"
+node install-project.mjs codex "<project>" --apply --source "<extracted-folder>"
+```
+
+The installer copies only 14 verified files into a new project skill folder and checks the copy again. It leaves sharing off for new users and preserves existing choices. It never downloads dependencies or installs recommended skills. If the folder already exists, [check it](#check-installed-files) before deciding how to update. Project files may be committed to Git, so review them before sharing.
+
+기존 설치가 있으면 중단합니다. 새 폴더에 검증한 14개 파일만 복사하고 다시 확인합니다. 통계 공유 설정은 변경하지 않습니다. 프로젝트를 새 세션에서 열고 **“Skill Relay로 쇼핑몰 시작에 필요한 스킬을 추천해 줘”**라고 요청하세요. 프로젝트를 Git에 올리기 전에 추가 파일을 확인하세요.
 
 ## Check installed files
 
