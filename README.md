@@ -1,6 +1,6 @@
 # Skill Relay
 
-**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.3.0-beta.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
+**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.3.0-beta.2](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=beta.2)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
 
 Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in English or Korean to compare up to three candidates from 12 GitHub skills. See why each matched and inspect its source at a pinned commit.
 
@@ -39,10 +39,10 @@ The browser demo includes related matches by default. Use `--broad` for the same
 <details>
 <summary>Verify the beta ZIP · 다운로드 파일 확인</summary>
 
-SHA-256 for the linked beta ZIP only. The GitHub source archive has a different digest.
+[Check the beta 2 ZIP digest · SHA-256 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=beta.2&verify=1)
 
 ```text
-bfc5be55c3c0cb4b03f5c50066d7dc1e243004a4ee66a61a519c9640a36313b8
+d7fccd7aae0b08ceea7b687eaff9d286598e3916f0620ce7da620e834954b40a
 ```
 
 </details>
@@ -67,6 +67,8 @@ npx skills@1.11.0 add mr77555-debug/skill-relay --list
 npx skills@1.11.0 add mr77555-debug/skill-relay --skill skill-relay
 ```
 
+Beta 2 adds Korean task matching and checks for missing files after manual setup. 수동 설치 후 파일 누락을 확인할 수 있고 한국어 검색이 개선되었습니다.
+
 ## Quick start
 
 Use Node.js 20+ for the local CLI. Extract the beta ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
@@ -75,6 +77,8 @@ Use Node.js 20+ for the local CLI. Extract the beta ZIP above, open a terminal i
 node scripts/relay.mjs "fix GitHub Actions CI"
 node scripts/relay.mjs --broad "merge documents into a PDF and review tabular data"
 node test.mjs
+node task-test.mjs
+node ko-test.mjs
 ```
 
 The CLI returns up to three candidates with their matching terms, pinned source links and SHA-256 digests. The second example includes a direct PDF match and an optional spreadsheet suggestion. Related matches are tentative. Nothing is installed automatically.
@@ -93,6 +97,8 @@ If the destination is available, create the displayed directory and copy only `S
 
 ### Check a downloaded candidate
 
+After manual setup, run the same preview again. An empty `missing` list means the expected files are present. It does not verify contents or indicate that an agent loaded the skill. Review linked folders separately.
+
 Run `node scripts/verify.mjs pdf "/path/to/downloaded/SKILL.md"` to compare one local file with its pinned digest. A match confirms identical bytes. Review the rest of the repository, permissions, scripts and license separately. Line-ending changes also affect the digest.
 
 ## 한국어 안내
@@ -110,6 +116,8 @@ node test.mjs
 두 번째 예시에서 PDF는 키워드에 일치합니다. XLSX는 ‘주문 데이터’가 표일 수도 있다는 가정으로 제안하는 연관 후보입니다. 최대 3개까지 표시합니다. 검색 결과만으로 설치하지 않습니다.
 
 ### 프로젝트별 선택 설치
+
+복사 후 같은 명령을 다시 실행하세요. `missing`에 표시된 항목은 누락되었거나 일반 파일이 아닌 항목입니다. 기존 파일을 덮어쓰기 전에 원본과 비교하세요. 빈 목록은 파일 존재만 확인하며 내용의 무결성이나 에이전트의 실제 사용 여부는 별도로 확인해야 합니다.
 
 먼저 파일을 검토하고 하나의 환경을 선택하세요. 다음 명령은 기존 프로젝트 폴더의 대상 경로와 충돌 여부를 보여줍니다. 파일을 쓰지 않습니다.
 

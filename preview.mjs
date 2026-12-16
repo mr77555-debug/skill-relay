@@ -12,7 +12,15 @@ export function preview(root, agent) {
     const stat=lstatSync(dir,{throwIfNoEntry:false})
     if (stat && (!stat.isDirectory() || stat.isSymbolicLink())) throw Error('Review linked or conflicting destination.')
   }
-  return {agent, target:dir, status:existsSync(dir)?'already present, do not overwrite':'available'}
+  if (!existsSync(dir)) return {agent,target:dir,status:'available'}
+  const scripts=lstatSync(join(dir,'scripts'),{throwIfNoEntry:false})
+  if (scripts && (!scripts.isDirectory() || scripts.isSymbolicLink()))
+    throw Error('Review linked or conflicting scripts directory.')
+  const files=['SKILL.md','LICENSE','scripts/relay.mjs','scripts/verify.mjs',
+    'scripts/catalog.json','scripts/online.mjs','scripts/sources.lock.json']
+  const missing=files.filter(file=>!lstatSync(join(dir,file),{throwIfNoEntry:false})?.isFile())
+  const status=missing.length?'incomplete or linked files, review before repair':'expected files present, contents not verified'
+  return {agent,target:dir,status:status+' · do not overwrite',missing}
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   const [agent,root]=process.argv.slice(2)

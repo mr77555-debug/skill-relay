@@ -32,3 +32,4 @@ for (const [agent,folder] of [['codex','.agents'],['claude','.claude'],['copilot
 assert.throws(()=>preview('.','other'))
 assert.deepEqual(readdirSync('.'),before)
 console.log(cases.length+' extra query cases passed, including weak matches and negatives. Source and preview checks passed.')
+import './installation-test.mjs'
