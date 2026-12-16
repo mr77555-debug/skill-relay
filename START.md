@@ -1,4 +1,4 @@
-# Skill Relay 0.5.7
+# Skill Relay 0.5.8
 
 ## 빠른 시작
 
@@ -67,3 +67,14 @@ node scripts/plan.mjs --en "test-driven development"
 완료한 단계를 알려주세요. <skills-directory>를 비교할 스킬 폴더 경로로 바꾸세요. 로컬 목록 일치는 실행 가능 여부를 보장하지 않습니다. 위 명령은 목록을 전송하거나 참고 자료를 설치하지 않습니다.
 
 Describe the steps you finished. Replace <skills-directory> with the skills folder you choose. A local match does not verify that a skill works. These commands keep the list local and leave the suggested reading uninstalled.
+
+## 두 업무를 함께 계획하기 · Combine two workflows
+
+```sh
+node scripts/plan.mjs --link "쇼핑몰 시작과 재고 관리"
+node scripts/plan.mjs --en --link "launch an online store and manage inventory without product catalog"
+```
+
+일곱 가지 기본 업무 중 두 가지를 연결하세요. 쇼핑몰과 재고 관리는 엑셀 한 단계에 상품 관리표와 재고 수불표를 함께 표시합니다. 상품 관리표를 이미 만들었다면 수불표만 남길 수 있습니다. 엑셀 작업을 모두 빼려면 “엑셀 제외”라고 입력하세요.
+
+Join two of the seven workflows with “and”. Shared skills appear once with both instructions. The English example keeps the inventory ledger. Say “without Excel” to omit both spreadsheet tasks. A review link reveals the selected goals and steps to anyone you share it with.
