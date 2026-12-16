@@ -1,4 +1,4 @@
-# Skill Relay 0.5.6
+# Skill Relay 0.5.7
 
 ## 빠른 시작
 
@@ -55,3 +55,15 @@ node scripts/plan.mjs --en --link "start an online store without design"
 상품 관리표와 구매 흐름 검사만 남습니다. reviewUrl은 기기에서 생성됩니다. 링크를 받은 사람은 업무 종류와 선택한 스킬을 볼 수 있습니다. 입력 문장과 참고 자료는 포함되지 않습니다. 링크를 열면 웹사이트에 접속합니다.
 
 Keep the product catalog and checkout tests. The command generates reviewUrl offline. Anyone with the link can see the task category and catalog steps. Your wording and optional reading are omitted. Opening the link visits the website.
+
+## 이어서 하기 · Resume a workflow
+
+```sh
+node scripts/plan.mjs "쇼핑몰 시작 디자인은 이미 끝냈어"
+node scripts/connect.mjs check-plan "<skills-directory>" --en "start an online store without design"
+node scripts/plan.mjs --en "test-driven development"
+```
+
+완료한 단계를 알려주세요. <skills-directory>를 비교할 스킬 폴더 경로로 바꾸세요. 로컬 목록 일치는 실행 가능 여부를 보장하지 않습니다. 위 명령은 목록을 전송하거나 참고 자료를 설치하지 않습니다.
+
+Describe the steps you finished. Replace <skills-directory> with the skills folder you choose. A local match does not verify that a skill works. These commands keep the list local and leave the suggested reading uninstalled.

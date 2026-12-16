@@ -12,7 +12,7 @@ node scripts/connect.mjs inventory "<skills-directory>" | node scripts/audit.mjs
 
 ## Check one workflow · 이번 업무에 필요한 스킬만 확인
 
-GitHub main · Node.js 20+
+v0.5.7 · Node.js 20+
 
 ```sh
 node scripts/connect.mjs check-plan "<skills-directory>" "재고 관리"
