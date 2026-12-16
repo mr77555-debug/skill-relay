@@ -18,13 +18,15 @@ Search public project lockfiles by skill or repository. Where available, check t
 
 | Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
 | --- | --- | --- |
-| [v0.4.2 Stable · 안정판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme) | 12 catalog skills · 등록 12종 [Chat settings](https://github.com/mr77555-debug/skill-relay/blob/v0.4.2/CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1) |
+| [v0.5.1 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme) | Goal packages, local audits, manual references and opt-in discovery · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) |
+| [v0.4.2 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme) | 12 catalog skills · 등록 12종 [Chat settings](https://github.com/mr77555-debug/skill-relay/blob/v0.4.2/CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1) |
 | [v0.5.0 Preview · 미리보기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&src=readme) | Adds opt-in discovery of public skills used in the active task · 미등록 공개 스킬 발견에 별도 동의 [Chat settings](CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&verify=1) |
 
 Sharing is off by default. You can decline, customize or withdraw in chat. 기존 웹 공유 기록은 [웹에서 별도 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
 
 <details><summary>Checksums · 파일 검증값</summary>
 
+- v0.5.1 · 33,885 bytes · `783b22868800ee06224f976c612b58ae9b0ef3c7b6811b43ec1a3d0885d2ecc7`
 - v0.4.2 · 27,892 bytes · `386007a97004ecf1a410065bb55e39842b45d13dd4b64c07d20f98945f821512`
 - v0.5.0 · 37,141 bytes · `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
 

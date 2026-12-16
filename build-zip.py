@@ -1,0 +1,28 @@
+"""Reproduce the Skill Relay v0.5.1 CLI archive from the checked-out sources."""
+from pathlib import Path
+import hashlib
+import sys
+import zipfile
+
+root = Path(__file__).resolve().parent
+names = ["SKILL.md", "LICENSE", "START.md", "CHAT.md", "AUDIT.md", "CONNECT.md", "preview.mjs"]
+names.extend("scripts/" + filename for filename in (
+    "audit.mjs", "catalog.json", "chat.mjs", "connect.mjs", "discovery.mjs",
+    "manual-references.mjs", "online.mjs", "packages.mjs", "plan.mjs", "relay.mjs",
+    "sources.lock.json", "verify.mjs",
+))
+out = Path(sys.argv[1] if len(sys.argv) == 2 else "skill-relay-v0.5.1.zip")
+with zipfile.ZipFile(out, "x") as archive:
+    for name in sorted(names):
+        source = root / name
+        if source.is_symlink() or root not in source.resolve().parents:
+            raise ValueError(name)
+        info = zipfile.ZipInfo(name, (2026, 12, 16, 0, 0, 0))
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        archive.writestr(info, source.read_bytes().replace(b"\r\n", b"\n"),
+                         compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+with zipfile.ZipFile(out) as archive:
+    assert not archive.testzip()
+    assert sorted(archive.namelist()) == sorted(names)
+print(out.name, out.stat().st_size, hashlib.sha256(out.read_bytes()).hexdigest())

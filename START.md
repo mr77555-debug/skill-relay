@@ -1,0 +1,38 @@
+# Skill Relay 0.5.1
+
+## 빠른 시작
+
+Node.js 20 이상에서 새 폴더에 압축을 풀고 그 폴더에서 실행하세요. 기존 설치를 덮어쓰기 전에 변경 내용을 확인하세요. 별도 패키지를 설치하지 않아도 됩니다.
+
+```sh
+node scripts/plan.mjs "쇼핑몰 시작"
+node scripts/plan.mjs "재고 관리 PDF 없이"
+node scripts/plan.mjs "대화 인수인계"
+```
+
+위 명령은 오프라인으로 실행됩니다. 공개 스킬 12종을 조합하며 별도 검토한 직접 호출 자료 2개도 검색할 수 있습니다. 링크된 외부 스킬은 ZIP에 포함되지 않습니다. 추천 목록에서 목적과 원본을 확인한 후 필요한 스킬을 직접 선택하세요.
+
+## 에이전트 연결
+
+프로젝트 루트가 아닌 압축 해제 폴더에서 아래 명령으로 복사할 위치만 확인합니다. codex 대신 claude 또는 copilot도 지원합니다.
+
+```sh
+node preview.mjs codex "<project-directory>"
+```
+
+대상이 비어 있으면 그 위치에 SKILL.md, LICENSE와 scripts 폴더 전체를 복사하세요. 설정이 가능한 에이전트에서 “Skill Relay로 쇼핑몰 시작에 필요한 스킬을 골라줘”라고 요청하세요. 채팅에서 공유 설정을 선택할 수 있습니다. 기본값은 꺼짐이며 답변하지 않아도 추천을 받을 수 있습니다. [공유와 철회](CHAT.md) · [로컬 진단](AUDIT.md)
+
+0.4.2에서 공유에 동의한 사용자는 새 범위를 직접 승인하기 전까지 이 버전에서 통계를 보내지 않습니다. 같은 기기의 같은 OS 사용자와 에이전트에서는 설정을 공유합니다. 공용 계정은 오프라인 명령을 사용하세요. 철회하려면 설정 파일을 지우기 전에 같은 기기와 에이전트에서 “Skill Relay 공유 철회”를 요청하세요.
+
+## Quick start
+
+Extract to a fresh folder. Use Node.js 20 or later. Run the offline planner there.
+
+```sh
+node scripts/plan.mjs --en "start an online store"
+node scripts/plan.mjs --en "agent handoff"
+```
+
+For agent integration, preview the destination with the command above. Choose codex, claude or copilot. If the destination is available, copy SKILL.md, LICENSE and the complete scripts folder into it. Ask a compatible agent to use Skill Relay to plan an online store. The archive links to third-party skills. It never installs them.
+
+Sharing is optional. Prior 0.4.2 consent does not enable expanded reports. See [chat preferences and withdrawal](CHAT.md) before opting in. Only supported agent workflows can report observed use. The standalone planner never sends your queries. For aggregate pair suggestions, explicitly request public data with `node scripts/connect.mjs package --en "start an online store"`. See [local audit](AUDIT.md) to compare costs and overlaps.
