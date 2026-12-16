@@ -78,10 +78,41 @@ const tokens=[...new Set([...terms.values()].flatMap(patterns=>[...patterns]))].
 const token='(?<![a-z0-9])(?:'+tokens.join('|')+')(?![a-z0-9])'
 const group=token+'(?: *(?:, *(?:and |or )?|/|와|과|및|하고|and |or |&) *'+token+'){0,11}'
 const negative=new RegExp('\\b(?:without|excluding|exclude|skip|omit|no) +'+group+'|'+group+'(?:은|는|을|를|도)? *(?:빼고|빼 *줘|빼 *주(?:세요|면|실)|제외(?! *(?:하지|안|없이))|없이|필요 *없(?:어|습니다|음|다|고|는|$)|필요하지 *않(?:아|습니다|음|다|고|는|$))','g')
+// Only infer completed deliverables within a recognized workflow. Owning
+// an input (e.g. a recording or a PDF) does not mean its processing is done.
+const finished=[
+ ['frontend-design','(?:상품 ?)?상세 ?페이지|(?:웹 ?|화면 ?|ui ?)?디자인|화면 ?설계','product pages?|interface design|design'],
+ ['xlsx','상품 ?관리표|재고 ?수불표|데이터 ?분석','product catalog|inventory ledger|data analysis'],
+ ['docx','발주서(?: ?초안)?|문서 ?작성','purchase orders?|the brief|a brief'],
+ ['pptx','발표 ?자료|슬라이드','slides|slide deck'],
+ ['webapp-testing','구매 ?흐름 ?검사|기능 ?검증|결제 ?테스트','checkout tests?|application testing'],
+ ['transcribe','녹음 ?전사|전사 ?작업','transcription|transcript'],
+ ['notion-meeting-intelligence','회의 ?준비|회의 ?안건','meeting prep|agenda']
+].map(([id,ko,en])=>({
+ id,
+ ko:new RegExp('(?:'+ko+')(?: ?제작)?(?:은|는|을|를|도)? *(?:이미 *|벌써 *)?(?:(?:완료했|완료됐|완성했|끝냈|끝났|만들었|해 ?놨|해 ?뒀|했)(?:어요?|고|는데|습니다|다|음|죠)|완료됨|완료되었습니다|완료(?! *(?:예정|목표|요청|전|후|못|안|필요|해야|부탁|가능|여부)))(?=$|[ .,!?])(?! *[?？])','g'),
+ en:new RegExp("\\b(?:already (?:have|made|created|finished|completed|built) (?:an? |the |my |our )?(?:"+en+")|(?:"+en+") (?:is|are) (?:already )?(?:done|finished|complete|ready))\\b(?![ ?]*\\?| (?:template|example|draft|idea|for review)\\b)",'g')
+}))
+function workflowStatus(scope,excluded){
+ let q=scope.replace(/(?:회의 ?)?녹음(?: ?파일| ?자료| ?본)?(?:은|는|이|가|도)? *없(?:습니다|어요|어|고|음|는데|다|는|$)|\b(?:(?:don['’]t|do not) have |there (?:isn['’]t|is not) |no )(?:a |any |the )?(?:meeting )?(?:audio|recordings?)\b(?! (?:device|equipment|software|issues?)\b)/g,()=>{
+  excluded.add('transcribe')
+  return ' '
+ })
+ if(!goals.some(r=>r[3].test(q))){
+  if(excluded.has('transcribe')&&/회의 ?녹음|meeting recording/.test(scope))return 'meeting workflow '+q
+  return q
+ }
+ if(/다시|수정|고쳐|검토|보완|개선|끝낸 게 아니|(?:아직|완료) ?안|완료하지|\b(?:not|never|don['’]t|haven['’]t|hasn['’]t|redo|revisit|update|review|improve|revise|edit|fix|redesign|rework|check|audit|unfinished|incomplete)\b/.test(q))return q
+ for(const {id,ko,en} of finished){
+  const omit=()=>{excluded.add(id);return ' '}
+  q=q.replace(ko,omit).replace(en,omit)
+ }
+ return q
+}
 export function constraints(scope){
  const excluded=new Set()
  let ambiguousList=false
- const query=scope.replace(negative,(phrase,offset)=>{
+ const query=workflowStatus(scope,excluded).replace(negative,(phrase,offset)=>{
   const prefix=/^(?:without|excluding|exclude|skip|omit|no) /.test(phrase)
   if(prefix ? /^\s*(?:,|\/|&|\band\b|\bor\b)/.test(scope.slice(offset+phrase.length))
             : /(?:,|\/|&|와|과|하고|및|또는)\s*$/.test(scope.slice(0,offset)))ambiguousList=true
@@ -106,7 +137,7 @@ export function planGoal(input,list,match,en=false,broad=true){
  for(const part of q.split(/[,;。]|그리고|다음으로|이어서|그다음|\b(?:then|and)\b/).slice(0,10)){
   if(part!==q&&part.trim())for(const h of match(part,{broad}))if(h.kind==='keyword')seen.add(h.name)
  }
- const narrow=/(?:만(?:\s|$|해|하|정리|필요|원해)|만으로|only\b)/.test(q)
+ const narrow=/(?:(?<![했됐냈났있없하]지)만(?:\s|$|해|하|정리|필요|원해)|만으로|only\b)/.test(q.replace(/나머지만|\bonly (?:(?:need|want|show me) )?(?:the )?remaining (?:steps|tasks)\b/g,' '))
  const launch=/시작|창업|오픈|런칭|출시|구축|전반|패키지|launch|start|set up/.test(q)
  const blocked=/세금|세무|사업자\s*등록|광고\s*집행|결제\s*연동|상표권|payment integration|run ads|tax filing/.test(q)
  const preset=definitions(list,en).find(g=>g.id===id)

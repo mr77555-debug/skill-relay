@@ -114,6 +114,7 @@ export function eligibleReferences(goal,items){
 export function allowExtras(plan,query){
  if(!plan||plan.unsupported||plan.items.length<2||!Object.hasOwn(referenceTasks,plan.id))return false
  const q=context(query)
+ if(constraints(q).excluded.size)return false
  // When the user restricts scope, retain only their own explicit reference matches.
  return !/제외|없이|말고|대신|아니라|빼|제거|생략|금지|필요\s*없|하지\s*마|원하지\s*않|만(?:\s|$|해|하|으로|[,.!?])|\b(?:only|without|not|exclude|excluding|skip|omit|no|avoid|except|instead|just|never|remove|don['’]t)\b/.test(q)
 }

@@ -31,6 +31,12 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 ## Compare workflows · 업무별 구성 비교
 
+**Continue a task · 이어서 하기** (web and GitHub main)
+
+Try `start an online store. I already have a product page` to keep the catalog and checkout tests. To revisit an existing page, say `review my product page` in the same request. The planner recognizes common phrases and can miss context. Check the steps before use.
+
+`쇼핑몰 시작. 디자인은 이미 끝냈어. 나머지만 알려줘`를 입력하면 상품 관리표와 구매 흐름 검사가 남습니다. `회의 운영. 녹음 파일은 없고 회의록만 필요해`를 입력하면 전사를 생략합니다. 지원하는 표현이 한정되어 있으니 결과를 확인하세요. v0.5.6 ZIP에서는 `쇼핑몰 시작 디자인 제외`처럼 제외할 단계를 직접 지정하세요.
+
 Open a full example or edit a shorter plan in your browser. No installation required.
 전체 예시와 일부 단계를 뺀 구성을 비교하세요. 웹에서 필요한 단계만 남긴 뒤 실행 요청을 복사할 수 있습니다.
 
