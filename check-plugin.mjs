@@ -8,9 +8,16 @@ const root=fileURLToPath(new URL('.',import.meta.url))
 const bundle=join(root,'plugins','skill-relay')
 const skill=join(bundle,'skills','skill-relay')
 const files=['LICENSE','SKILL.md','scripts/catalog.json','scripts/sources.lock.json','scripts/verify.mjs','scripts/relay.mjs','scripts/online.mjs','scripts/connect.mjs','scripts/packages.mjs','scripts/plan.mjs','scripts/audit.mjs','scripts/chat.mjs','scripts/discovery.mjs','scripts/manual-references.mjs']
+files.push('agents/openai.yaml')
 const text=p=>readFileSync(p,'utf8').replaceAll('\r\n','\n')
 const manifest=JSON.parse(text(join(bundle,'plugin.json')))
 const claude=JSON.parse(text(join(root,'.claude-plugin/plugin.json')))
+const ui=manifest.extensions['com.openai'].interface
+const metadata=text(join(root,'agents/openai.yaml'))
+assert.ok(metadata.includes('display_name: '+JSON.stringify(ui.displayName)))
+assert.ok(metadata.includes('short_description: '+JSON.stringify(ui.shortDescription)))
+const example=JSON.parse(metadata.match(/default_prompt: (".*")/)[1])
+assert.ok(example.includes('$skill-relay'))
 assert.equal(claude.version,manifest.version,'CLI hosts must report the same release')
 assert.equal(claude.name,manifest.name)
 const market=JSON.parse(text(join(root,'.agents/plugins/marketplace.json')))
@@ -39,4 +46,12 @@ for(const [query,name] of [['fix GitHub Actions CI','gh-fix-ci'],['파워포인�
  const out=execFileSync(process.execPath,['scripts/relay.mjs',query],{cwd:skill,encoding:'utf8'})
  assert.ok(out.includes(name)&&out.includes('SHA-256'))
 }
-console.log('Plugin manifest, file parity and offline queries passed')
+const store=['xlsx','frontend-design','webapp-testing']
+const expected=[store,['xlsx','docx','pptx'],['gh-fix-ci'],store]
+const prompts=[...ui.defaultPrompt,example]
+assert.equal(prompts.length,expected.length)
+for(const [i,prompt] of prompts.entries()){
+ const out=execFileSync(process.execPath,['scripts/plan.mjs',prompt],{cwd:skill,encoding:'utf8'})
+ assert.deepEqual(JSON.parse(out).items.map(x=>x.name),expected[i],prompt)
+}
+console.log('Plugin manifest, file parity, four starter prompts and offline queries passed')

@@ -179,6 +179,16 @@ Choose one installation method to avoid duplicate skills. 중복 설치를 피�
 
 ### Codex plugin
 
+After setup, try a starter prompt from the [plugin manifest](plugins/skill-relay/plugin.json). If your client does not show suggestions, paste one into a new chat. These examples are available on the main branch. The v0.5.3 ZIP predates the new display settings.
+
+설치 후 새 채팅에서 아래 예시 중 하나를 입력하세요. 추천 결과의 스킬은 별도로 검토하고 선택할 수 있습니다.
+
+| Prompt · 시작 문구 | Suggested steps · 추천 단계 |
+| --- | --- |
+| Skill Relay로 쇼핑몰 시작에 필요한 스킬을 추천해 줘. | `xlsx` → `frontend-design` → `webapp-testing` |
+| Use Skill Relay to plan a sales report. | `xlsx` → `docx` → `pptx` |
+| Use Skill Relay to find a skill for GitHub Actions CI failures. | `gh-fix-ci` |
+
 Requires Node.js 20+ and a Codex CLI with `codex plugin add`. Review the [marketplace](.agents/plugins/marketplace.json) and [plugin files](plugins/skill-relay) first. The first command registers a source in your Codex configuration. The second lists available plugins. Only the last command installs the skill.
 
 Node.js 20 이상과 `codex plugin add`를 지원하는 CLI에서 사용할 수 있습니다. 첫 명령은 Codex 설정에 이 저장소를 등록하고, 두 번째는 목록을 표시합니다. 설치하려면 마지막 명령을 실행하세요.

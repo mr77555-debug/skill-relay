@@ -2,5 +2,21 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skill-relay",
   "version": "0.5.3",
-  "description": "Compare 12 GitHub skills in English or Korean using offline Node.js search, pinned sources and file hashes."
+  "description": "Find GitHub skills for a task, plan a workflow and check for overlap in English or Korean. Offline search requires Node.js 20+.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Skill Relay",
+        "shortDescription": "Find GitHub skills for your workflow · 업무별 스킬 추천",
+        "longDescription": "Compare 12 catalog skills and review their sources. Get a step-by-step plan in Korean or English. Sharing is optional. 추천된 스킬은 자동으로 설치되지 않습니다.",
+        "category": "Productivity",
+        "websiteURL": "https://skill-relay-online-v03.kisikisi89.chatgpt.site/",
+        "defaultPrompt": [
+          "Skill Relay로 쇼핑몰 시작에 필요한 스킬을 추천해 줘.",
+          "Use Skill Relay to plan a sales report.",
+          "Use Skill Relay to find a skill for GitHub Actions CI failures."
+        ]
+      }
+    }
+  }
 }

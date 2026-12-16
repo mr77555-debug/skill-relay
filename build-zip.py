@@ -5,7 +5,7 @@ import sys
 import zipfile
 
 root = Path(__file__).resolve().parent
-names = ["SKILL.md", "LICENSE", "START.md", "CHAT.md", "AUDIT.md", "CONNECT.md", "preview.mjs"]
+names = ["SKILL.md", "agents/openai.yaml", "LICENSE", "START.md", "CHAT.md", "AUDIT.md", "CONNECT.md", "preview.mjs"]
 names.extend("scripts/" + filename for filename in (
     "audit.mjs", "catalog.json", "chat.mjs", "connect.mjs", "discovery.mjs",
     "manual-references.mjs", "online.mjs", "packages.mjs", "plan.mjs", "relay.mjs",
