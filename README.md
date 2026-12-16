@@ -4,6 +4,26 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 하려는 업무를 설명하면 관련 GitHub 스킬과 작업 순서를 추천합니다. 설치된 스킬의 기능 중복과 비용도 기기에서 확인할 수 있습니다.
 
+**[Download offline HTML · 설치 없이 HTML 한 파일로 사용](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/offline)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/offline?verify=1) · [Source](skill-relay.html)
+
+Open the saved file in a browser. Pick a task, uncheck unnecessary steps and copy the remaining instructions into your agent. No Node.js or account needed. HTML requests are counted separately. Search runs locally. Opening a source link visits GitHub.
+
+저장한 HTML을 브라우저로 열고 업무를 입력하세요. 불필요한 단계를 해제하고 채팅 요청을 복사할 수 있습니다. HTML 요청 수는 별도 집계합니다. 검색은 기기 안에서 처리하며 원본 링크를 열면 GitHub에 연결됩니다.
+
+<details>
+<summary>Verify or rebuild the offline file · 오프라인 파일 검증과 재생성</summary>
+
+SHA-256 · `72a3d62185c1c1cc19cce7eb412edfc9ce9d4d7e4b13bfd4b43d539b725d7c0a`
+
+Run from this repository with Node.js 20+. The build writes `skill-relay.html` in the repository root. It uses the local catalog and planner. No online rankings, chat reporting or automatic installs.
+
+```sh
+node build-offline.mjs
+node offline-test.mjs
+```
+
+</details>
+
 **[Download ZIP · v0.5.9 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
 
 [Offline candidate search · 공개 후보 오프라인 검색](#offline-candidate-search) · [Latest ZIP · 항상 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?src=readme) · [Check current version and hash · 최신 버전과 해시 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?verify=1)

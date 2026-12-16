@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VyEbanNMZkPWme9cDthbnCKlon7wv22T3ziPjPHvh9U='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Skill Relay · Offline planner</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f5ee;color:#172e2c;font:16px/1.6 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:28px 22px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c8d4cd;padding-bottom:17px}header b{font-size:20px;letter-spacing:-.6px}small{font-size:13px;color:#46625c}h1{font-size:clamp(25px,5vw,38px);line-height:1.3;letter-spacing:-1px;margin:34px 0 12px}h2{font-size:21px;margin:24px 0 10px}textarea,button{font:inherit;border-radius:10px;border:1px solid #96aca1;background:white;color:inherit}textarea{width:100%;padding:15px;resize:vertical;display:block;margin-bottom:12px}button{padding:7px 13px;cursor:pointer}button:hover{background:#e1eee7}:focus-visible{outline:3px solid #c64b00;outline-offset:3px}#examples{display:flex;gap:7px;flex-wrap:wrap}#examples button{font-size:14px}article{background:white;border:1px solid #d6ded8;border-radius:14px;padding:16px 20px;margin:10px 0}p{margin:7px 0}a{color:#006451;overflow-wrap:anywhere}footer{margin-top:20px}#copy{background:#075e50;color:white}#prompt{margin-top:12px}#notice{margin-top:20px;display:block}label{cursor:pointer}input{accent-color:#075e50;width:17px;height:17px;vertical-align:middle}code{font-size:14px}
+</style></head><body><main>
+<header><b>Skill Relay　<small>OFFLINE / 0.5.9</small></b><button id="lang">English</button></header>
+<h1><label id="heading" for="goal">어떤 일을 하시나요?</label></h1>
+<textarea id="goal" rows="2" maxlength="3000" autocomplete="off" spellcheck="false"></textarea>
+<div id="examples"></div><small id="notice"></small>
+<section id="out" aria-live="polite"></section>
+<footer><button id="copy" hidden></button><small id="status" role="status"></small></footer>
+<textarea hidden rows="7" id="prompt" readonly aria-label="Agent prompt"></textarea>
+<noscript>JavaScript로 이 기기에서 검색합니다. Enable JavaScript for local search.</noscript>
+</main><script>'use strict'
+;
+const catalog=[{"name":"xlsx","purpose":"스프레드시트 편집 · Spreadsheets","tags":["엑셀","스프레드시트","xlsx","excel","csv","spreadsheet"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md","sha256":"f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6"},{"name":"pdf","purpose":"PDF 처리 · PDF documents","tags":["pdf","피디에프"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md","sha256":"d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee"},{"name":"docx","purpose":"워드 문서 · Word documents","tags":["워드","docx","word"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/SKILL.md","sha256":"895d5aa6c4cd98e4aed4c995d846f056f3549086e79bcd6617afea6014f82288"},{"name":"pptx","purpose":"발표 자료 · Presentations","tags":["ppt","pptx","powerpoint","슬라이드","발표자료","발표","프레젠테이션"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/SKILL.md","sha256":"598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e"},{"name":"skill-creator","purpose":"스킬 제작 · Skill authoring","tags":["스킬제작","스킬만들","skill-creator","create-skill"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md","sha256":"dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf"},{"name":"frontend-design","purpose":"웹 UI 디자인 · Frontend design","tags":["프론트엔드","웹디자인","랜딩페이지","frontend","landing"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md","sha256":"d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"},{"name":"mcp-builder","purpose":"MCP 서버 제작 · MCP servers","tags":["mcp"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md","sha256":"b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c"},{"name":"webapp-testing","purpose":"웹 앱 테스트 · Web testing","tags":["웹테스트","웹앱테스트","브라우저테스트","webapp"],"url":"https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md","sha256":"51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"},{"name":"gh-fix-ci","purpose":"CI 오류 분석 · GitHub Actions","tags":["ci","actions","빌드실패"],"url":"https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md","sha256":"7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26"},{"name":"transcribe","purpose":"음성 전사 · Transcription","tags":["녹취","전사","transcribe","transcription"],"url":"https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe/SKILL.md","sha256":"f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09"},{"name":"notion-meeting-intelligence","purpose":"Notion 회의 준비 · Meeting prep","tags":["회의준비","미팅준비","meeting"],"url":"https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-meeting-intelligence/SKILL.md","sha256":"bad61faccbbe0f2cab53bcfbc4cb22f847ba8593ef14c2e37fea5b9b03346332"},{"name":"playwright","purpose":"브라우저 자동화 · Browser automation","tags":["playwright","브라우저자동화","browser"],"url":"https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/SKILL.md","sha256":"0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8"}]
+;
+const {context,constraints,planGoal,resolveWorkflow}=(()=>{
+// No network or storage. Only catalog IDs and predefined instructions leave this function.
+const roles={
+ stock:['xlsx','상품 관리표','Product catalog','SKU별 옵션, 원가, 판매가와 재고를 한 표로 정리하세요.','Build a SKU table with variants, costs, prices and stock.'],
+ inventory:['xlsx','재고 수불표','Inventory ledger','품번별 기초재고, 입고, 출고, 반품과 발주점을 정리하고 부족한 품목을 표시하세요.','Track opening stock, receipts, dispatches and returns. Flag SKUs below their reorder points.'],
+ invoice:['pdf','거래명세서 대조','Delivery notes','PDF 명세서에서 품번과 수량을 추출해 입고표와 대조하세요.','Extract line items from PDF delivery notes and compare them with receipts.'],
+ order:['docx','발주서 초안','Purchase orders','부족한 품목을 공급사별로 묶어 발주서 초안을 만드세요.','Group low-stock SKUs by supplier and draft purchase orders.'],
+ product:['frontend-design','상품 상세페이지','Product page','모바일에서 옵션, 가격, 배송·반품 안내가 보이도록 설계하세요.','Design mobile product pages with variants, pricing, shipping and return details.'],
+ checkout:['webapp-testing','구매 흐름 검사','Checkout tests','테스트 환경에서 장바구니와 결제 직전까지 점검하세요. 실제 주문은 만들지 마세요.','Test the cart and checkout in a sandbox. Stop before placing an order.'],
+ build:['frontend-design','화면 설계','Interface design','주요 화면과 모바일 사용자 동선을 설계하세요.','Design key screens and mobile user journeys.'],
+ test:['webapp-testing','기능 검증','Application testing','테스트 환경에서 정상 동작과 오류 상황을 확인하세요.','Check expected behavior and failure cases in a test environment.'],
+ browser:['playwright','반복 동작 자동화','Browser automation','허용한 사이트의 반복 조회와 화면 확인을 자동화하세요.','Automate repeat checks on authorized sites.'],
+ report:['xlsx','데이터 분석','Data analysis','중복과 누락을 확인한 뒤 핵심 수치를 표로 정리하세요.','Check duplicates and missing values, then summarize key metrics.'],
+ brief:['docx','문서 작성','Write a brief','근거와 결정 사항을 편집 가능한 문서로 작성하세요.','Draft an editable brief with evidence and decisions.'],
+ slides:['pptx','발표 자료','Slides','핵심 수치와 다음 행동을 슬라이드로 구성하세요.','Turn key figures and next steps into slides.'],
+ speech:['transcribe','녹음 전사','Transcription','허가된 녹음만 전사하고 고유명사를 확인하세요.','Transcribe authorized audio and check names.'],
+ agenda:['notion-meeting-intelligence','회의 준비','Meeting prep','결정이 필요한 질문과 안건을 Notion에 정리하세요.','Organize open questions and decisions in a Notion agenda.'],
+ skill:['skill-creator','스킬 제작','Build a skill','반복 절차와 검증 기준을 SKILL.md에 작성하세요.','Define repeatable steps and checks in SKILL.md.'],
+ mcp:['mcp-builder','도구 연동','MCP integration','필요한 API만 골라 읽기 전용 도구부터 설계하세요.','Select necessary APIs and design read-only tools first.']
+}
+/** @type {Array<[string,string,string,RegExp,string[],string,string]>} */
+const goals=[
+ ['inventory','재고 관리','Inventory management',/재\s*고|수불|입출고|발주서|거래명세서|창고\s*관리|\binventory\b|stock (?:management|control|levels?)|purchase orders?/,['inventory','invoice','order'],'실제 발주와 ERP 동기화는 별도로 진행하세요.','ERP synchronization and order submission require separate steps.'],
+ ['store','쇼핑몰 시작','Online store',/쇼핑\s*몰|쇼핑몰|스마트\s*스토어|온라인\s*(?:판매|스토어|상점)|자사몰|이커머스|전자상거래|카페24|쇼피파이|shopify|\b(?:online (?:store|shop)|e-?commerce|webshop)\b/,['stock','product','checkout'],'결제 연동, 입점 심사, 세무와 광고 집행은 별도입니다.','Payments, store approval, taxes and ad campaigns need separate tools.'],
+ ['site','웹 서비스 출시','Website launch',/웹\s*(?:사이트|서비스|앱)|홈페이지|랜딩\s*페이지|웹페이지|\b(?:website|web app|landing page)\b/,['build','test','browser'],'호스팅과 실제 배포는 포함되지 않습니다.','Hosting and deployment are separate.'],
+ ['pitch','사업 계획과 투자 발표','Business planning',/사업\s*계획|투자\s*유치|피치\s*덱|\b(?:pitch deck|business plan(?:ning)?|fundraising)\b/,['report','brief','slides'],'재무 가정과 출처를 확인하세요.','Verify financial assumptions and sources.'],
+ ['report','분석 보고서','Analysis report',/분석\s*보고서|(?:매출|실적|데이터|분기|시장|월간).{0,12}(?:보고|분석|발표)|\b(?:analysis report|sales report|quarterly report|data analysis)\b/,['report','brief','slides'],'원본 데이터의 품질과 이용 권한을 확인하세요.','Check source quality and permissions.'],
+ ['meeting','회의 운영','Meeting workflow',/회의\s*(?:운영|진행|관리|록|정리|녹음|준비)|미팅\s*(?:운영|정리)|meeting (?:workflow|minutes|recording)/,['agenda','speech','brief'],'녹음이 없다면 전사를 제외하세요.','Skip transcription if there is no recording.'],
+ ['agent','에이전트 도구 제작','Agent tooling',/에이전트.{0,12}(?:도구|자동화|연동)|agent (?:tooling|integration)/,['skill','mcp'],'외부 도구에 필요한 권한을 확인하세요.','Review permissions for external services.']
+]
+const cues={
+ xlsx:/주문\s*(?:관리|정리|내역|데이터|목록)|상품\s*(?:등록|목록|관리)|가격표|엑셀|스프레드\s*시트|수불표|입출고|\b(?:orders? spreadsheet|excel|sku|spreadsheet|csv)\b/,
+ pdf:/pdf|피디에프|거래\s*명세|납품서|delivery note/,
+ docx:/발주서|purchase orders?|워드|회의록|docx|word document/,
+ 'frontend-design':/상품\s*페이지|상세\s*페이지|웹\s*디자인|product page|storefront|web design/,
+ 'webapp-testing':/구매\s*(?:경로|흐름)|장바구니|테스트|결제.{0,6}(?:검증|점검)|\b(?:checkout tests?|cart|testing|test)\b/,
+ transcribe:/녹음|전사|음성|\b(?:audio|recording|transcribe)\b/,
+ 'notion-meeting-intelligence':/안건|회의\s*준비|agenda/,
+ pptx:/슬라이드|파워포인트|pptx?|slides|powerpoint/,
+ playwright:/브라우저\s*자동화|playwright|browser automation/
+}
+function definitions(list,en=false){
+ return goals.map(([id,a,b,,keys,c,d])=>({id,title:en?b:a,limit:en?d:c,items:keys.map(k=>{
+  const [name,u,v,w,x]=roles[k]
+  return {name,step:en?v:u,instruction:en?x:w,source:list.find(s=>s.name===name).url}
+ })}))
+}
+function context(input){
+ const lines=input.normalize('NFKC').toLowerCase().slice(-3000).split(/\n/).map(x=>x.trim()).filter(x=>x&&!/^(?:assistant|system|tool|도우미|시스템|ai|챗봇)\s*:/.test(x))
+ const text=lines.join(' ').split(/주제\s*변경|다른\s*얘기|새\s*주제|new topic|switch to/).pop().replace(/\s+/g,' ').trim()
+ return text
+}
+// Parse explicit lists locally before ranking, including bilingual skill IDs.
+const aliases={
+ xlsx:'xlsx|excel|spreadsheets?|엑셀|스프레드 ?시트|주문 관리',
+ pdf:'pdfs?|피디에프|거래 ?명세서|납품서|delivery notes?',
+ docx:'docx|word documents?|워드|발주서|purchase orders?',
+ pptx:'pptx?|powerpoint|slides?|슬라이드|파워포인트',
+ transcribe:'transcribe|transcription|recordings?|녹음|음성 전사|전사',
+ 'frontend-design':'frontend-design|product pages?|상세 ?페이지',
+ 'webapp-testing':'webapp-testing|checkout tests?|testing|tests?|테스트|구매 흐름 검사',
+ playwright:'playwright|browser automation|브라우저 자동화',
+ 'notion-meeting-intelligence':'notion-meeting-intelligence|agenda|안건',
+ 'gh-fix-ci':'gh-fix-ci|github actions',
+ 'mcp-builder':'mcp-builder|mcp 서버',
+ 'skill-creator':'skill-creator|스킬 제작'
+}
+// Include the exact step names shown in both languages and prefer whole labels.
+const terms=new Map(Object.entries(aliases).map(([id,pattern])=>[id,new Set(pattern.split('|'))]))
+for(const [id,ko,en] of Object.values(roles)){
+ for(const label of [ko,en]){
+  const literal=label.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+  terms.get(id).add(literal.replaceAll(' ',' ?'))
+ }
+}
+terms.get('frontend-design').add('(?:웹 ?|화면 ?|ui ?)?디자인').add('(?:web |ui |frontend )?design(?! (?:experience|skills|background|knowledge|expertise)\\b)')
+const labels=[...terms].map(([id,patterns])=>({id,rx:new RegExp('^(?:'+[...patterns].join('|')+')$')}))
+const tokens=[...new Set([...terms.values()].flatMap(patterns=>[...patterns]))].sort((a,b)=>b.length-a.length)
+const token='(?<![a-z0-9])(?:'+tokens.join('|')+')(?![a-z0-9])'
+const group=token+'(?: *(?:, *(?:and |or )?|/|와|과|및|하고|and |or |&) *'+token+'){0,11}'
+const negative=new RegExp('\\b(?:without|excluding|exclude|skip|omit|no) +'+group+'|'+group+'(?:은|는|을|를|도)? *(?:빼고|빼 *줘|빼 *주(?:세요|면|실)|제외(?! *(?:하지|안|없이))|없이|필요 *없(?:어|습니다|음|다|고|는|$)|필요하지 *않(?:아|습니다|음|다|고|는|$))','g')
+// Only infer completed deliverables within a recognized workflow. Owning
+// an input (e.g. a recording or a PDF) does not mean its processing is done.
+const finished=[
+ ['frontend-design','(?:상품 ?)?상세 ?페이지|(?:웹 ?|화면 ?|ui ?)?디자인|화면 ?설계','product pages?|interface design|design'],
+ ['xlsx','상품 ?관리표|재고 ?수불표|데이터 ?분석','product catalog|inventory ledger|data analysis'],
+ ['docx','발주서(?: ?초안)?|문서 ?작성','purchase orders?|the brief|a brief'],
+ ['pptx','발표 ?자료|슬라이드','slides|slide deck'],
+ ['webapp-testing','구매 ?흐름 ?검사|기능 ?검증|결제 ?테스트','checkout tests?|application testing'],
+ ['transcribe','녹음 ?전사|전사 ?작업','transcription|transcript'],
+ ['notion-meeting-intelligence','회의 ?준비|회의 ?안건','meeting prep|agenda']
+].map(([id,ko,en])=>({
+ id,
+ ko:new RegExp('(?:'+ko+')(?: ?제작)?(?:은|는|을|를|도)? *(?:이미 *|벌써 *)?(?:(?:완료했|완료됐|완성했|끝냈|끝났|만들었|해 ?놨|해 ?뒀|했)(?:어요?|고|는데|습니다|다|음|죠)|완료됨|완료되었습니다|완료(?! *(?:예정|목표|요청|전|후|못|안|필요|해야|부탁|가능|여부)))(?=$|[ .,!?])(?! *[?？])','g'),
+ en:new RegExp("\\b(?:already (?:have|made|created|finished|completed|built) (?:an? |the |my |our )?(?:"+en+")|(?:"+en+") (?:is|are) (?:already )?(?:done|finished|complete|ready))\\b(?![ ?]*\\?| (?:template|example|draft|idea|for review)\\b)",'g')
+}))
+function workflowStatus(scope,excluded,record){
+ let q=scope.replace(/(?:회의 ?)?녹음(?: ?파일| ?자료| ?본)?(?:은|는|이|가|도)? *없(?:습니다|어요|어|고|음|는데|다|는|$)|\b(?:(?:don['’]t|do not) have |there (?:isn['’]t|is not) |no )(?:a |any |the )?(?:meeting )?(?:audio|recordings?)\b(?! (?:device|equipment|software|issues?)\b)/g,()=>{
+  excluded.add('transcribe')
+  return ' '
+ })
+ if(!goals.some(r=>r[3].test(q))){
+  if(excluded.has('transcribe')&&/회의 ?녹음|meeting recording/.test(scope))return 'meeting workflow '+q
+  return q
+ }
+ if(/다시|수정|고쳐|검토|보완|개선|끝낸 게 아니|(?:아직|완료) ?안|완료하지|\b(?:not|never|don['’]t|haven['’]t|hasn['’]t|redo|revisit|update|review|improve|revise|edit|fix|redesign|rework|check|audit|unfinished|incomplete)\b/.test(q))return q
+ for(const {id,ko,en} of finished){
+  const omit=phrase=>{record(id,phrase);excluded.add(id);return ' '}
+  q=q.replace(ko,omit).replace(en,omit)
+ }
+ return q
+}
+function constraints(scope,record=(_id,_phrase)=>{}){
+ const excluded=new Set()
+ let ambiguousList=false
+ const query=workflowStatus(scope,excluded,record).replace(negative,(phrase,offset)=>{
+  const prefix=/^(?:without|excluding|exclude|skip|omit|no) /.test(phrase)
+  if(prefix ? /^\s*(?:,|\/|&|\band\b|\bor\b)/.test(scope.slice(offset+phrase.length))
+            : /(?:,|\/|&|와|과|하고|및|또는)\s*$/.test(scope.slice(0,offset)))ambiguousList=true
+  for(const term of phrase.match(new RegExp(token,'g'))??[]){
+   const label=labels.find(x=>x.rx.test(term))
+   if(label){record(label.id,term);excluded.add(label.id)}
+  }
+  return ' '
+ })
+ return {excluded,q:query.trim(),ambiguousList}
+}
+
+const groups={
+ inventory:['documents','automation'],
+ store:['design','development','automation','documents'],
+ site:['design','development','automation'],
+ pitch:['documents'],
+ report:['documents'],
+ meeting:['meetings'],
+ agent:['development','automation']
+}
+
+// A combined plan is a template, not an observed user goal. An account
+// category must cover both skills in their remaining workflow roles.
+function evidenceScope(id){
+ if(typeof id!=='string')return null
+ if(Object.hasOwn(groups,id))return {key:id,tasks:groups[id],accepts:(task,_names)=>groups[id].includes(task)}
+ const match=/^(joint-([a-z]+)-([a-z]+))(?:-([a-f]{1,3}))?$/.exec(id)
+ if(!match||match[2]===match[3])return null
+ const parts=match.slice(2,4).map(k=>goals.find(g=>g[0]===k))
+ if(!parts[0]||!parts[1])return null
+ const tasks=[...new Set(parts.flatMap(p=>groups[p[0]]))]
+ const skip=match[4]||''
+ const accepts=(task,names)=>Array.isArray(names)&&names.every(name=>parts.some((p,n)=>
+  groups[p[0]].includes(task)&&p[4].some((key,i)=>roles[key][0]===name&&!skip.includes('abcdef'[3*n+i]))))
+ return {key:match[1],tasks,accepts}
+}
+
+// Compose exactly two named workflows. The link carries only known workflow IDs.
+function resolveWorkflow(id,list,en=false){
+ if(typeof id!=="string")return null
+ const presets=definitions(list,en)
+ const single=presets.find(x=>x.id===id)
+ if(single)return single
+ const pair=/^joint-([a-z]+)-([a-z]+)(?:-([a-f]{1,3}))?$/.exec(id)
+ if(!pair||pair[1]===pair[2])return null
+ const parts=pair.slice(1,3).map(k=>presets.find(x=>x.id===k))
+ if(!parts[0]||!parts[1])return null
+ const items=[]
+ const skip=pair[3]||''
+ if(skip!==[...new Set(skip)].sort().join(''))return null
+ const omitted=new Set()
+ for(const [n,part] of parts.entries())for(const [i,item] of part.items.entries()){
+  if(skip.includes('abcdef'[n*3+i])){
+   if(omitted.has(item.name))return null
+   omitted.add(item.name)
+   if(!parts[1-n].items.some(other=>other.name===item.name&&other.step!==item.step))return null
+   continue
+  }
+  const optional=part.id==='inventory'&&i>0
+  const same=items.find(x=>x.name===item.name)
+  if(!same)items.push({...item,optional})
+  else{
+   same.optional=same.optional&&optional
+   if(same.step!==item.step){
+    same.step+=' + '+item.step
+    same.instruction+=' '+item.instruction
+   }
+  }
+ }
+ items.sort((a,b)=>Number(a.optional)-Number(b.optional))
+ return {id,title:parts.map(x=>x.title).join(' + '),limit:parts.map(x=>x.limit).join(' '),items}
+}
+// An omitted deliverable can share a skill with work that is still needed.
+// Encode only its fixed position in the pair, never the original wording.
+function remainingRoles(joint,omissions,excluded){
+ const ids=joint.split('-').slice(1)
+ const steps=ids.flatMap(id=>goals.find(g=>g[0]===id)[4].map(k=>roles[k]))
+ const skip=[]
+ for(const [name,phrases] of omissions){
+  const same=steps.filter(r=>r[0]===name)
+  if(same.length!==2||same[0]===same[1])continue
+  const matches=phrases.map(phrase=>{
+   const text=phrase.replaceAll(' ','')
+   return same.find(r=>[r[1],r[2].toLowerCase()].some(label=>text.includes(label.replaceAll(' ',''))))
+  })
+  if(!matches[0]||!matches.every(r=>r===matches[0]))continue
+  excluded.delete(name)
+  skip.push('abcdef'[steps.indexOf(matches[0])])
+ }
+ return skip.length?joint+'-'+skip.sort().join(''):joint
+}
+function joinedGoal(q){
+ if(/또는|아니면|말고|빼고|하지 ?마|필요 ?없|대신|제외|없이|\b(?:or|instead|not|without|skip|exclude|except|no)\b/.test(q))return null
+ const matches=goals.filter(r=>r[3].test(q))
+ if(matches.length!==2)return null
+ const clauses=q.split(/그리고|이어서|그다음|다음으로|하고|만들고|열고|및|[+&]|[와과](?=\s)|\b(?:and|then|also|plus)\b/)
+ const order=[]
+ for(const clause of clauses){
+  const hits=matches.filter(r=>r[3].test(clause))
+  if(hits.length>1)return null
+  if(hits.length&&!order.includes(hits[0][0]))order.push(hits[0][0])
+ }
+ return order.length===2?'joint-'+order.join('-'):null
+}
+function planGoal(input,list,match,en=false,broad=true){
+ const text=context(input)
+ const scope=text.split(/말고|대신|아니라/).pop().trim()
+ const omissions=new Map()
+ const {q,excluded}=constraints(scope,(id,phrase)=>{
+  if(!omissions.has(id))omissions.set(id,[])
+  omissions.get(id).push(phrase)
+ })
+ if((!q&&!excluded.size)||/번역|맞춤법|단어 뜻|쇼핑몰에서.{0,10}(?:구매|환불|사고|사려)|\b(?:translate|spelling|definition|buy from)\b/.test(q))return null
+ const rule=goals.find(r=>r[3].test(q))||goals.find(r=>scope!==text&&r[3].test(constraints(text).q)&&!new RegExp('(?:재고|쇼핑몰|회의|홈페이지)\\s*(?:말고|대신)').test(text))
+ const primary=rule?.[0]||'custom'
+ const seen=new Set(Object.entries(cues).filter(([,rx])=>rx.test(q)).map(([n])=>n))
+ const hits=match(q,{broad})
+ for(const h of hits)if(h.kind==='keyword'||!rule)seen.add(h.name)
+ for(const part of q.split(/[,;。]|그리고|다음으로|이어서|그다음|\b(?:then|and)\b/).slice(0,10)){
+  if(part!==q&&part.trim())for(const h of match(part,{broad}))if(h.kind==='keyword')seen.add(h.name)
+ }
+ const narrow=/(?:(?<![했됐냈났있없하]지)만(?:\s|$|해|하|정리|필요|원해)|만으로|only\b)/.test(q.replace(/나머지만|\bonly (?:(?:need|want|show me) )?(?:the )?remaining (?:steps|tasks)\b/g,' '))
+ const launch=/시작|창업|오픈|런칭|출시|구축|전반|패키지|launch|start|set up/.test(q)
+ const blocked=/세금|세무|사업자\s*등록|광고\s*집행|결제\s*연동|상표권|payment integration|run ads|tax filing/.test(q)
+ const joint=rule&&!blocked&&!narrow&&joinedGoal(q)
+ const id=joint?remainingRoles(joint,omissions,excluded):primary
+ const preset=resolveWorkflow(id,list,en)
+ const items=[]
+ const add=(x,optional=false)=>{if(!excluded.has(x.name)&&!items.some(y=>y.name===x.name))items.push({...x,optional})}
+ if(preset){
+  for(const [i,x] of preset.items.entries()){
+   if(joint)add(x,x.optional&&!seen.has(x.name))
+   else if(seen.has(x.name)||(id==='inventory'&&i===0&&narrow&&!seen.size&&!blocked&&/재\s*고|수불|입출고|inventory/.test(q)))add(x)
+   else if(!blocked&&!narrow&&(!seen.size||launch||(id==='inventory'&&i===0)))add(x,id==='inventory'&&i>0)
+  }
+ }
+ for(const name of seen){
+  const entry=list.find(x=>x.name===name)
+  if(!entry)continue
+  const purpose=entry.purpose.split(' · ')[en?1:0]
+  const generic=Object.entries(roles).find(([key,r])=>!['stock','product','checkout','invoice','inventory','order'].includes(key)&&r[0]===name)?.[1]
+  const instruction=generic?generic[en?4:3]:name==='pdf'?(en?'Extract the relevant PDF sections and verify against the original.':'PDF에서 필요한 내용을 추출해 원본과 대조하세요.'):(en?'Review the first failing GitHub Actions step.':'GitHub Actions에서 첫 실패 단계의 로그를 확인하세요.')
+  add({name,source:entry.url,step:purpose,instruction})
+ }
+ if(!excluded.size&&!rule&&items.length<2&&(!items.length||hits.some(h=>h.name===items[0].name)))return null
+ return {id,title:preset?.title||(en?'Your workflow':'요청한 업무 조합'),items:items.slice(0,6),limit:preset?.limit||'',unsupported:blocked}
+}
+
+return {context,constraints,planGoal,resolveWorkflow}})()
+;
+const {match}=(()=>{
+
+
+
+function matchesActions(tag, q) {
+  const failure = /(?:깃허브|\bgithub)\s*(?:액션|actions)(?:에서|이|의)?\s*(?:자꾸\s*)?(?:(?:워크플로우?|빌드|테스트|배포|실행)(?:가|이)?\s*)?(?:실패|오류|에러|깨졌)/u
+  const documentTask = /번역|맞춤법|(?:pdf|엑셀|표)로\s*(?:변환|만들)/u
+  if (documentTask.test(q) && !/고쳐|해결해|분석해|디버깅해/u.test(q)) return false
+  if (tag === '빌드실패') return /빌드\s*실패/u.test(q)
+  return failure.test(q) || /\bgithub[ -]+actions\b/.test(q)
+}
+
+function matches(tag, q, compact, words) {
+  if (tag === '워드') return /(?:^|[^가-힣]|마이크로소프트)워드/u.test(q)
+  if (tag === '발표') return /발표(?:준비|용|자료|화면|슬라이드|문서|덱|대본|연습)/u.test(compact)
+  if (tag === '전사') return /(?:오디오|음성|녹음|영상|동영상|통화|인터뷰|소리).{0,12}전사|전사(?:해|하|작업|요청|해주세요)/.test(compact)
+  if (tag === 'actions' || tag === '빌드실패') return matchesActions(tag, q)
+  if (tag === 'meeting') return /\bmeeting (prep|brief|agenda)\b|\bprepare (?:for )?(?:a |the )?meeting\b/.test(q)
+  if (tag === 'landing') return /\blanding[ -]pages?\b/.test(q)
+  if (tag === 'browser') return /\bbrowser automation\b|\bautomate (?:the )?browser\b/.test(q)
+  if (tag === 'word') return /\b(?:microsoft|ms) word\b|\bword (?:document|file)s?\b/.test(q)
+  if (tag === 'create-skill') return /\b(?:create|build|write|make)[ -]+(?:(?:an?|new|agent)[ -]+)*skills?\b/.test(q)
+  if (tag === 'skill-creator') return /\bskill[ -]creator\b/.test(q)
+  return /^[a-z0-9]+$/.test(tag) ? words.has(tag) : compact.includes(tag)
+}
+const related = {
+  "xlsx": [
+    "구글 시트",
+    "google sheets",
+    "표 정리",
+    "주문 데이터",
+    "tabular data",
+    "workbook",
+    "엑샐",
+    "excel sheet"
+  ],
+  "pdf": [
+    "스캔 문서",
+    "문서 병합",
+    "scanned document",
+    "merge documents"
+  ],
+  "docx": [
+    "보고서 작성",
+    "문서 초안",
+    "write a report"
+  ],
+  "pptx": [
+    "presentation slides",
+    "make slides",
+    "create slides",
+    "피치덱",
+    "강의 자료",
+    "slide deck",
+    "pitch deck"
+  ],
+  "skill-creator": [
+    "스킬 설계",
+    "스킬 작성",
+    "스킬 개발",
+    "author a skill"
+  ],
+  "frontend-design": [
+    "화면 설계",
+    "홈페이지 디자인",
+    "web design",
+    "design a website"
+  ],
+  "mcp-builder": [
+    "도구 서버",
+    "model context protocol"
+  ],
+  "webapp-testing": [
+    "웹앱 검증",
+    "화면 테스트",
+    "test a website",
+    "test a web app"
+  ],
+  "gh-fix-ci": [
+    "파이프라인 실패",
+    "pipeline failed",
+    "failing checks"
+  ],
+  "transcribe": [
+    "자동 자막 생성",
+    "녹음 파일",
+    "받아쓰기",
+    "audio to text",
+    "speech to text"
+  ],
+  "notion-meeting-intelligence": [
+    "회의 안건",
+    "회의 자료",
+    "meeting notes"
+  ],
+  "playwright": [
+    "웹 자동화",
+    "버튼 클릭 자동화",
+    "automate a website"
+  ]
+}
+function webDesignPhrase(q) {
+  if (/번역|맞춤법|채용|연봉|면접|디자인\s*(?:이\s*아닌|말고)|\b(?:translat\w*|salary|hiring|interview|instead of)\b/u.test(q)) return
+  const phrase = /웹\s*(?:ui|유아이|인터페이스)(?:를|을)?\s*디자인(?![어너])|\b(?:web[ -]+(?:ui|interface)[ -]+design|design (?:a |the )?web[ -]+(?:ui|interface))\b/u
+  return q.match(phrase)?.[0]
+}
+function match(query, {broad=false}={}) {
+  const q = query.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim()
+  const words = new Set(q.split(/[^a-z0-9]+/))
+  const compact = q.replaceAll(' ', '')
+  return catalog.map(s => {
+    const hits=s.tags.filter(t=>matches(t,q,compact,words))
+    if (s.name==='frontend-design') {
+      const phrase=webDesignPhrase(q)
+      if (phrase) hits.push(phrase)
+    }
+    if (s.name==='pptx' && compact.includes('파워포인트')) hits.push('파워포인트')
+    if (s.name==='docx' && /\bword processing\b/.test(q)) hits.push('word processing')
+    if (s.name==='transcribe') {
+      const phrase=compact.match(/(?:오디오|녹음|음성)(?:파일)?(?:을|를)?(?:텍스트|글자|문자)로/u)
+      if (phrase) hits.push(phrase[0])
+    }
+    if (hits.length) return {...s,hits,kind:'keyword'}
+    const phrases=broad ? related[s.name].filter(t=>/[a-z]/.test(t)
+      ? (' '+q.replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+t+' ')
+      : compact.includes(t.replaceAll(' ',''))) : []
+    return {...s,hits:phrases,kind:'related'}
+  })
+    .filter(s=>s.hits.length).sort((a,b)=>Number(a.kind==='related')-Number(b.kind==='related')||b.hits.length-a.hits.length).slice(0,3)
+}
+
+return {match}})()
+;
+const {searchReferences,catalogQuery}=(()=>{
+// Manually reviewed text references. Never infer approval from name or lockfile presence.
+
+const repo='mattpocock/skills'
+const revision='4cf254eb8ad1036500595515332f8b3030c25cce'
+const base='https://github.com/'+repo+'/blob/'+revision+'/'
+const license={name:'MIT',url:base+'LICENSE',sha256:'0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5'}
+const uxRepo='content-designer/ux-writing-skill'
+const uxRevision='98cacde4ba2dd10ed28df43a8d53eef1e321c539'
+const uxBase='https://github.com/'+uxRepo+'/blob/'+uxRevision+'/'
+const plainRepo='aminblg/simpleenglish'
+const plainRev='734fff77690391ec107790eb8faebf2af599d28d'
+const plainBase='https://github.com/'+plainRepo+'/blob/'+plainRev+'/'
+function wantsPlain(q){
+ if(/광고|마케팅|브랜드|홍보|회화|단어장|영어\s*(?:공부|학습)|\b(?:marketing|advertising|ad copy|branding|slogan|vocabulary|lessons?|wikipedia)\b/.test(q))return false
+ return /\bsimple-english\b/.test(q)||(
+  /(?:쉬운|간단한|평이한|알기\s*쉬운)\s*영어|영(?:어|문).{0,16}(?:쉽게|쉬운|간결하게)|\b(?:plain|simplified technical|simple|easy[ -]to[ -]read) english\b/.test(q)&&
+  /(?:문서|보고서|안내|가이드|매뉴얼|설명|문구|다듬|고쳐|재작성|풀어|바꿔|작성|번역|릴리스\s*노트)|\b(?:readme|docs?|documentation|reports?|guides?|instructions?|explain|rewrite|write|simplify|summarize|messages?|release notes|translate)\b/.test(q))
+}
+const copyIntent=/\b(?:ux[- ]writing|microcopy|(?:checkout|payment|cart|onboarding|empty state|sign[- ]?up|button|interface|ui) (?:(?:button|failure|failed|error|confirmation|success) ){0,2}(?:messages?|labels?|text|copy|wording))\b|(?:ux\s*라이팅|마이크로카피|(?:결제|구매|주문|가입|로그인|버튼|장바구니|빈\s*화면|온보딩|화면|ui)(?:\s*(?:오류|실패|완료|성공|버튼|안내|에러|확인|대기|취소)){0,3}\s*(?:문구|메시지|레이블|라벨|카피))/
+function wantsCopy(q){
+ return copyIntent.test(q)&&!/(?:원인\s*(?:분석|확인|파악)|디버깅|버그\s*수정|\b(?:debug|troubleshoot|root cause)\b)/.test(q)
+}
+// Keep test-first development separate from the browser testing catalog skill.
+const testFirst=/\b(?:tdd|test[- ]driven development|red[- ]green[- ]refactor|test[- ]first development|write (?:a |the )?tests? first)\b|테스트\s*주도\s*개발|테스트(?:를)?\s*먼저\s*(?:작성|쓰|짜)/i
+function wantsTdd(q){
+ return testFirst.test(q)&&!/(?:통신|주파수|무선|전화기|번역|무슨 뜻|하지 않|안 쓰|\b(?:lte|5g|radio|duplex|telephony|translate|meaning|instead of|don't|don’t)\b)/.test(q)
+}
+const entries=[
+ {name:'tdd',sha256:'b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de',
+  ko:'테스트 주도 개발로 기능을 구현할 때, 사용자가 확인할 수 있는 동작 하나를 골라 실패하는 테스트부터 만듭니다.',
+  en:'Build a feature one observable behavior at a time, starting with a failing test.',
+  warningKo:'고정된 지침만 검토했습니다. 추가 문서와 codebase-design, code-review는 별도 검토가 필요합니다. 코드 변경이나 테스트 실행 전에 대상과 범위를 확인하세요.',
+  warningEn:'Only the pinned guide was reviewed. Review companion documents, codebase-design and code-review separately. Confirm scope before editing code or running tests.',
+  match:{test:wantsTdd}},
+ {name:'ux-writing',sha256:'67dda2a5ba7e26f69860e1018a37068ca201735ff8ae98199c143138d91b4550',
+  ko:'결제 오류 문구, 빈 장바구니 안내와 버튼 이름을 사용자가 다음 행동을 알 수 있게 다듬습니다.',
+  en:'Write checkout error messages, empty cart guidance and button labels that explain the next step.',
+  warningKo:'영문 지침입니다. 예시에는 가상 데이터를 쓰고 실제 주문·결제 상태를 확인하세요. Figma 연결과 외부 자료는 검증하지 않았습니다.',
+  warningEn:'Use sample data and verify the actual order or payment state. Extra resources and the Figma integration are untested.',
+  match:copyIntent},
+ {name:'grilling',sha256:'f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb',
+  ko:'계획 검토를 위한 질문을 여러 차례 주고받으며 사업 아이디어나 설계의 가정과 미결정을 점검합니다.',
+  en:'Stress-test a plan or design in rounds of questions about assumptions and unresolved decisions.',
+  warningKo:'사실 확인에 하위 에이전트와 파일·도구 조회를 요청합니다. 실행 전 지원 여부와 접근 범위를 확인하고 민감한 자료는 제외하세요.',
+  warningEn:'Requests subagents to inspect files or tools. Check host support and access limits before use. Exclude sensitive material.',
+  match:/^(?:\/?grilling|grill me)$|\b(?:stress[- ]test|challenge|grill me (?:on|about)) (?:my |our |the |a |this )?(?:business |project |product )?(?:plan|idea|design|proposal)\b|(?:계획|기획안|사업\s*아이디어|설계)(?:서|안)?(?:의|을|를|에\s*대해)?\s*(?:허점|맹점|가정|약점|반론|검토\s*질문|검증\s*질문)|(?:계획|기획안|설계)(?:을|를)?\s*질문으로\s*(?:검토|검증|점검)/},
+ {name:'to-questionnaire',sha256:'b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b',
+  ko:'담당자에게 확인할 결정 사항을 질문지로 정리합니다.',
+  en:'Draft a questionnaire for a stakeholder who has the missing information.',
+  warningKo:'현재 폴더에 Markdown 파일을 씁니다. 저장 위치와 기존 파일을 확인하고 외부 전달 전 내용을 검토하세요.',
+  warningEn:'Writes Markdown in the working folder. Check for existing files and review the draft before sharing.',
+  match:/\b(?:to-questionnaire|questionnaires?|stakeholder questions|interview questions)\b|질문지|설문지|인터뷰\s*질문|요구사항\s*질문/},
+ {name:'simple-english',sha256:'ba835a288aedefa620ac15699f46e1b1afb04224b5416abecf6a1ba058c58777',
+  ko:'영문 보고서와 사용 안내를 비전문가도 읽기 쉽게 다듬습니다. 숫자와 조건, 불확실한 표현은 원문과 대조하세요.',
+  en:'Rewrite English reports and instructions for non-specialists. Check numbers, conditions and uncertainty against the original.',
+  warningKo:'3.0.1의 기본 작성 지침만 검토했습니다. 추가 스크립트와 에이전트는 검증하지 않았습니다. 광고 문구나 표준 준수 판정에는 사용하지 마세요.',
+  warningEn:'Only the basic writing guidance in 3.0.1 was reviewed. Scripts and extra agents are untested. Avoid marketing copy and compliance decisions.',
+  match:{test:wantsPlain}},
+ {name:'handoff',sha256:'b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05',
+  ko:'현재 대화의 진행 상황과 다음 작업을 에이전트 인수인계 문서로 정리합니다.',
+  en:'Summarize the current session for another agent to resume.',
+  warningKo:'기기 임시 폴더에 대화 요약을 씁니다. 민감한 내용은 미리 제외하고 저장한 파일을 직접 확인하세요.',
+  warningEn:'Writes a chat summary in the temporary folder. Exclude sensitive material first and inspect the saved file.',
+  match:/\b(?:handoff|hand-off|session handover|agent handover|resume in a new chat)\b|(?:대화|채팅|에이전트|세션).{0,12}(?:인수인계|인계|넘기기|이어가기)|(?:인수인계|인계).{0,12}(?:채팅|세션|에이전트)/}
+]
+function references(){
+ return entries.map(({match,...entry})=>entry.name==='simple-english'?{
+  ...entry,id:plainRepo+'/simple-english',revision:plainRev,url:plainBase+'skills/simple-english/SKILL.md',mode:'manual-reference',
+  license:{name:'MIT',url:plainBase+'LICENSE',sha256:'10b2f9435643bae609e4c1a7690131b2aeb6941e9d867e934bc80619935a6f8f'}
+ }:entry.name==='ux-writing'?{
+  ...entry,id:uxRepo+'/ux-writing',revision:uxRevision,url:uxBase+'SKILL.md',mode:'manual-reference',
+  license:{name:'MIT',url:uxBase+'LICENSE',sha256:'6f3b004f129a7de55824bef23ca8fdde66adda81c5055bb6f357a4b769186a3b'}
+ }:{...entry,id:repo+'/'+entry.name,revision,license:{...license},
+  url:base+'skills/'+(entry.name==='tdd'?'engineering':'productivity')+'/'+entry.name+'/SKILL.md',mode:'manual-reference'})
+}
+function catalogQuery(text){
+ text=text.replace(new RegExp(testFirst.source,'gi'),' ').trim()
+ const interview=entries.find(r=>r.name==='grilling')
+ // A copy-only request does not require a store launch or a checkout test.
+ if(wantsCopy(text)){
+  const rest=text.replace(new RegExp(copyIntent.source,'g'),' ').replace(/빈\s*장바구니|\bempty cart\b/g,' ')
+  if(!/(?:시작|오픈|구축|제작|디자인|설계|개발|테스트|재고|엑셀|상품\s*관리|보고서|연동|자동화|그리고|함께|\b(?:start|launch|build|design|implement|test(?:s|ing)?|inventory|and|plus|webapp)\b)/.test(rest))
+   return rest.replace(/쇼핑몰|스마트스토어|장바구니|\b(?:online store|shopify|checkout|cart)\b/g,' ').trim()
+ }
+ return text.replace(interview.match,' ').trim()
+}
+function searchReferences(text){
+ const scope=text.toLowerCase().split(/말고|대신|아니라|\binstead use\b/).pop().trim()
+ // Keep ambiguous negative lists conservative, especially "no PDF or handoff".
+ const {q,ambiguousList}=constraints(scope)
+ if(ambiguousList)return []
+ if(!q||/제외|없이|필요\s*없|하지\s*마|빼고|\b(?:without|not|exclude|skip|no|avoid)\b/.test(q))return []
+ return references().filter((r,i)=>r.name==='ux-writing'?wantsCopy(q):entries[i].match.test(q))
+}
+function reviewedPin(pin){
+ return references().some(x=>x.id===pin?.id&&x.revision===pin.ref&&x.sha256===pin.sha256&&
+  x.license.sha256===pin.license?.sha256&&pin.license.path==='LICENSE'&&
+  x.url==='https://github.com/'+pin.id.split('/').slice(0,2).join('/')+'/blob/'+pin.ref+'/'+pin.path)
+}
+
+// Client-side policy. Remote data cannot supply links, prompts or new permissions.
+const referenceTasks={
+ inventory:{'simple-english':['documents'],'to-questionnaire':['research']},
+ store:{'ux-writing':['design'],'to-questionnaire':['research'],grilling:['research']},
+ site:{tdd:['development'],'ux-writing':['design'],'simple-english':['documents'],handoff:['development']},
+ pitch:{grilling:['research'],'to-questionnaire':['research']},
+ report:{'simple-english':['documents'],'to-questionnaire':['research']},
+ meeting:{'to-questionnaire':['meetings'],handoff:['meetings'],grilling:['meetings']},
+ agent:{tdd:['development'],handoff:['development','automation'],grilling:['development'],'simple-english':['documents']}
+}
+function referenceIdentity(r){
+ return {name:r.name,id:r.id,revision:r.revision,sha256:r.sha256,licenseSha256:r.license.sha256}
+}
+function eligibleReferences(goal,items){
+ if(!Object.hasOwn(referenceTasks,goal)||!Array.isArray(items))return []
+ const accepted=[]
+ for(const item of items.slice(0,2)){
+  const name=item?.name,task=item?.task
+  if(typeof name!=='string'||!Object.hasOwn(referenceTasks[goal],name)||
+    !referenceTasks[goal][name].includes(task)||accepted.some(v=>v.name===name))continue
+  const ref=references().find(r=>r.name===name)
+  if(ref&&Object.entries(referenceIdentity(ref)).every(([k,v])=>item[k]===v))accepted.push({name,task})
+ }
+ return accepted
+}
+function allowExtras(plan,query){
+ if(!plan||plan.unsupported||plan.items.length<2||!Object.hasOwn(referenceTasks,plan.id))return false
+ const q=context(query)
+ if(constraints(q).excluded.size)return false
+ // When the user restricts scope, retain only their own explicit reference matches.
+ return !/제외|없이|말고|대신|아니라|빼|제거|생략|금지|필요\s*없|하지\s*마|원하지\s*않|만(?:\s|$|해|하|으로|[,.!?])|\b(?:only|without|not|exclude|excluding|skip|omit|no|avoid|except|instead|just|never|remove|don['’]t)\b/.test(q)
+}
+
+return {searchReferences,catalogQuery}})()
+;
+const {recommendPlan}=(()=>{
+
+
+
+
+
+function recommendPlan(input,en=false){
+ const query=catalogQuery(context(input))
+ const plan=planGoal(query,catalog,match,en)
+ const refs=searchReferences(context(input))
+ const extra=refs.length?{manualReferences:refs}:{}
+ if(plan)return {...plan,...extra}
+ const candidates=match(query,{broad:true})
+ return {id:'search',...extra,items:candidates.map(({name,purpose,url})=>({name,step:purpose,source:url}))}
+}
+// A link describes catalog steps only. It never carries task text or external URLs.
+function planLink(plan,en=false){
+ if(!plan||!Array.isArray(plan.items)||!plan.items.length||plan.items.length>6)return null
+ if(!resolveWorkflow(plan.id,catalog)&&plan.id!=='custom')return null
+ const seen=new Set()
+ const steps=[]
+ for(const item of plan.items){
+  const name=item?.name
+  if(!catalog.some(s=>s.name===name)||seen.has(name)||!/^[a-z0-9-]+$/.test(name))return null
+  seen.add(name)
+  steps.push(name+(item.optional===true?'~':''))
+ }
+ const root='https://skill-relay-online-v03.kisikisi89.chatgpt.site/'
+ return root+(en?'en':'?lang=ko')+'#plan1='+plan.id+(plan.unsupported?'!':'')+':'+steps.join(',')
+}
+
+return {recommendPlan}})()
+;
+const el=id=>document.getElementById(id)
+const goal=el('goal'),out=el('out')
+let en=false
+const t=(ko,english)=>en?english:ko
+function add(parent,tag,text){
+ const node=document.createElement(tag)
+ if(text)node.textContent=text
+ parent.append(node)
+ return node
+}
+function run(){
+ out.replaceChildren()
+ el('prompt').hidden=true
+ el('prompt').value=''
+ el('status').textContent=''
+ el('copy').hidden=true
+ if(!goal.value.trim())return
+ const plan=recommendPlan(goal.value,en)
+ const rows=[...plan.items,...(plan.manualReferences||[]).map(r=>({name:r.name,source:r.url,step:t(r.ko,r.en),instruction:t(r.warningKo,r.warningEn),reference:true}))]
+ if(!rows.length){add(out,'p',t('일치하는 스킬이 없습니다. 업무 예시를 선택해 보세요.','No match. Try an example.'));return}
+ add(out,'h2',plan.title||t('검토할 후보','For review'))
+ const selected=[]
+ function update(){
+  el('status').textContent=''
+  el('prompt').hidden=true
+  const active=selected.filter(x=>x.box.checked)
+  el('copy').hidden=!active.length
+  el('copy').textContent=t('채팅 요청 복사','Copy chat prompt')+' ('+active.length+')'
+  el('prompt').value=active.length?[plan.title,...active.map(x=>x.line),plan.limit,t('먼저 사용 가능한 도구를 확인하고 추가 설치나 외부 링크 열기 전 승인을 받으세요. 참고 자료는 실행하지 마세요.','Check available tools first. Ask before installing anything or opening links. Do not run references.')].filter(Boolean).join('\n'):''
+ }
+ for(const x of rows){
+  const card=add(out,'article'),top=add(card,'div')
+  top.className='row'
+  const label=add(top,'label'),box=add(label,'input')
+  box.type='checkbox'
+  box.checked=!x.reference&&!x.optional
+  box.onchange=update
+  const suffix=x.reference?t(' · 참고용',' · Reference'):x.optional?t(' · 선택',' · Optional'):''
+  add(label,'strong',' '+(x.step||x.name)+suffix)
+  const link=add(top,'a',x.name+' ↗')
+  link.href=x.source
+  link.rel='noreferrer noopener'
+  link.target='_blank'
+  if(x.instruction)add(card,'p',x.instruction)
+  selected.push({box,line:[x.name+suffix,x.step,x.instruction,x.source].filter(Boolean).join(' — ')})
+ }
+ if(plan.limit)add(out,'small',plan.limit)
+ update()
+}
+function render(){
+ document.documentElement.lang=en?'en':'ko'
+ el('lang').textContent=t('English','한국어')
+ el('heading').textContent=t('어떤 일을 하시나요?','What are you working on?')
+ goal.placeholder=t('예시  쇼핑몰 시작과 재고 관리','Try starting an online store and managing inventory')
+ el('notice').textContent=t('이 기기에서만 검색합니다. 선택한 단계만 복사됩니다. 원본 링크를 열면 인터넷에 연결됩니다.','Search runs on this device. Only checked steps are copied. Opening source links requires internet access.')
+ const examples=el('examples')
+ examples.replaceChildren()
+ for(const q of (en?['Start an online store','Manage inventory','Sales report','Meeting agenda']:['쇼핑몰 시작','재고 관리','매출 보고서','회의 안건'])){
+  add(examples,'button',q).onclick=()=>{goal.value=q;run()}
+ }
+ add(examples,'button',t('지우기','Clear')).onclick=()=>{goal.value='';run();goal.focus()}
+ run()
+}
+goal.oninput=run
+el('lang').onclick=()=>{en=!en;render()}
+el('copy').onclick=async()=>{
+ const prompt=el('prompt')
+ try{await navigator.clipboard.writeText(prompt.value);el('status').textContent=t('복사했습니다.','Copied.')}
+ catch{prompt.hidden=false;prompt.focus();prompt.select();el('status').textContent=t('선택한 내용을 직접 복사하세요.','Copy the selected text manually.')}
+}
+render()
+</script></body></html>
