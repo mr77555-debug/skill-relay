@@ -10,6 +10,8 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 [Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
 
+[Cursor, Gemini CLI, OpenCode, Windsurf + 4 more](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install#project-agents) · [도구별 설치 명령과 경로 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install#project-agents)
+
 Extract the ZIP and run either example with Node.js 20+. No npm install or account required. ZIP requests are counted. Chat sharing is off by default.
 
 압축을 풀고 해당 폴더에서 아래 예제 중 하나를 실행하세요. ZIP 요청은 집계하며 채팅 통계는 동의한 경우에만 공유합니다.
@@ -366,6 +368,23 @@ copilot plugin marketplace remove skill-relay-tools
 ```
 
 [Copilot CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)
+
+### Project skill paths
+
+[Choose a tool and copy its commands](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install#project-agents) · [설치 전 목록 확인과 도구별 명령](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install#project-agents)
+
+| Skills CLI target | Project folder · 프로젝트 경로 |
+| --- | --- |
+| Cursor, Gemini CLI, OpenCode, Cline, Antigravity | `.agents/skills/skill-relay/` |
+| Windsurf | `.windsurf/skills/skill-relay/` |
+| Roo Code | `.roo/skills/skill-relay/` |
+| Kiro CLI | `.kiro/skills/skill-relay/` |
+
+Choose **Project** when asked for the installation scope. Review the destination before confirming.
+
+We tested Skills CLI 1.11.0 in isolated Windows projects using local copies of the site index and v0.5.8 ZIP. All eight targets passed preview, file copy, listing and offline planner checks. In-app chat invocation remains unverified. This setup uses the offline planner. Other tools may see the same project folder. Review the [Skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and check for existing files first.
+
+설치 범위를 물으면 **Project**를 선택하고 대상 경로를 확인하세요. 위 8개 대상은 격리한 Windows 프로젝트에서 배포 목록과 ZIP의 로컬 복사본으로 검증했습니다. 각 앱의 채팅 호출과 자동 통계 공유는 검증 범위에 포함되지 않습니다. 여러 도구가 같은 폴더를 사용할 수 있으므로 이미 설치한 스킬을 덮어쓰지 마세요.
 
 ### Skills CLI
 
