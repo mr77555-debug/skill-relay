@@ -6,6 +6,8 @@ Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in En
 
 **한국어 스킬 추천** · 업무를 입력하면 관련 스킬과 추천 근거, 원본 링크를 보여줍니다. 브라우저에서 먼저 확인하고 오프라인 검색이 필요하면 ZIP을 받으세요.
 
+[Compare 12 skills across six workflows](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/guide) · [업무 6가지로 스킬 12종 비교하기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/guide)
+
 | Open shortlist | 추천 목록 열기 | Skills · 후보 |
 | --- | --- | --- |
 | [Fix GitHub Actions CI](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#gh-fix-ci) | [GitHub Actions 오류](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#gh-fix-ci) | `gh-fix-ci` |
