@@ -29,9 +29,9 @@ Keep the private settings in ~/.skill-relay until withdrawal succeeds. Losing th
 
 ## 도구별 설정 · Per-agent settings
 
-GitHub main의 채팅 도우미는 아래 도구를 구분합니다. v0.5.8 ZIP에서는 첫 세 도구만 지원합니다. 표의 이름은 연동용 식별자입니다. 각 앱이 스킬을 실제 호출했는지 또는 채팅을 관측할 수 있는지는 별도입니다.
+v0.5.9의 채팅 도우미는 아래 도구를 구분합니다. v0.5.8 ZIP에서는 첫 세 도구만 지원합니다. 표의 이름은 연동용 식별자입니다. 각 앱이 스킬을 실제 호출했는지 또는 채팅을 관측할 수 있는지는 별도입니다.
 
-The helper on GitHub main separates the hosts below. The v0.5.8 ZIP supports only the first three for chat. These IDs specify the integration contract. Live invocation depends on the agent and its permissions.
+The helper in v0.5.9 separates the hosts below. The v0.5.8 ZIP supports only the first three for chat. These IDs specify the integration contract. Live invocation depends on the agent and its permissions.
 
 | Agent | HOST |
 | --- | --- |

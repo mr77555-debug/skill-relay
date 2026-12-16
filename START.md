@@ -1,4 +1,4 @@
-# Skill Relay 0.5.8
+# Skill Relay 0.5.9
 
 ## 빠른 시작
 
@@ -78,3 +78,20 @@ node scripts/plan.mjs --en --link "launch an online store and manage inventory w
 일곱 가지 기본 업무 중 두 가지를 연결하세요. 쇼핑몰과 재고 관리는 엑셀 한 단계에 상품 관리표와 재고 수불표를 함께 표시합니다. 상품 관리표를 이미 만들었다면 수불표만 남길 수 있습니다. 엑셀 작업을 모두 빼려면 “엑셀 제외”라고 입력하세요.
 
 Join two of the seven workflows with “and”. Shared skills appear once with both instructions. The English example keeps the inventory ledger. Say “without Excel” to omit both spreadsheet tasks. A review link reveals the selected goals and steps to anyone you share it with.
+
+## 도구별 공유 설정 · Per-agent choices
+
+채팅 도우미가 지원하는 11개 도구와 철회 절차는 [CHAT.md](CHAT.md)에 있습니다. 공유는 기본적으로 꺼져 있습니다. 같은 폴더를 읽는 에이전트도 각자 설정합니다. 실제 앱에서 채팅 연결이 확인되지 않으면 오프라인 추천을 사용하세요. ZIP 압축을 푸는 것만으로 채팅이 연결되지는 않습니다.
+
+See [CHAT.md](CHAT.md) for the eleven host IDs and how to withdraw. Each host has a separate choice. Sharing starts off. Extracting the archive does not connect an agent. Use offline planning if your host cannot be identified.
+
+## 선택형 온라인 비교 · Optional online comparison
+
+```sh
+node scripts/connect.mjs package "쇼핑몰 시작과 재고 관리"
+node scripts/connect.mjs package --en "sales report and meeting workflow"
+```
+
+공개 패키지 전체를 한 번 조회하고 기기에서 비교합니다. 검색 문장을 전송하거나 공유 설정을 변경하지 않습니다. 두 스킬에 관한 근거가 부족하면 기본 추천을 유지합니다.
+
+These commands fetch public package data and compare it locally. They keep the query on your device and do not change your sharing choices. A pair of skills used together does not imply use of the entire workflow.
