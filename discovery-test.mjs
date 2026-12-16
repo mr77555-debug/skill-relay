@@ -21,6 +21,11 @@ const run=(...args)=>chat(['codex',...args],{root,verify:async(url,options)=>{
 const observe=(src=source)=>run('observe','research','success','package',src)
 try{
  assert.equal((await observe()).sharing,'skipped')
+ writeFileSync(join(root,'codex.json'),JSON.stringify({mode:'both',policy:2,key:'invalid'}))
+ assert.equal((await observe()).sharing,'skipped')
+ assert.equal(heads,0)
+ assert.equal(events.length,0)
+ writeFileSync(join(root,'codex.json'),JSON.stringify({mode:'ask'}))
  await run('off')
  assert.equal((await observe()).sharing,'skipped')
  writeFileSync(join(root,'codex.json'),JSON.stringify({mode:'both',policy:1,key:'1'.repeat(64)}))

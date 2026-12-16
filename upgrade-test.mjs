@@ -20,9 +20,11 @@ try{
    seed(mode)
    for(const args of [['plan','PDF'],['used','pdf'],['observe','documents','success','relay','pdf']]){
     const r=await run(...args)
-    assert.ok(r.notice)
+    assert.equal(!!r.notice,mode==='usage'&&args[0]==='plan')
+    assert.equal(r.mode,'ask')
     assert.equal(r.sharing,'skipped')
    }
+   assert.ok((await run('notice')).notice)
    await assert.rejects(run('allow',mode,'--explicit-v1'))
   }
   assert.deepEqual(sent,[])

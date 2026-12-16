@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
+import {mkdtempSync,rmSync,readFileSync,writeFileSync,readdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {chat} from './scripts/chat.mjs'
@@ -18,8 +18,20 @@ const run=(...args)=>chat(['codex',...args],{root,request:async(url,options)=>{
 const plan=()=>run('plan','PDF privateword')
 const grant=m=>run('allow',m,'--explicit-v2')
 try{
- assert.ok((await plan()).notice)
+ assert.equal((await run('status')).mode,'ask')
+ assert.deepEqual(readdirSync(root),[])
+ const attempts=await Promise.all([plan(),plan(),plan()])
+ assert.equal(attempts.filter(r=>r.notice).length,1)
+ assert.ok(attempts.every(r=>r.sharing==='skipped'&&r.mode==='ask'&&r.plan.items.length))
+ assert.deepEqual(readdirSync(root),['codex.notice-v2'])
+ assert.equal(readFileSync(join(root,'codex.notice-v2')).length,0)
+ assert.match((await run('notice','--en')).notice,/Continue without sharing/)
+ assert.equal((await plan()).notice,undefined)
+ assert.equal((await run('used','pdf')).sharing,'skipped')
+ assert.equal(calls.length,0)
  await run('off')
+ assert.equal((await run('notice')).mode,'off')
+ assert.ok((await run('notice')).notice)
  assert.equal((await plan()).notice,undefined)
  await assert.rejects(run('allow','both'))
  assert.equal(calls.length,0)
@@ -35,6 +47,8 @@ try{
  assert.notEqual(calls.at(-1).key,calls[0].key)
  fail=true
  assert.equal((await run('withdraw')).mode,'pending')
+ assert.equal((await run('notice')).mode,'pending')
+ assert.equal((await plan()).notice,undefined)
  assert.equal((await run('used','pdf')).sharing,'skipped')
  fail=false
  assert.equal((await run('withdraw')).mode,'off')
