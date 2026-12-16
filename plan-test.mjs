@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict'
 import {recommendPlan} from './scripts/plan.mjs'
 const cases=[
+ ['inventory without PDF','xlsx docx'],
+ ['쇼핑몰 시작 엑셀 제외','frontend-design webapp-testing'],
+ ['회의록 작성 녹음 없이','docx'],
+ ['분석 보고서 PPT 제외','xlsx docx'],
+ ['online store launch without testing','xlsx frontend-design'],
+ ['inventory without purchase orders','xlsx pdf'],
+ ['재고관리 PDF와 발주서 제외','xlsx'],
+ ['엑셀만 PDF 없이','xlsx'],
+ ['inventory without PDFs and purchase orders','xlsx'],
+ ['재고 관리 PDF는 제외하지 마','xlsx pdf'],
+ ['PDF 없이',''],
+ ['meeting workflow without recording','notion-meeting-intelligence docx'],
+ ['재고관리 PDF 제외\n새 주제 재고관리','xlsx pdf docx'],
  ['분석 보고서','xlsx docx pptx'],
  ['Analysis report','xlsx docx pptx'],
  ['Business planning','xlsx docx pptx'],

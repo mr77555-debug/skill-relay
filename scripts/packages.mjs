@@ -49,12 +49,42 @@ export function context(input){
  const text=lines.join(' ').split(/주제\s*변경|다른\s*얘기|새\s*주제|new topic|switch to/).pop().replace(/\s+/g,' ').trim()
  return text
 }
+// Parse explicit lists locally before ranking, including bilingual skill IDs.
+const aliases={
+ xlsx:'xlsx|excel|spreadsheets?|엑셀|스프레드 ?시트|주문 관리',
+ pdf:'pdfs?|피디에프|거래 ?명세서|납품서|delivery notes?',
+ docx:'docx|word documents?|워드|발주서|purchase orders?',
+ pptx:'pptx?|powerpoint|slides?|슬라이드|파워포인트',
+ transcribe:'transcribe|transcription|recordings?|녹음|음성 전사|전사',
+ 'frontend-design':'frontend-design|product pages?|상세 ?페이지',
+ 'webapp-testing':'webapp-testing|checkout tests?|testing|tests?|테스트|구매 흐름 검사',
+ playwright:'playwright|browser automation|브라우저 자동화',
+ 'notion-meeting-intelligence':'notion-meeting-intelligence|agenda|안건',
+ 'gh-fix-ci':'gh-fix-ci|github actions',
+ 'mcp-builder':'mcp-builder|mcp 서버',
+ 'skill-creator':'skill-creator|스킬 제작'
+}
+const labels=Object.entries(aliases).map(([id,pattern])=>({id,rx:new RegExp('^(?:'+pattern+')$')}))
+const token='(?<![a-z0-9])(?:'+Object.values(aliases).join('|')+')(?![a-z0-9])'
+const group=token+'(?: *(?:, *(?:and |or )?|/|와|과|및|하고|and |or |&) *'+token+'){0,11}'
+const negative=new RegExp('\\b(?:without|excluding|exclude|skip|omit|no) +'+group+'|'+group+'(?:은|는|을|를|도)? *(?:빼고|제외(?!하지)|없이)','g')
+function constraints(scope){
+ const excluded=new Set()
+ const query=scope.replace(negative,phrase=>{
+  for(const term of phrase.match(new RegExp(token,'g'))??[]){
+   const label=labels.find(x=>x.rx.test(term))
+   if(label)excluded.add(label.id)
+  }
+  return ' '
+ })
+ return {excluded,q:query.trim()}
+}
 export function planGoal(input,list,match,en=false,broad=true){
  const text=context(input)
  const scope=text.split(/말고|대신|아니라/).pop().trim()
- const q=scope.replace(/(?:pdf|엑셀|pptx?|워드|발주서|거래명세서|주문 관리|상세페이지)(?:은|는|을|를)?\s*(?:빼고|제외|없이)/g,' ').trim()
- if(!q||/번역|맞춤법|단어 뜻|쇼핑몰에서.{0,10}(?:구매|환불|사고|사려)|\b(?:translate|spelling|definition|buy from)\b/.test(q))return null
- const rule=goals.find(r=>r[3].test(q))||goals.find(r=>r[3].test(text)&&!new RegExp('(?:재고|쇼핑몰|회의|홈페이지)\\s*(?:말고|대신)').test(text))
+ const {q,excluded}=constraints(scope)
+ if((!q&&!excluded.size)||/번역|맞춤법|단어 뜻|쇼핑몰에서.{0,10}(?:구매|환불|사고|사려)|\b(?:translate|spelling|definition|buy from)\b/.test(q))return null
+ const rule=goals.find(r=>r[3].test(q))||goals.find(r=>scope!==text&&r[3].test(constraints(text).q)&&!new RegExp('(?:재고|쇼핑몰|회의|홈페이지)\\s*(?:말고|대신)').test(text))
  const id=rule?.[0]||'custom'
  const seen=new Set(Object.entries(cues).filter(([,rx])=>rx.test(q)).map(([n])=>n))
  const hits=match(q,{broad})
@@ -67,11 +97,9 @@ export function planGoal(input,list,match,en=false,broad=true){
  const blocked=/세금|세무|사업자\s*등록|광고\s*집행|결제\s*연동|상표권|payment integration|run ads|tax filing/.test(q)
  const preset=definitions(list,en).find(g=>g.id===id)
  const items=[]
- const add=(x,optional=false)=>{if(!items.some(y=>y.name===x.name))items.push({...x,optional})}
+ const add=(x,optional=false)=>{if(!excluded.has(x.name)&&!items.some(y=>y.name===x.name))items.push({...x,optional})}
  if(preset){
   for(const [i,x] of preset.items.entries()){
-   if(id==='inventory'&&x.name==='pdf'&&/(?:pdf|거래명세서)(?:는|를)?\s*(?:없이|빼고|제외)/.test(scope))continue
-   if(id==='inventory'&&x.name==='docx'&&/발주서(?:는|를)?\s*(?:없이|빼고|제외)/.test(scope))continue
    if(seen.has(x.name)||(id==='inventory'&&i===0&&narrow&&!seen.size&&!blocked&&/재\s*고|수불|입출고|inventory/.test(q)))add(x)
    else if(!blocked&&!narrow&&(!seen.size||launch||(id==='inventory'&&i===0)))add(x,id==='inventory'&&i>0)
   }
@@ -84,6 +112,6 @@ export function planGoal(input,list,match,en=false,broad=true){
   const instruction=generic?generic[en?4:3]:name==='pdf'?(en?'Extract the relevant PDF sections and verify against the original.':'PDF에서 필요한 내용을 추출해 원본과 대조하세요.'):(en?'Review the first failing GitHub Actions step.':'GitHub Actions에서 첫 실패 단계의 로그를 확인하세요.')
   add({name,source:entry.url,step:purpose,instruction})
  }
- if(!rule&&items.length<2&&(!items.length||hits.some(h=>h.name===items[0].name)))return null
+ if(!excluded.size&&!rule&&items.length<2&&(!items.length||hits.some(h=>h.name===items[0].name)))return null
  return {id,title:preset?.title||(en?'Your workflow':'요청한 업무 조합'),items:items.slice(0,6),limit:preset?.limit||'',unsupported:blocked}
 }
