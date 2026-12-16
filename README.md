@@ -139,6 +139,10 @@ Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in En
 
 **패키지 공유** · [구매 흐름 검사를 뺀 쇼핑몰 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=store:xlsx,frontend-design)를 열어 보세요. **패키지 링크 복사**를 누르면 업무 유형과 선택한 스킬의 순서, 선택 사항과 제한 표시를 공유합니다. 받는 사람은 언어를 바꾸거나 에이전트용 요청을 복사할 수 있습니다. 대화 원문은 링크에 포함되지 않습니다.
 
+**Reopen a saved plan** · Save the [example JSON](examples/sales-report.json), then choose **Open a saved plan** on the [website](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en). The browser checks the file against the current catalog and shows it in the selected language. It rejects changed instructions and outdated sources. Files stay on your device. The limit is 64 KiB.
+
+**저장한 패키지 열기** · [예시 JSON](examples/sales-report.json)을 저장한 다음 [한국어 화면](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko)에서 **저장한 패키지 열기**를 선택하세요. 영어로 저장한 목록도 한국어로 표시합니다. 파일은 브라우저에서만 확인하며, 지침이나 원본 링크가 현재 목록과 다르면 열지 않습니다.
+
 Open a shortlist to review the original skills. The ZIP contains the Skill Relay search tool. To share your own results, [search for a task](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en) and select **Copy shortlist link**. The link includes only skill names.
 
 추천 목록에서 각 스킬의 원본을 확인하세요. ZIP에는 Skill Relay 검색 도구가 들어 있습니다. [직접 검색](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko)한 뒤 **추천 목록 링크 복사**를 누르면 스킬 이름만 담긴 링크를 공유할 수 있습니다.

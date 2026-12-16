@@ -1,0 +1,41 @@
+{
+  "schema": "skill-relay/plan-2",
+  "goal": "report",
+  "steps": [
+    {
+      "name": "xlsx",
+      "step": "Data analysis",
+      "instruction": "Check duplicates and missing values, then summarize key metrics.",
+      "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md",
+      "optional": false
+    },
+    {
+      "name": "docx",
+      "step": "Write a brief",
+      "instruction": "Draft an editable brief with evidence and decisions.",
+      "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/SKILL.md",
+      "optional": false
+    }
+  ],
+  "limit": "Check source quality and permissions.",
+  "manualReferences": [
+    {
+      "name": "simple-english",
+      "sha256": "ba835a288aedefa620ac15699f46e1b1afb04224b5416abecf6a1ba058c58777",
+      "ko": "영문 보고서와 사용 안내를 비전문가도 읽기 쉽게 다듬습니다. 숫자와 조건, 불확실한 표현은 원문과 대조하세요.",
+      "en": "Rewrite English reports and instructions for non-specialists. Check numbers, conditions and uncertainty against the original.",
+      "warningKo": "3.0.1의 기본 작성 지침만 검토했습니다. 추가 스크립트와 에이전트는 검증하지 않았습니다. 광고 문구나 표준 준수 판정에는 사용하지 마세요.",
+      "warningEn": "Only the basic writing guidance in 3.0.1 was reviewed. Scripts and extra agents are untested. Avoid marketing copy and compliance decisions.",
+      "id": "aminblg/simpleenglish/simple-english",
+      "revision": "734fff77690391ec107790eb8faebf2af599d28d",
+      "url": "https://github.com/aminblg/simpleenglish/blob/734fff77690391ec107790eb8faebf2af599d28d/skills/simple-english/SKILL.md",
+      "mode": "manual-reference",
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/aminblg/simpleenglish/blob/734fff77690391ec107790eb8faebf2af599d28d/LICENSE",
+        "sha256": "10b2f9435643bae609e4c1a7690131b2aeb6941e9d867e934bc80619935a6f8f"
+      }
+    }
+  ],
+  "unsupported": false
+}
