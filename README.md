@@ -4,7 +4,7 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 하려는 업무를 설명하면 관련 GitHub 스킬과 작업 순서를 추천합니다. 설치된 스킬의 기능 중복과 비용도 기기에서 확인할 수 있습니다.
 
-**[Download ZIP · v0.5.7 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.7&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.7&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
+**[Download ZIP · v0.5.8 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.8&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.8&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
 
 [Latest ZIP · 항상 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?src=readme) · [Check current version and hash · 최신 버전과 해시 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?verify=1)
 
@@ -41,9 +41,9 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 [Open a store and inventory plan](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=joint-store-inventory:xlsx,frontend-design,webapp-testing,pdf~,docx~) · [쇼핑몰과 재고 관리 예시 열기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=joint-store-inventory:xlsx,frontend-design,webapp-testing,pdf~,docx~)
 
-Try this on the web or from GitHub main. The v0.5.7 ZIP handles one preset at a time. Connect two of the seven workflows with “and”. Shared skills appear once with both instructions. If the product catalog is finished, the inventory ledger still needs `xlsx`. To skip both, say “without Excel”.
+Try this on the web or with v0.5.8. The v0.5.7 ZIP handles one preset at a time. Connect two of the seven workflows with “and”. Shared skills appear once with both instructions. If the product catalog is finished, the inventory ledger still needs `xlsx`. To skip both, say “without Excel”.
 
-웹이나 GitHub main에서 두 업무를 함께 입력하세요. v0.5.7 ZIP은 한 번에 한 가지 기본 업무를 처리합니다. 쇼핑몰과 재고 관리를 함께 요청하면 상품 관리표와 수불표를 엑셀 한 단계로 묶습니다. 상품 관리표만 끝냈다면 수불표가 남습니다. 두 작업 모두 빼려면 “엑셀 제외”라고 입력하세요.
+웹이나 v0.5.8에서 두 업무를 함께 입력하세요. v0.5.7 ZIP은 한 번에 한 가지 기본 업무를 처리합니다. 쇼핑몰과 재고 관리를 함께 요청하면 상품 관리표와 수불표를 엑셀 한 단계로 묶습니다. 상품 관리표만 끝냈다면 수불표가 남습니다. 두 작업 모두 빼려면 “엑셀 제외”라고 입력하세요.
 
 ```sh
 node scripts/plan.mjs --link "쇼핑몰 시작과 재고 관리 상품 관리표는 이미 만들었어"
@@ -89,7 +89,8 @@ The command prints a review URL without contacting the website. Anyone with the 
 
 | Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
 | --- | --- | --- |
-| [v0.5.7 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.7&src=readme) | Resume tasks, check local skills and explore TDD · 완료 단계 제외, 설치 목록 비교와 TDD 안내 · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.7&verify=1) |
+| [v0.5.8 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.8&src=readme) | Combine two workflows and merge shared skills · 두 업무 동시 추천과 중복 스킬 통합 · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.8&verify=1) |
+| [v0.5.7 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.7&src=readme) | Resume tasks, check local skills and explore TDD · 완료 단계 제외, 설치 목록 비교와 TDD 안내 · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.7/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.7&verify=1) |
 | [v0.5.6 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.6&src=readme) | Exclude steps and create review links · 단계 제외와 검토 링크 생성 · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.6/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.6&verify=1) |
 | [v0.5.5 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.5&src=readme) | Reviewed reading suggestions · 업무별 참고 자료 추천 및 쉬운 영어 작성 · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.5/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.5&verify=1) |
 | [v0.5.4 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&src=readme) | Checkout copy and testing, bilingual starter · 결제 문구와 기능 테스트 구분 및 시작 예시 · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.4/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.4&verify=1) |
@@ -101,6 +102,7 @@ The command prints a review URL without contacting the website. Anyone with the 
 
 Sharing is off by default. You can decline, customize or withdraw in chat. 기존 웹 공유 기록은 [웹에서 별도 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
 
+- v0.5.8 · 46,543 bytes · `f6f593a4a57c9f7683a7fc1ed4627bf1fe0362a1115b0807b8dc3c7c9baad37f`
 - v0.5.7 · 45,125 bytes · `0ac90b4bc12014e0114c656a2e8f665baeb16423185b605a0f0e9b85d7724b52`
 - v0.5.6 · 41,556 bytes · `48789af4708ec8715b15757174c4f0bbf8bec9613ff737a4cb576038490a9122`
 - v0.5.5 · 40,087 bytes · `5fc98c954b5454d8a55f607c207bf6bf0d6d4b2fbb614d7632958ae7b0bac6f2`
@@ -338,9 +340,9 @@ copilot plugin marketplace remove skill-relay-tools
 
 ### Skills CLI
 
-Review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. Use Node.js 22.20+ and npm. Choose one source. The website offers the pinned v0.5.7 ZIP. GitHub offers the current main branch. Commands with `--list` preview the files without installing Skill Relay. Installation commands may skip interactive prompts in automated environments.
+Review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. Use Node.js 22.20+ and npm. Choose one source. The website offers the pinned v0.5.8 ZIP. GitHub offers the current main branch. Commands with `--list` preview the files without installing Skill Relay. Installation commands may skip interactive prompts in automated environments.
 
-먼저 위 파일을 검토하고 Node.js 22.20 이상과 npm 환경에서 배포 경로 하나를 선택하세요. 사이트는 v0.5.7 ZIP을, GitHub는 main의 최신 코드를 제공합니다. `--list`로 목록만 확인할 수 있습니다. 자동화 환경에서 설치 명령은 별도 확인 없이 진행될 수 있습니다.
+먼저 위 파일을 검토하고 Node.js 22.20 이상과 npm 환경에서 배포 경로 하나를 선택하세요. 사이트는 v0.5.8 ZIP을, GitHub는 main의 최신 코드를 제공합니다. `--list`로 목록만 확인할 수 있습니다. 자동화 환경에서 설치 명령은 별도 확인 없이 진행될 수 있습니다.
 
 The third-party [skills CLI](https://github.com/vercel-labs/skills) has its own telemetry. To opt out, set `DISABLE_TELEMETRY=1` before either command. 외부 도구의 통계 전송을 원하지 않으면 실행 전에 해당 환경 변수를 설정하거나 ZIP을 사용하세요.
 
@@ -374,7 +376,7 @@ npx skills@1.11.0 add mr77555-debug/skill-relay --skill skill-relay
 
 ## Quick start
 
-Use Node.js 20+ for the local CLI. Extract the v0.5.7 ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
+Use Node.js 20+ for the local CLI. Extract the v0.5.8 ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
 
 ```sh
 node scripts/relay.mjs "fix GitHub Actions CI"
