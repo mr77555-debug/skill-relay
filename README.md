@@ -84,7 +84,12 @@ On the main branch, compare a local plan with public usage evidence. The optiona
 ```sh
 node scripts/connect.mjs package --en "start an online store"
 node scripts/connect.mjs package "재고 관리 PDF 없이"
+node scripts/connect.mjs package "매출 보고서"
 ```
+
+The web app and GitHub main can suggest optional reading when at least five distinct sharing keys report success for a related task and successful keys outnumber failures. The reviewed revision and both content and license hashes must match the local catalog. Restricted requests skip these suggestions. The v0.5.4 ZIP lacks this feature.
+
+웹과 GitHub main은 관련 업무에서 성공을 보고한 공유 키가 5개 이상이고 실패보다 많을 때 검토한 참고 자료를 별도로 제안할 수 있습니다. 성공과 실패를 모두 보고한 키는 성공 수에서 뺍니다. 제외 조건이 있으면 추가 자료를 제안하지 않습니다. 자동 설치는 없으며 v0.5.4 ZIP에는 이 기능이 없습니다.
 
 웹과 v0.5.3에서는 1위 조합에 제외한 스킬이 있으면 남은 단계에서 다음 조합을 찾습니다. 웹 계정 5개 이상이 해당 업무에서 함께 사용한 조합을 우선합니다. 이 근거가 없으면 서로 다른 공유 키 5개 이상에서 함께 사용한 조합을 따로 표시합니다. 공유 키는 사용자 수를 뜻하지 않으며 원래 업무나 성공 여부는 알 수 없습니다. 자료가 부족하거나 연결이 끊기면 기존 로컬 계획을 유지합니다.
 

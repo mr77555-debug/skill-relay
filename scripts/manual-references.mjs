@@ -1,5 +1,5 @@
 // Manually reviewed text references. Never infer approval from name or lockfile presence.
-import {constraints} from './packages.mjs'
+import {constraints,context} from './packages.mjs'
 const repo='mattpocock/skills'
 const revision='4cf254eb8ad1036500595515332f8b3030c25cce'
 const base='https://github.com/'+repo+'/blob/'+revision+'/'
@@ -84,4 +84,36 @@ export function reviewedPin(pin){
  return references().some(x=>x.id===pin?.id&&x.revision===pin.ref&&x.sha256===pin.sha256&&
   x.license.sha256===pin.license?.sha256&&pin.license.path==='LICENSE'&&
   x.url==='https://github.com/'+pin.id.split('/').slice(0,2).join('/')+'/blob/'+pin.ref+'/'+pin.path)
+}
+
+// Client-side policy. Remote data cannot supply links, prompts or new permissions.
+export const referenceTasks={
+ inventory:{'simple-english':['documents'],'to-questionnaire':['research']},
+ store:{'ux-writing':['design'],'to-questionnaire':['research'],grilling:['research']},
+ site:{'ux-writing':['design'],'simple-english':['documents'],handoff:['development']},
+ pitch:{grilling:['research'],'to-questionnaire':['research']},
+ report:{'simple-english':['documents'],'to-questionnaire':['research']},
+ meeting:{'to-questionnaire':['meetings'],handoff:['meetings'],grilling:['meetings']},
+ agent:{handoff:['development','automation'],grilling:['development'],'simple-english':['documents']}
+}
+export function referenceIdentity(r){
+ return {name:r.name,id:r.id,revision:r.revision,sha256:r.sha256,licenseSha256:r.license.sha256}
+}
+export function eligibleReferences(goal,items){
+ if(!Object.hasOwn(referenceTasks,goal)||!Array.isArray(items))return []
+ const accepted=[]
+ for(const item of items.slice(0,2)){
+  const name=item?.name,task=item?.task
+  if(typeof name!=='string'||!Object.hasOwn(referenceTasks[goal],name)||
+    !referenceTasks[goal][name].includes(task)||accepted.some(v=>v.name===name))continue
+  const ref=references().find(r=>r.name===name)
+  if(ref&&Object.entries(referenceIdentity(ref)).every(([k,v])=>item[k]===v))accepted.push({name,task})
+ }
+ return accepted
+}
+export function allowExtras(plan,query){
+ if(!plan||plan.unsupported||plan.items.length<2||!Object.hasOwn(referenceTasks,plan.id))return false
+ const q=context(query)
+ // When the user restricts scope, retain only their own explicit reference matches.
+ return !/제외|없이|말고|대신|아니라|빼|제거|생략|금지|필요\s*없|하지\s*마|원하지\s*않|만(?:\s|$|해|하|으로|[,.!?])|\b(?:only|without|not|exclude|excluding|skip|omit|no|avoid|except|instead|just|never|remove|don['’]t)\b/.test(q)
 }

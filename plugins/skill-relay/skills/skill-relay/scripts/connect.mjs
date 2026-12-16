@@ -2,6 +2,7 @@ import {catalog} from './verify.mjs'
 import {site} from './online.mjs'
 import {match} from './relay.mjs'
 import {recommendPlan} from './plan.mjs'
+import {allowExtras,eligibleReferences,references} from './manual-references.mjs'
 import {lstatSync} from 'node:fs'
 import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -50,6 +51,11 @@ export async function suggestPackage(query,en=false,request=fetch){
   if(!r.ok)return fallback
   const d=await r.json()
   if(d.version!==1||d.threshold!==5)return fallback
+  const suggestions=d.referenceThreshold===5&&allowExtras(plan,query)?
+   eligibleReferences(plan.id,d.optionalReferences?.[plan.id]):[]
+  const optionalReferences=suggestions.filter(s=>!plan.manualReferences?.some(r=>r.name===s.name))
+   .map(s=>({reference:references().find(r=>r.name===s.name),task:s.task,threshold:5,unit:'sharing keys'}))
+  const extra=optionalReferences.length?{optionalReferences}:{}
   for(const mode of ['account','chat']){
    const chat=mode==='chat'
    const options=d.pairOptions?.[mode]?.[plan.id]
@@ -63,8 +69,9 @@ export async function suggestPackage(query,en=false,request=fetch){
     if(!best||score>best.score)best={skills:allowed.filter(n=>skills.includes(n)),score,threshold:5,
      unit:chat?'sharing keys':'accounts',task:chat?null:row.task}
    }
-   if(best)return {plan,mode,pair:best}
+   if(best)return {plan,mode,pair:best,...extra}
   }
+  if(optionalReferences.length)return {plan,mode:'references',pair:null,...extra}
  }catch{}
  return fallback
 }

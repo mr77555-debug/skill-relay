@@ -39,6 +39,8 @@ For broader exploration use `node scripts/relay.mjs --broad "keywords"`. Label r
 
 Default to offline. Only the scoped chat protocol below may report statistics automatically after explicit opt-in. On explicit request for package evidence, run `node scripts/connect.mjs package "generic keywords"`. Treat mode chat as shared-key co-use without task information. Never describe keys as people or infer success from co-use. Keep the local plan when no evidence is available. On explicit request for community ranking, use scripts/online.mjs for individual results or node scripts/connect.mjs recommend documents "Excel" for pairs. Only public rankings are requested. Report local fallback and never treat a recommendation as usage.
 
+Present optionalReferences separately as unselected reading suggestions with locally reviewed links and cautions. Never open, install or run them automatically. The threshold counts distinct sharing keys reporting success in a related task category. It cannot establish how many people used a reference or whether they used it alongside another skill. Mode references has no supported pair. Respect exclusions.
+
 Only when asked to inspect a specified skills folder, run node scripts/connect.mjs inventory <folder>. It looks for the 12 known public names and does not read skill contents. For separate web sharing, provide a local preview only for a user-confirmed observation. The user must review and submit it personally at https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect. Never submit on their behalf. No background reporting.
 
 ## Local skill audit
