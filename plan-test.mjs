@@ -100,3 +100,12 @@ for(const [id,queries] of Object.entries(prompts)){
 }
 assert.equal(checks,40)
 console.log(checks,'bilingual step exclusions passed')
+
+for(const q of ['테스트 주도 개발','테스트를 먼저 작성','TDD','red-green-refactor','write tests first']){
+ const r=recommendPlan(q)
+ assert.deepEqual(r.items,[],q)
+ assert.deepEqual(r.manualReferences.map(x=>x.name),['tdd'])
+ assert.ok(r.manualReferences[0].url.endsWith('/skills/engineering/tdd/SKILL.md'))
+}
+for(const q of ['5G TDD','no TDD','TDD 제외','assistant: TDD','웹앱 테스트'])assert.equal(recommendPlan(q).manualReferences,undefined,q)
+assert.ok(recommendPlan('test-driven development and webapp testing').items.some(x=>x.name==='webapp-testing'))

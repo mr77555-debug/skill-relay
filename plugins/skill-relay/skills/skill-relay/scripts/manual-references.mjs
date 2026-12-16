@@ -20,7 +20,18 @@ const copyIntent=/\b(?:ux[- ]writing|microcopy|(?:checkout|payment|cart|onboardi
 function wantsCopy(q){
  return copyIntent.test(q)&&!/(?:원인\s*(?:분석|확인|파악)|디버깅|버그\s*수정|\b(?:debug|troubleshoot|root cause)\b)/.test(q)
 }
+// Keep test-first development separate from the browser testing catalog skill.
+const testFirst=/\b(?:tdd|test[- ]driven development|red[- ]green[- ]refactor|test[- ]first development|write (?:a |the )?tests? first)\b|테스트\s*주도\s*개발|테스트(?:를)?\s*먼저\s*(?:작성|쓰|짜)/i
+function wantsTdd(q){
+ return testFirst.test(q)&&!/(?:통신|주파수|무선|전화기|번역|무슨 뜻|하지 않|안 쓰|\b(?:lte|5g|radio|duplex|telephony|translate|meaning|instead of|don't|don’t)\b)/.test(q)
+}
 const entries=[
+ {name:'tdd',sha256:'b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de',
+  ko:'테스트 주도 개발로 기능을 구현할 때, 사용자가 확인할 수 있는 동작 하나를 골라 실패하는 테스트부터 만듭니다.',
+  en:'Build a feature one observable behavior at a time, starting with a failing test.',
+  warningKo:'고정된 지침만 검토했습니다. 추가 문서와 codebase-design, code-review는 별도 검토가 필요합니다. 코드 변경이나 테스트 실행 전에 대상과 범위를 확인하세요.',
+  warningEn:'Only the pinned guide was reviewed. Review companion documents, codebase-design and code-review separately. Confirm scope before editing code or running tests.',
+  match:{test:wantsTdd}},
  {name:'ux-writing',sha256:'67dda2a5ba7e26f69860e1018a37068ca201735ff8ae98199c143138d91b4550',
   ko:'결제 오류 문구, 빈 장바구니 안내와 버튼 이름을 사용자가 다음 행동을 알 수 있게 다듬습니다.',
   en:'Write checkout error messages, empty cart guidance and button labels that explain the next step.',
@@ -60,9 +71,10 @@ export function references(){
   ...entry,id:uxRepo+'/ux-writing',revision:uxRevision,url:uxBase+'SKILL.md',mode:'manual-reference',
   license:{name:'MIT',url:uxBase+'LICENSE',sha256:'6f3b004f129a7de55824bef23ca8fdde66adda81c5055bb6f357a4b769186a3b'}
  }:{...entry,id:repo+'/'+entry.name,revision,license:{...license},
-  url:base+'skills/productivity/'+entry.name+'/SKILL.md',mode:'manual-reference'})
+  url:base+'skills/'+(entry.name==='tdd'?'engineering':'productivity')+'/'+entry.name+'/SKILL.md',mode:'manual-reference'})
 }
 export function catalogQuery(text){
+ text=text.replace(new RegExp(testFirst.source,'gi'),' ').trim()
  const interview=entries.find(r=>r.name==='grilling')
  // A copy-only request does not require a store launch or a checkout test.
  if(wantsCopy(text)){
@@ -90,11 +102,11 @@ export function reviewedPin(pin){
 export const referenceTasks={
  inventory:{'simple-english':['documents'],'to-questionnaire':['research']},
  store:{'ux-writing':['design'],'to-questionnaire':['research'],grilling:['research']},
- site:{'ux-writing':['design'],'simple-english':['documents'],handoff:['development']},
+ site:{tdd:['development'],'ux-writing':['design'],'simple-english':['documents'],handoff:['development']},
  pitch:{grilling:['research'],'to-questionnaire':['research']},
  report:{'simple-english':['documents'],'to-questionnaire':['research']},
  meeting:{'to-questionnaire':['meetings'],handoff:['meetings'],grilling:['meetings']},
- agent:{handoff:['development','automation'],grilling:['development'],'simple-english':['documents']}
+ agent:{tdd:['development'],handoff:['development','automation'],grilling:['development'],'simple-english':['documents']}
 }
 export function referenceIdentity(r){
  return {name:r.name,id:r.id,revision:r.revision,sha256:r.sha256,licenseSha256:r.license.sha256}

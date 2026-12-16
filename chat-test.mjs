@@ -69,7 +69,7 @@ try{
   assert.equal(result.sharing,'skipped')
   assert.equal(calls.length,before)
  }
- for(const [query,name] of [['대화 인수인계','handoff'],['stakeholder questionnaire','to-questionnaire'],['계획 검토 질문','grilling'],['stress-test my plan','grilling'],['쇼핑몰 결제 오류 문구','ux-writing'],['빈 장바구니 안내 문구','ux-writing'],['checkout error messages','ux-writing']]){
+ for(const [query,name] of [['테스트 주도 개발','tdd'],['test-driven development','tdd'],['대화 인수인계','handoff'],['stakeholder questionnaire','to-questionnaire'],['계획 검토 질문','grilling'],['stress-test my plan','grilling'],['쇼핑몰 결제 오류 문구','ux-writing'],['빈 장바구니 안내 문구','ux-writing'],['checkout error messages','ux-writing']]){
   const result=await run('plan',query)
   assert.equal(result.plan.manualReferences[0].name,name)
   assert.equal(result.sharing,'skipped')
