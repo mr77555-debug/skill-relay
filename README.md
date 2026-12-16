@@ -1,16 +1,24 @@
 # Skill Relay
 
-[v0.5.0 · 확장 미리보기 ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/skill-relay-v0.5.0.zip) · SHA-256 `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
+Describe your goal and get a short list of GitHub skills for Codex, Claude Code or GitHub Copilot. Search locally in Korean or English, compare overlaps and keep only the steps you need.
 
-[채팅에서 공유 설정 · Chat preferences](CHAT.md) — GitHub main · 기본 꺼짐 · Off by default. No web sign-in required. v0.5.0은 미등록 공개 스킬 발견과 패키지 분류를 지원합니다. v0.4.2는 등록 12종만, v0.4.1은 별도 웹 공유만 지원합니다.
+하려는 업무를 설명하면 관련 GitHub 스킬과 작업 순서를 추천합니다. 설치된 스킬의 기능 중복과 비용도 기기에서 확인할 수 있습니다.
 
-[스킬 진단 · Local audit](https://skill-relay-online-v03.kisikisi89.chatgpt.site/audit) · [CLI (main)](AUDIT.md) · 웹과 main에서 제공하며 기존 v0.4.1 ZIP에는 포함되지 않습니다. Available on the web and main branch only.
+**[Try without installing · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　[Agent setup · 설치 방법](#agent-setup)　·　[Local audit · 스킬 진단](AUDIT.md)　·　[한국어 안내](#한국어-안내)
 
-**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Stable ZIP · v0.4.2](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
+| Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
+| --- | --- | --- |
+| [v0.4.2 Stable · 안정판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme) | 12 catalog skills · 등록 12종 [Chat settings](https://github.com/mr77555-debug/skill-relay/blob/v0.4.2/CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1) |
+| [v0.5.0 Preview · 미리보기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&src=readme) | Adds opt-in discovery of public skills used in the active task · 미등록 공개 스킬 발견에 별도 동의 [Chat settings](CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&verify=1) |
 
-**0.4.2** · [Existing web records · 기존 웹 기록 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect) · [CLI guide · 설치본 연동](CONNECT.md) · [Verify ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1)
+Sharing is off by default. You can decline, customize or withdraw in chat. 기존 웹 공유 기록은 [웹에서 별도 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
 
-SHA-256 `0fa102e63233289b59801360a5b2cbce20e77afb17427c96b760d4b9aacc0be8`
+<details><summary>Checksums · 파일 검증값</summary>
+
+- v0.4.2 · 27,892 bytes · `386007a97004ecf1a410065bb55e39842b45d13dd4b64c07d20f98945f821512`
+- v0.5.0 · 37,141 bytes · `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
+
+</details>
 
 ## Goal packages · 목표를 스킬 조합으로
 
