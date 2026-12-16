@@ -6,12 +6,31 @@ Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in En
 
 **한국어 스킬 추천** · 업무를 입력하면 관련 스킬과 추천 근거, 원본 링크를 보여줍니다. 브라우저에서 먼저 확인하고 오프라인 검색이 필요하면 ZIP을 받으세요.
 
-| Try a task · 업무 예시 | Candidate · 추천 후보 |
-| --- | --- |
-| `fix GitHub Actions CI` | `gh-fix-ci` |
-| `엑셀 PDF` | `xlsx`, `pdf` |
-| `회의 안건` | `notion-meeting-intelligence` |
-| `웹 자동화` | `playwright` |
+| Open shortlist | 추천 목록 열기 | Skills · 후보 |
+| --- | --- | --- |
+| [Fix GitHub Actions CI](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#gh-fix-ci) | [GitHub Actions 오류](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#gh-fix-ci) | `gh-fix-ci` |
+| [Excel PDF](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#xlsx,pdf) | [엑셀 PDF](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#xlsx,pdf) | `xlsx`, `pdf` |
+| [Meeting agenda](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#notion-meeting-intelligence) | [회의 안건](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#notion-meeting-intelligence) | `notion-meeting-intelligence` |
+| [Browser automation](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#playwright) | [웹 자동화](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#playwright) | `playwright` |
+
+<details>
+<summary>7 more tasks · 업무 예시 7개 더 보기</summary>
+
+| Open shortlist | 추천 목록 열기 | Skills · 후보 |
+| --- | --- | --- |
+| [MCP server](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#mcp-builder) | [MCP 서버](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#mcp-builder) | `mcp-builder` |
+| [Transcribe](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#transcribe) | [녹음 전사](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#transcribe) | `transcribe` |
+| [Frontend design](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#frontend-design) | [프론트엔드 디자인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#frontend-design) | `frontend-design` |
+| [PowerPoint](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#pptx) | [PPTX](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#pptx) | `pptx` |
+| [Create a skill](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#skill-creator) | [스킬 만들기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#skill-creator) | `skill-creator` |
+| [Webapp testing](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#webapp-testing) | [웹앱 테스트](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#webapp-testing) | `webapp-testing` |
+| [Word document](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#docx) | [워드 문서](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#docx) | `docx` |
+
+</details>
+
+Open a shortlist to review the original skills. The ZIP contains the Skill Relay search tool. To share your own results, [search for a task](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en) and select **Copy shortlist link**. The link includes only skill names.
+
+추천 목록에서 각 스킬의 원본을 확인하세요. ZIP에는 Skill Relay 검색 도구가 들어 있습니다. [직접 검색](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko)한 뒤 **추천 목록 링크 복사**를 누르면 스킬 이름만 담긴 링크를 공유할 수 있습니다.
 
 The browser demo includes related matches by default. Use `--broad` for the same search mode in the CLI. Ranking can change the order. Your task text stays on your device. The ZIP endpoint counts user-initiated requests by hour. Installation and usage are never reported automatically by Skill Relay.
 
