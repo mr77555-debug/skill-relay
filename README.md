@@ -58,6 +58,10 @@ The command prints a review URL without contacting the website. Anyone with the 
 <details>
 <summary>Other versions and checksums · 버전별 안내와 검증값</summary>
 
+[GitHub release file registry](releases.json) · From a checkout of main with Node.js 20+, run `node check-releases.mjs` to compare verified asset IDs, names, sizes and SHA-256 digests with public GitHub metadata. The command reads metadata only. Counts are cumulative across tracked files.
+
+[GitHub 배포 파일 목록](releases.json) · main 저장소에서 `node check-releases.mjs`를 실행하면 ZIP을 내려받지 않고 GitHub 공개 정보와 대조합니다. 결과는 추적 파일의 누적 다운로드 수입니다. 설치 수와 사용자 수는 확인할 수 없습니다.
+
 | Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
 | --- | --- | --- |
 | [v0.5.6 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.6&src=readme) | Exclude steps and create review links · 단계 제외와 검토 링크 생성 · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.6&verify=1) |

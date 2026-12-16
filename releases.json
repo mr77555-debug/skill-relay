@@ -1,0 +1,94 @@
+{
+  "repository": "mr77555-debug/skill-relay",
+  "version": 1,
+  "files": [
+    {
+      "id": 888936749,
+      "tag": "v0.5.6",
+      "name": "skill-relay-v0.5.6.zip",
+      "size": 41556,
+      "digest": "sha256:48789af4708ec8715b15757174c4f0bbf8bec9613ff737a4cb576038490a9122",
+      "prerelease": false
+    },
+    {
+      "id": 888881036,
+      "tag": "v0.5.5",
+      "name": "skill-relay-v0.5.5.zip",
+      "size": 40087,
+      "digest": "sha256:5fc98c954b5454d8a55f607c207bf6bf0d6d4b2fbb614d7632958ae7b0bac6f2",
+      "prerelease": false
+    },
+    {
+      "id": 888759932,
+      "tag": "v0.5.4",
+      "name": "skill-relay-v0.5.4.zip",
+      "size": 37713,
+      "digest": "sha256:43b109c8db55cbe105db811cb53ee4cf57a761ac71e4b05ba3c9b9e1c7aeaeae",
+      "prerelease": false
+    },
+    {
+      "id": 888651882,
+      "tag": "v0.5.3",
+      "name": "skill-relay-v0.5.3.zip",
+      "size": 35885,
+      "digest": "sha256:2b595d3072b6199c405e5ae60774e5754926dfd1a100a65e86b1e8e764294219",
+      "prerelease": false
+    },
+    {
+      "id": 888554073,
+      "tag": "v0.5.2",
+      "name": "skill-relay-v0.5.2.zip",
+      "size": 34453,
+      "digest": "sha256:240f9a6919613f51a743d5e45b9b32feed5d4d9198e355ea2849c7d20c959067",
+      "prerelease": false
+    },
+    {
+      "id": 888480964,
+      "tag": "v0.5.1",
+      "name": "skill-relay-v0.5.1.zip",
+      "size": 33885,
+      "digest": "sha256:783b22868800ee06224f976c612b58ae9b0ef3c7b6811b43ec1a3d0885d2ecc7",
+      "prerelease": false
+    },
+    {
+      "id": 888368464,
+      "tag": "v0.4.2",
+      "name": "skill-relay-v0.4.2.zip",
+      "size": 27892,
+      "digest": "sha256:386007a97004ecf1a410065bb55e39842b45d13dd4b64c07d20f98945f821512",
+      "prerelease": false
+    },
+    {
+      "id": 888259883,
+      "tag": "v0.4.1",
+      "name": "skill-relay-v0.4.1.zip",
+      "size": 18021,
+      "digest": "sha256:0fa102e63233289b59801360a5b2cbce20e77afb17427c96b760d4b9aacc0be8",
+      "prerelease": false
+    },
+    {
+      "id": 888209504,
+      "tag": "v0.4.0",
+      "name": "skill-relay-v0.4.0.zip",
+      "size": 11332,
+      "digest": "sha256:ccbf5d51d84050f8e522c813c881b6419c3b6590312d88802bf975543f7eab91",
+      "prerelease": false
+    },
+    {
+      "id": 887872796,
+      "tag": "v0.3.0-beta.2",
+      "name": "skill-relay-v0.3.0-beta.2-public.zip",
+      "size": 18846,
+      "digest": "sha256:d7fccd7aae0b08ceea7b687eaff9d286598e3916f0620ce7da620e834954b40a",
+      "prerelease": true
+    },
+    {
+      "id": 885750391,
+      "tag": "v0.2.0",
+      "name": "skill-relay-v0.2.0.zip",
+      "size": 11495,
+      "digest": "sha256:62081877c75648749d61407fb9dc832147b74d2c7189e5c195e63d3a0171dbfe",
+      "prerelease": false
+    }
+  ]
+}
