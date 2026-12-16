@@ -3,6 +3,14 @@
   "version": 1,
   "files": [
     {
+      "id": 889203049,
+      "tag": "v0.5.9",
+      "name": "skill-relay-v0.5.9.zip",
+      "size": 48680,
+      "digest": "sha256:73a1834d05235b75953df6383fa1039339566b063225fc5f68903a9adc54cf01",
+      "prerelease": false
+    },
+    {
       "id": 889118530,
       "tag": "v0.5.8",
       "name": "skill-relay-v0.5.8.zip",
