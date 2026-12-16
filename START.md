@@ -1,4 +1,4 @@
-# Skill Relay 0.5.5
+# Skill Relay 0.5.6
 
 ## 빠른 시작
 
@@ -44,3 +44,14 @@ Sharing is optional. Ask for “Skill Relay sharing settings” to reopen the fi
 오프라인에서 `node scripts/plan.mjs "매출 보고서를 쉬운 영어로 작성"`을 실행하면 쉬운 영어 작성 자료를 확인할 수 있습니다. 온라인 추천을 원하면 `node scripts/connect.mjs package "매출 보고서"`를 사용하세요. 공개 집계만 가져오며 검색어와 사용 기록을 보내지 않습니다. 근거가 부족하면 로컬 계획을 유지합니다.
 
 Try `node scripts/plan.mjs --en "sales report in plain English"` offline. To check public evidence, run `node scripts/connect.mjs package --en "sales report"`. Queries stay local. Optional references are links for review. Nothing is installed automatically.
+
+## 검토 링크 · Review links
+
+```sh
+node scripts/plan.mjs --link "쇼핑몰 시작 디자인 제외"
+node scripts/plan.mjs --en --link "start an online store without design"
+```
+
+상품 관리표와 구매 흐름 검사만 남습니다. reviewUrl은 기기에서 생성됩니다. 링크를 받은 사람은 업무 종류와 선택한 스킬을 볼 수 있습니다. 입력 문장과 참고 자료는 포함되지 않습니다. 링크를 열면 웹사이트에 접속합니다.
+
+Keep the product catalog and checkout tests. The command generates reviewUrl offline. Anyone with the link can see the task category and catalog steps. Your wording and optional reading are omitted. Opening the link visits the website.

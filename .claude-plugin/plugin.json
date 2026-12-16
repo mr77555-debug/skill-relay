@@ -2,7 +2,7 @@
   "name": "skill-relay",
   "author": { "name": "mr77555-debug" },
   "description": "Search 12 pinned GitHub skills by task in English or Korean. Local search requires Node.js 20+.",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "homepage": "https://skill-relay-online-v03.kisikisi89.chatgpt.site/",
   "repository": "https://github.com/mr77555-debug/skill-relay",
   "license": "MIT",
