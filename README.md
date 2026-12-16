@@ -371,6 +371,8 @@ copilot plugin marketplace remove skill-relay-tools
 
 ### Project skill paths
 
+GitHub main adds [per-agent chat choices](CHAT.md) for these eight targets. The v0.5.8 ZIP supports offline planning for them. Live chat invocation has not been verified for these targets. GitHub main의 채팅 도우미는 아래 도구별로 동의와 철회를 분리합니다. v0.5.8에서 아래 8개 도구는 오프라인 추천을 사용하세요.
+
 [Choose a tool and copy its commands](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install#project-agents) · [설치 전 목록 확인과 도구별 명령](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install#project-agents)
 
 | Skills CLI target | Project folder · 프로젝트 경로 |

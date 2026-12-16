@@ -8,6 +8,7 @@ import {catalog} from './verify.mjs'
 import {site} from './online.mjs'
 
 import {validObservation,confirmSource,sourceInfo} from './discovery.mjs'
+export const chatHosts=Object.freeze(['codex','claude','copilot','cursor','gemini-cli','opencode','windsurf','cline','roo','kiro-cli','antigravity'])
 const policy=2
 const modes=['recommendations','usage','both']
 const names=catalog.map(x=>x.name)
@@ -15,7 +16,11 @@ const notice="**Skill Relay 사용 통계 공유 설정**\n추천 품질 개선�
 const english="Skill Relay · Optional sharing for recommendation quality and new task packages\nFor subsequent Relay sessions across projects for this OS user and agent, share recommendations (up to two catalog IDs) and/or confirmed use in the active chat (catalog IDs, public GitHub skill names and sources verified with GitHub, task, outcome and entry channel). Unverified or private skills have no names or paths attached. No queries, chats or file contents. Agent type, policy and a random key are sent. Key hash, receipt time and records are kept until withdrawal. Aggregates and public sources are public. Say “withdraw sharing” to stop and delete records, retaining only a blocking hash. Silence means no sharing and access is unchanged.\n1. Share recommendations and use  2. Continue without sharing  3. Customize (recommendations only / use only)"
 export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fetch,verify=fetch}={}){
  const [agent,cmd='status',...rest]=args
- if(!['codex','claude','copilot','other'].includes(agent))throw Error('Invalid agent')
+ const legacy=['codex','claude','copilot'].includes(agent)
+ // A generic setting cannot authorize a specific host. Allow cleanup only.
+ if(!chatHosts.includes(agent)&&!(agent==='other'&&['off','withdraw'].includes(cmd)))throw Error('Invalid agent')
+ const bound=s=>s.host===agent||(s.host===undefined&&(legacy||agent==='other'))
+
  const file=join(root,agent+'.json')
  const check=()=>{
   const dir=lstatSync(root,{throwIfNoEntry:false})
@@ -24,13 +29,18 @@ export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fet
   if(f&&!f.isFile())throw Error('Invalid settings file')
   return !!f
  }
- const read=()=>check()?JSON.parse(readFileSync(file,'utf8')):{mode:'ask'}
+ const read=()=>{
+  if(!check())return {mode:'ask'}
+  const stored=JSON.parse(readFileSync(file,'utf8'))
+  if(!bound(stored))throw Error('Settings belong to another host')
+  return stored
+ }
  let state=read()
  const save=s=>{
   mkdirSync(root,{recursive:true,mode:0o700})
   check()
   const temp=file+'.'+randomBytes(8).toString('hex')
-  writeFileSync(temp,JSON.stringify(s),{flag:'wx',mode:0o600})
+  writeFileSync(temp,JSON.stringify({...s,host:agent}),{flag:'wx',mode:0o600})
   renameSync(temp,file)
   state=s
  }
@@ -65,11 +75,12 @@ export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fet
    if(state.key&&!await stop())return {mode:'pending',retry:'withdraw'}
    save({policy,mode:rest[0],key:randomBytes(32).toString('hex')})
   }
- }else if(!['status','plan','used','observe','notice'].includes(cmd))throw Error('Unknown command')
+ }else if(!['status','plan','used','observe','notice','prompt'].includes(cmd))throw Error('Unknown command')
  const activeKey=typeof state.key==='string'&&/^[a-f0-9]{64}$/.test(state.key)
  const mode=state.mode==='off'?'off':state.mode==='pending'?'pending':state.policy===policy&&activeKey&&modes.includes(state.mode)?state.mode:'ask'
  const en=rest[0]==='--en'
- const result={mode,...(cmd==='notice'?{notice:en?english:notice}:{}),...(mode==='pending'?{retry:'withdraw'}:{})}
+ const message=(en?'Agent · ':'에이전트 · ')+agent+'\n'+(en?english:notice)
+ const result={mode,...(cmd==='notice'?{notice:message}:{}),...(mode==='pending'?{retry:'withdraw'}:{})}
  // An empty marker is never a grant. Keep it independent of any pending withdrawal
  // or previous policy key, and never overwrite a concurrent explicit choice.
  function firstPrompt(){
@@ -85,6 +96,10 @@ export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fet
    return true
   }
  }
+ if(cmd==='prompt'){
+  if(mode==='ask'&&firstPrompt())result.notice=message
+  return result
+ }
  if(cmd==='observe'){
   if(!['both','usage'].includes(mode))return {...result,sharing:'skipped'}
   const [task,outcome,channel,source]=rest
@@ -97,7 +112,7 @@ export async function chat(args,{root=join(homedir(),'.skill-relay'),request=fet
   const plan=cmd==='plan'?recommendPlan(rest.slice(Number(en)).join(' '),en):null
   if(plan){
    result.plan=plan
-   if(mode==='ask'&&firstPrompt())result.notice=en?english:notice
+   if(mode==='ask'&&firstPrompt())result.notice=message
   }
   const skills=plan?[...new Set(plan.items.map(x=>x.name).filter(n=>names.includes(n)))].slice(0,2):rest
   if(!plan&&(!skills.length||skills.length>2||new Set(skills).size!==skills.length||skills.some(n=>!names.includes(n))))throw Error('Unknown skills')
