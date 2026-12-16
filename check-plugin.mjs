@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process'
 const root=fileURLToPath(new URL('.',import.meta.url))
 const bundle=join(root,'plugins','skill-relay')
 const skill=join(bundle,'skills','skill-relay')
-const files=['LICENSE','SKILL.md','scripts/catalog.json','scripts/sources.lock.json','scripts/verify.mjs','scripts/relay.mjs','scripts/online.mjs','scripts/connect.mjs','scripts/packages.mjs','scripts/plan.mjs','scripts/audit.mjs','scripts/chat.mjs','scripts/discovery.mjs']
+const files=['LICENSE','SKILL.md','scripts/catalog.json','scripts/sources.lock.json','scripts/verify.mjs','scripts/relay.mjs','scripts/online.mjs','scripts/connect.mjs','scripts/packages.mjs','scripts/plan.mjs','scripts/audit.mjs','scripts/chat.mjs','scripts/discovery.mjs','scripts/manual-references.mjs']
 const text=p=>readFileSync(p,'utf8').replaceAll('\r\n','\n')
 const manifest=JSON.parse(text(join(bundle,'plugin.json')))
 const market=JSON.parse(text(join(root,'.agents/plugins/marketplace.json')))

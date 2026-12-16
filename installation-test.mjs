@@ -10,7 +10,7 @@ try {
   const {target,status}=preview(root,agent)
   assert.equal(status,'available')
   mkdirSync(target,{recursive:true})
-  const files=['SKILL.md','LICENSE','scripts/relay.mjs','scripts/verify.mjs','scripts/catalog.json','scripts/online.mjs','scripts/sources.lock.json','scripts/connect.mjs','scripts/packages.mjs','scripts/plan.mjs','scripts/audit.mjs','scripts/chat.mjs','scripts/discovery.mjs']
+  const files=['SKILL.md','LICENSE','scripts/relay.mjs','scripts/verify.mjs','scripts/catalog.json','scripts/online.mjs','scripts/sources.lock.json','scripts/connect.mjs','scripts/packages.mjs','scripts/plan.mjs','scripts/audit.mjs','scripts/chat.mjs','scripts/discovery.mjs','scripts/manual-references.mjs']
   for(const file of files){
    const before=readdirSync(target,{recursive:true})
    const state=preview(root,agent)
@@ -21,6 +21,6 @@ try {
   }
   if(!process.argv.includes('--baseline'))assert.deepEqual(preview(root,agent).missing,[])
  }
- console.log('Incomplete copies detected:',detected,'of 39')
- if(!process.argv.includes('--baseline'))assert.equal(detected,39)
+ console.log('Incomplete copies detected:',detected,'of 42')
+ if(!process.argv.includes('--baseline'))assert.equal(detected,42)
 } finally {rmSync(root,{recursive:true})}

@@ -40,6 +40,14 @@ try{
  assert.equal((await run('withdraw')).mode,'off')
  assert.equal((await plan()).sharing,'skipped')
  await grant('both')
+ const before=calls.length
+ for(const [query,name] of [['대화 인수인계','handoff'],['stakeholder questionnaire','to-questionnaire']]){
+  const result=await run('plan',query)
+  assert.equal(result.plan.manualReferences[0].name,name)
+  assert.equal(result.sharing,'skipped')
+  assert.equal(calls.length,before)
+  await assert.rejects(run('used',name))
+ }
  const file=join(root,'codex.json')
  writeFileSync(file,JSON.stringify({...JSON.parse(readFileSync(file)),policy:0}))
  assert.equal((await plan()).mode,'ask')

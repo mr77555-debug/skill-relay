@@ -8,6 +8,10 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 [Search public candidates · 공개 스킬 검토 후보](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) · [Candidate API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates)
 
+The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) and main-branch planner link to two text-reviewed resources. Try `node scripts/plan.mjs "agent handoff"` or `node scripts/plan.mjs "요구사항 질문지"`. These references are separate from the 12 catalog IDs. They require explicit invocation and can write local files. Check compatibility before use.
+
+웹과 main 브랜치에서 ‘대화 인수인계’와 ‘요구사항 질문지’를 검색할 수 있습니다. 원본 문서와 저장소 라이선스를 검토했으며 실행 환경별 테스트는 하지 않았습니다. 검색으로 파일이 생성되거나 사용 기록이 전송되지 않습니다.
+
 Search public project lockfiles by skill or repository. Where available, check the pinned SKILL.md and repository license documents with individual SHA-256 checksums. Candidates await review and are excluded from automatic recommendations. Category labels are inferred from names.
 
 공개 프로젝트에서 발견한 후보를 검색하고 원본과 라이선스 문서를 비교할 수 있습니다. 해시는 표시된 파일에만 적용됩니다. 개별 스킬의 사용 조건과 실행 안전성은 추가 검토가 필요합니다.
