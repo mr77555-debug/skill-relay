@@ -8,7 +8,7 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 [Latest ZIP · 항상 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?src=readme) · [Check current version and hash · 최신 버전과 해시 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?verify=1)
 
-[Install from ZIP · ZIP 설치](#install-from-zip) · [Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
+[Installer ZIP · 설치 도구 포함](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9-install&src=readme) · [Install from ZIP · ZIP 설치](#install-from-zip) · [Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
 
 [Cursor, Gemini CLI, OpenCode, Windsurf + 4 more](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install#project-agents) · [도구별 설치 명령과 경로 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install#project-agents)
 
@@ -280,6 +280,24 @@ for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
 `sha256` covers the pinned SKILL.md only. Review the full source and license before use. `popularityBonus` is an optional tie-breaker up to 0.01 from public skills.sh install counts. A missing or stale signal returns `null`. `researchAt` is Unix time in milliseconds or `null`. Popularity does not establish safety or task fit.
 
 ## Install from ZIP
+
+**[Project installer ZIP · 프로젝트 설치용 ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9-install&src=readme)** · [Guide](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install#project-zip) · [설치 안내](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install#project-zip)
+
+One download includes v0.5.9 and both helpers. Check the hash before extracting. In the extracted folder, use Node.js 20+, replace the project path and choose `codex`, `claude` or `copilot`. Preview first. Only the second command installs.
+
+설치용 ZIP 하나에 v0.5.9와 두 도구가 들어 있습니다. 해시 확인 후 압축을 풀고 해당 폴더에서 실제 프로젝트 경로를 지정하세요. 첫 줄로 미리 보고 설치하려면 두 번째 줄을 실행하세요. ZIP 요청은 집계되며 설치는 오프라인입니다.
+
+```sh
+node install-project.mjs codex "<project>"
+node install-project.mjs codex "<project>" --apply
+```
+
+Installer ZIP SHA-256 · 53,501 bytes
+`5215d8344d6228a1531269ce21d73d9ac26a09148a06f8ec8260de392a677a1f`
+
+[Installation details](INSTALL.md) · Rebuild from this revision with `python build-zip.py --installer`. The standard archive is unchanged.
+
+### Already have the standard ZIP? · 기존 일반 ZIP을 받은 경우
 
 **Codex · Claude Code · Copilot CLI** — Node.js 20+. Save [install-project.mjs](install-project.mjs) and [check-install.mjs](check-install.mjs) together in a separate trusted folder and review both. These helpers are separate from the v0.5.9 ZIP. Extract the [release ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9&src=readme) into a fresh folder. From the helpers folder, replace both paths and choose `codex`, `claude` or `copilot`. Run the first line to check the source and preview the destination. Run the second only if you want to install there.
 

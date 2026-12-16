@@ -11,7 +11,14 @@ names.extend("scripts/" + filename for filename in (
     "manual-references.mjs", "online.mjs", "packages.mjs", "plan.mjs", "relay.mjs",
     "sources.lock.json", "verify.mjs",
 ))
-out = Path(sys.argv[1] if len(sys.argv) == 2 else "skill-relay-main.zip")
+args = sys.argv[1:]
+installer = args[:1] == ["--installer"]
+if installer:
+    args = args[1:]
+    names.extend(["check-install.mjs", "install-project.mjs", "INSTALL.md"])
+if len(args) > 1 or any(a.startswith("-") for a in args):
+    raise SystemExit("Usage: python build-zip.py [--installer] [output.zip]")
+out = Path(args[0] if args else ("skill-relay-install.zip" if installer else "skill-relay-main.zip"))
 with zipfile.ZipFile(out, "x") as archive:
     for name in sorted(names):
         source = root / name
