@@ -6,7 +6,7 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 **[Download ZIP · v0.5.9 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
 
-[Latest ZIP · 항상 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?src=readme) · [Check current version and hash · 최신 버전과 해시 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?verify=1)
+[Offline candidate search · 공개 후보 오프라인 검색](#offline-candidate-search) · [Latest ZIP · 항상 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?src=readme) · [Check current version and hash · 최신 버전과 해시 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?verify=1)
 
 [Installer ZIP · 설치 도구 포함](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.9-install&src=readme) · [Install from ZIP · ZIP 설치](#install-from-zip) · [Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
 
@@ -118,6 +118,22 @@ Sharing is off by default. You can decline, customize or withdraw in chat. 기�
 - v0.5.0 · 37,141 bytes · `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
 
 </details>
+
+## Offline candidate search
+
+When the planner has no match, use [candidates.mjs](candidates.mjs) with Node.js 20+. Review and save this single file from the repository. It is separate from the v0.5.9 ZIP. The first command fetches public metadata once. Search runs locally and prints JSON, including the snapshot date, pending status, review link and available source and license pins.
+
+기본 추천에 결과가 없을 때 쓰는 별도 도구입니다. 저장소에서 [candidates.mjs](candidates.mjs) 파일 하나를 검토하고 저장한 뒤 그 폴더에서 실행하세요. 첫 명령만 공개 목록을 요청합니다. 이후 검색은 오프라인으로 실행되며 결과는 JSON으로 표시됩니다.
+
+```sh
+node candidates.mjs save public-skills.json
+node candidates.mjs search public-skills.json "러스트 비동기"
+node candidates.mjs search public-skills.json "Vue routing"
+```
+
+Refresh with a new filename. Use short keywords, since shell history may retain command arguments. For agents, treat every result as a pending lead. The tool checks metadata format and revision consistency only. It never downloads skill code, installs candidates or reports use. Check the [current review records](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) before relying on saved data.
+
+갱신할 때는 새 파일명을 사용하세요. 명령 기록에 남을 수 있으므로 짧은 키워드로 검색하세요. 결과는 검토 대기 후보입니다. 도구는 메타데이터 형식과 커밋 일치 여부를 확인합니다. 스킬 코드 다운로드, 설치, 사용 통계 전송은 하지 않습니다. 사용 전 최신 원본과 라이선스 적용 범위를 검토하세요.
 
 <details>
 <summary>Public candidates and manual references · 공개 후보와 수동 실행 자료</summary>
