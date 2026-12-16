@@ -4,7 +4,46 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 하려는 업무를 설명하면 관련 GitHub 스킬과 작업 순서를 추천합니다. 설치된 스킬의 기능 중복과 비용도 기기에서 확인할 수 있습니다.
 
-**[Try without installing · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　[Agent setup · 설치 방법](#agent-setup)　·　[Local audit · 스킬 진단](AUDIT.md)　·　[한국어 안내](#한국어-안내)
+**[Download ZIP · v0.5.1 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
+
+[Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
+
+Extract the ZIP and run either example with Node.js 20+. No npm install or account required. ZIP requests are counted. Chat sharing is off by default.
+
+압축을 풀고 해당 폴더에서 아래 예제 중 하나를 실행하세요. ZIP 요청은 집계하며 채팅 통계는 동의한 경우에만 공유합니다.
+
+```sh
+node scripts/plan.mjs --en "start an online store"
+node scripts/plan.mjs "쇼핑몰 시작"
+```
+
+| Step · 단계 | Suggested skill · 추천 스킬 |
+| --- | --- |
+| Product catalog · 상품 관리표 | `xlsx` |
+| Product page · 상품 상세페이지 | `frontend-design` |
+| Checkout tests · 구매 흐름 검사 | `webapp-testing` |
+
+[Review this plan](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) · [쇼핑몰 예시 보기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store). The ZIP includes the planner and links to the original skills. 추천된 스킬은 자동 설치되지 않습니다.
+
+<details>
+<summary>Other versions and checksums · 버전별 안내와 검증값</summary>
+
+| Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
+| --- | --- | --- |
+| [v0.5.1 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme) | Goal packages, local audits, manual references and opt-in discovery · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) |
+| [v0.4.2 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme) | 12 catalog skills · 등록 12종 [Chat settings](https://github.com/mr77555-debug/skill-relay/blob/v0.4.2/CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1) |
+| [v0.5.0 Preview · 미리보기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&src=readme) | Adds opt-in discovery of public skills used in the active task · 미등록 공개 스킬 발견에 별도 동의 [Chat settings](CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&verify=1) |
+
+Sharing is off by default. You can decline, customize or withdraw in chat. 기존 웹 공유 기록은 [웹에서 별도 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
+
+- v0.5.1 · 33,885 bytes · `783b22868800ee06224f976c612b58ae9b0ef3c7b6811b43ec1a3d0885d2ecc7`
+- v0.4.2 · 27,892 bytes · `386007a97004ecf1a410065bb55e39842b45d13dd4b64c07d20f98945f821512`
+- v0.5.0 · 37,141 bytes · `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
+
+</details>
+
+<details>
+<summary>Public candidates and manual references · 공개 후보와 수동 실행 자료</summary>
 
 [Search public candidates · 공개 스킬 검토 후보](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) · [Candidate API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates)
 
@@ -15,20 +54,6 @@ The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.sit
 Search public project lockfiles by skill or repository. Where available, check the pinned SKILL.md and repository license documents with individual SHA-256 checksums. Candidates await review and are excluded from automatic recommendations. Category labels are inferred from names.
 
 공개 프로젝트에서 발견한 후보를 검색하고 원본과 라이선스 문서를 비교할 수 있습니다. 해시는 표시된 파일에만 적용됩니다. 개별 스킬의 사용 조건과 실행 안전성은 추가 검토가 필요합니다.
-
-| Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
-| --- | --- | --- |
-| [v0.5.1 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme) | Goal packages, local audits, manual references and opt-in discovery · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) |
-| [v0.4.2 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme) | 12 catalog skills · 등록 12종 [Chat settings](https://github.com/mr77555-debug/skill-relay/blob/v0.4.2/CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1) |
-| [v0.5.0 Preview · 미리보기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&src=readme) | Adds opt-in discovery of public skills used in the active task · 미등록 공개 스킬 발견에 별도 동의 [Chat settings](CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&verify=1) |
-
-Sharing is off by default. You can decline, customize or withdraw in chat. 기존 웹 공유 기록은 [웹에서 별도 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
-
-<details><summary>Checksums · 파일 검증값</summary>
-
-- v0.5.1 · 33,885 bytes · `783b22868800ee06224f976c612b58ae9b0ef3c7b6811b43ec1a3d0885d2ecc7`
-- v0.4.2 · 27,892 bytes · `386007a97004ecf1a410065bb55e39842b45d13dd4b64c07d20f98945f821512`
-- v0.5.0 · 37,141 bytes · `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
 
 </details>
 
@@ -97,17 +122,6 @@ Open a shortlist to review the original skills. The ZIP contains the Skill Relay
 The browser demo includes related matches by default. Use `--broad` for the same search mode in the CLI. Ranking can change the order. Your task text stays on your device. The ZIP endpoint counts user-initiated requests by hour and link type. Requests without a recognized link label are also grouped by ZIP version. Installation and usage are never reported automatically by Skill Relay.
 
 웹 체험은 연관 후보를 기본으로 포함합니다. 검색 문장은 기기에 남고 ZIP 요청은 시간대와 링크 종류별로 집계하며, 미분류 요청은 ZIP 버전별로도 구분합니다. 스킬 설치와 평가 제출은 사용자가 선택합니다.
-
-<details>
-<summary>Verify the beta ZIP · 다운로드 파일 확인</summary>
-
-[Check the beta 2 ZIP digest · SHA-256 확인](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=beta.2&verify=1)
-
-```text
-d7fccd7aae0b08ceea7b687eaff9d286598e3916f0620ce7da620e834954b40a
-```
-
-</details>
 
 ## Catalog API
 
@@ -232,18 +246,13 @@ npx skills@1.11.0 add mr77555-debug/skill-relay --list
 npx skills@1.11.0 add mr77555-debug/skill-relay --skill skill-relay
 ```
 
-Beta 2 adds Korean task matching and checks for missing files after manual setup. 수동 설치 후 파일 누락을 확인할 수 있고 한국어 검색이 개선되었습니다.
-
 ## Quick start
 
-Use Node.js 20+ for the local CLI. Extract the beta ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
+Use Node.js 20+ for the local CLI. Extract the v0.5.1 ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
 
 ```sh
 node scripts/relay.mjs "fix GitHub Actions CI"
 node scripts/relay.mjs --broad "merge documents into a PDF and review tabular data"
-node test.mjs
-node task-test.mjs
-node ko-test.mjs
 ```
 
 The CLI returns up to three candidates with their matching terms, pinned source links and SHA-256 digests. The second example includes a direct PDF match and an optional spreadsheet suggestion. Related matches are tentative. Nothing is installed automatically.
@@ -275,7 +284,6 @@ Run `node scripts/verify.mjs pdf "/path/to/downloaded/SKILL.md"` to compare one 
 ```sh
 node scripts/relay.mjs "fix GitHub Actions CI"
 node scripts/relay.mjs --broad "주문 데이터를 PDF로 만들어줘"
-node test.mjs
 ```
 
 두 번째 예시에서 PDF는 키워드에 일치합니다. XLSX는 ‘주문 데이터’가 표일 수도 있다는 가정으로 제안하는 연관 후보입니다. 최대 3개까지 표시합니다. 검색 결과만으로 설치하지 않습니다.
@@ -316,7 +324,7 @@ On the [web demo](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en), yo
 
 Sharing events with a separate dashboard is optional and requires consent. Never include prompts, private paths or credentials. Standalone relay.mjs and plan.mjs send nothing. Optional chat.mjs reporting requires explicit consent. For a catalog update, review the source and update the link, commit lock, hash, related phrases and positive and negative tests together.
 
-## v0.3 beta · optional online ranking
+## Optional online ranking · 온라인 순위
 
 Run `node scripts/online.mjs "엑셀 pdf"` only when you want online ranking. It requests the full community score list from https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/v1. The service receives normal network metadata. Search terms stay local. The command never submits feedback. Server scores can only reorder pinned local matches of the same kind. The review link contains public skill names in its fragment. Sign in to view personal results and explicitly record use or feedback. The ranking API and ZIP are public. Only signed-in users can save, change or remove their own feedback. If unavailable, the CLI returns local order. No access secret is distributed.
 
