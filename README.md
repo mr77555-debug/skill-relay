@@ -47,6 +47,27 @@ d7fccd7aae0b08ceea7b687eaff9d286598e3916f0620ce7da620e834954b40a
 
 </details>
 
+## Catalog API
+
+[Read the public JSON catalog](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/catalog) without signing in. Fetch the list once and filter on your device. No prompt or API key is required. Use the offline CLI for task matching, related terms and setup checks.
+
+[공개 목록](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/catalog)에서 용도, 키워드, 고정된 원본과 라이선스를 확인할 수 있습니다. 검색 문장은 보내지 말고 기기에서 목록을 필터링하세요. 문장 검색과 연관 추천은 위의 ZIP으로 사용할 수 있습니다.
+
+```js
+// Node.js 20+ (.mjs)
+const res = await fetch("https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/catalog", {
+  credentials: "omit", redirect: "error"
+})
+if (!res.ok) throw Error("Catalog unavailable")
+const { schemaVersion, skills } = await res.json()
+if (schemaVersion !== 1) throw Error("Unsupported catalog")
+for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
+  console.log(s.name, s.purpose.en, s.purpose.ko, s.source, s.license)
+}
+```
+
+`sha256` covers the pinned SKILL.md only. Review the full source and license before use. `popularityBonus` is an optional tie-breaker up to 0.01 from public skills.sh install counts. A missing or stale signal returns `null`. `researchAt` is Unix time in milliseconds or `null`. Popularity does not establish safety or task fit.
+
 ## Agent setup
 
 To use Skill Relay from an agent, review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. With Node.js 22.20+ and npm, the first command fetches the repository and lists available skills without installing them. The second starts interactive setup. Choose your agent and project before confirming.
