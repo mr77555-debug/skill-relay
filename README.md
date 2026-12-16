@@ -1,5 +1,7 @@
 # Skill Relay
 
+[채팅에서 공유 설정 · Chat preferences](CHAT.md) — GitHub main · 기본 꺼짐 · Off by default. No web sign-in required. 기존 ZIP은 별도 웹 동의 방식을 사용합니다.
+
 [스킬 진단 · Local audit](https://skill-relay-online-v03.kisikisi89.chatgpt.site/audit) · [CLI (main)](AUDIT.md) · 웹과 main에서 제공하며 기존 v0.4.1 ZIP에는 포함되지 않습니다. Available on the web and main branch only.
 
 **[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.4.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.1&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)

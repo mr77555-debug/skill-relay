@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {chat} from './scripts/chat.mjs'
+const root=mkdtempSync(join(tmpdir(),'relay-chat-'))
+const calls=[]
+let fail=false
+const run=(...args)=>chat(['codex',...args],{root,request:async(url,options)=>{
+ assert.ok(url.endsWith('/api/chat-consent'))
+ const data=JSON.parse(options.body)
+ assert.deepEqual(Object.keys(data).sort(),['action','agent','key','policy','skills'])
+ assert.ok(!options.body.includes('privateword'))
+ calls.push(data)
+ if(fail)throw Error()
+ return {ok:true,json:async()=>({ok:true})}
+}})
+const plan=()=>run('plan','PDF privateword')
+const grant=m=>run('allow',m,'--explicit-v1')
+try{
+ assert.ok((await plan()).notice)
+ await run('off')
+ assert.equal((await plan()).notice,undefined)
+ await assert.rejects(run('allow','both'))
+ assert.equal(calls.length,0)
+ await grant('recommendations')
+ assert.equal((await plan()).sharing,'sent')
+ assert.equal(calls[0].action,'recommended')
+ assert.equal((await run('used','pdf')).sharing,'skipped')
+ await grant('usage')
+ assert.equal(calls.at(-1).action,'withdraw')
+ assert.equal((await plan()).sharing,'skipped')
+ await assert.rejects(run('used','privateword'))
+ assert.equal((await run('used','pdf')).sharing,'sent')
+ assert.notEqual(calls.at(-1).key,calls[0].key)
+ fail=true
+ assert.equal((await run('withdraw')).mode,'pending')
+ assert.equal((await run('used','pdf')).sharing,'skipped')
+ fail=false
+ assert.equal((await run('withdraw')).mode,'off')
+ assert.equal((await plan()).sharing,'skipped')
+ await grant('both')
+ const file=join(root,'codex.json')
+ writeFileSync(file,JSON.stringify({...JSON.parse(readFileSync(file)),policy:0}))
+ assert.equal((await plan()).mode,'ask')
+ assert.equal((await plan()).sharing,'skipped')
+}finally{rmSync(root,{recursive:true,force:true})}
