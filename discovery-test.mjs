@@ -1,5 +1,12 @@
 import {chat} from './scripts/chat.mjs'
-import {sourceInfo} from './scripts/discovery.mjs'
+import {sourceInfo,confirmSource} from './scripts/discovery.mjs'
+import {references} from './scripts/manual-references.mjs'
+const ux=references().find(x=>x.name==='ux-writing')
+assert.equal(sourceInfo(ux.url)?.name,ux.name)
+assert.equal(sourceInfo(ux.url.replace(ux.revision,'a'.repeat(40))),null)
+assert.equal(sourceInfo(ux.url+'?private'),null)
+assert.equal(await confirmSource(ux.url,async url=>({url,redirected:true,status:200})),null)
+assert.equal(await confirmSource(ux.url,async url=>({url,status:302})),null)
 import {mkdtempSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'

@@ -53,6 +53,12 @@ Sharing is off by default. You can decline, customize or withdraw in chat. 기�
 
 [Search public candidates · 공개 스킬 검토 후보](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) · [Candidate API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates)
 
+The [package API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/packages) exposes up to two optional references per workflow under `optionalReferences`. An exact reviewed source must fit the workflow and receive successful use reports from at least five distinct sharing keys in a related task category. A key with a failure contributes only to failures. Positive keys must outnumber negative keys. The site recalculates from remaining reports after withdrawal. Keys do not identify unique people or prove that skills ran together. Static examples are separate.
+
+업무별 패키지 화면에서는 검토한 공개 원문과 일치하고 해당 업무에 적합한 자료 중 성공 보고가 모인 자료를 최대 2개까지 추가로 제안합니다. 같은 업무 분류에서 실패 보고가 없는 성공 키가 5개 이상이고 실패 키보다 많아야 합니다. 선택은 기본 해제이며, 자료의 공개 여부와 실제 사용 보고를 구분합니다. 공유 철회 후에는 남은 기록으로 다시 계산합니다.
+
+The main branch also recognizes the reviewed root-level `ux-writing` source when reporting confirmed use with consent. The v0.5.4 ZIP only recognizes sources in named subdirectories.
+
 On the website and main branch, try **“Sales report in plain English”**. Alongside the three reporting steps, see [Simple English](https://github.com/aminblg/simpleenglish/blob/734fff77690391ec107790eb8faebf2af599d28d/skills/simple-english/SKILL.md) as a fifth optional reference. Only the basic writing guidance was reviewed. Extra scripts and agents are untested. [Try a fictional forecast](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/report).
 
 웹과 main에서 **“매출 보고서를 쉬운 영어로 작성”**을 검색하면 보고서 작업 순서와 별도로 쉬운 영어 작성 자료가 표시됩니다. [가상 매출 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report)에서 예상과 실제 수치를 구분하는 방법을 확인하세요. 이 추가 자료는 v0.5.4 ZIP에 포함되지 않습니다.
