@@ -117,6 +117,10 @@ Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in En
 
 </details>
 
+**Share a workflow** · Try [a two-step store plan](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=store:xlsx,frontend-design) with checkout testing left out. Select **Copy plan link** to share up to six steps in order. It includes the workflow category, skill IDs and option flags. Recipients can switch languages and copy a prompt. Your original chat stays on your device.
+
+**패키지 공유** · [구매 흐름 검사를 뺀 쇼핑몰 예시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=store:xlsx,frontend-design)를 열어 보세요. **패키지 링크 복사**를 누르면 업무 유형과 선택한 스킬의 순서, 선택 사항과 제한 표시를 공유합니다. 받는 사람은 언어를 바꾸거나 에이전트용 요청을 복사할 수 있습니다. 대화 원문은 링크에 포함되지 않습니다.
+
 Open a shortlist to review the original skills. The ZIP contains the Skill Relay search tool. To share your own results, [search for a task](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en) and select **Copy shortlist link**. The link includes only skill names.
 
 추천 목록에서 각 스킬의 원본을 확인하세요. ZIP에는 Skill Relay 검색 도구가 들어 있습니다. [직접 검색](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko)한 뒤 **추천 목록 링크 복사**를 누르면 스킬 이름만 담긴 링크를 공유할 수 있습니다.
