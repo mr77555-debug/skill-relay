@@ -132,6 +132,19 @@ for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
 
 ## Agent setup
 
+**Windows CLI checks · 2026-12-16**
+로컬 마켓플레이스에서 아래 세 CLI의 플러그인 등록, 0.5.1 인식, 제거를 확인했습니다. 설치 경로에서 채팅 도구를 직접 실행해 첫 동의 안내와 거절 후 추천 작동을 확인했습니다. 실제 모델 대화와 원격 설치는 이번 검사 범위에 포함하지 않았습니다.
+
+| CLI | Version tested | How to confirm the installation |
+| --- | --- | --- |
+| Codex | 0.178.0-alpha.5 | `codex plugin list --marketplace skill-relay-tools` shows installed and enabled |
+| Claude Code | 2.1.348 | `claude plugin details skill-relay@skill-relay-tools` lists one skill |
+| GitHub Copilot CLI | 1.0.127 | `copilot plugin list` shows the plugin enabled |
+
+Checks used isolated local marketplaces. The planner and sharing prompt were exercised directly from the resolved plugin files, without a live model session or remote install. Copilot loads a local marketplace in place, so uninstalling disables it and keeps the source folder. GitHub release ZIP downloads are counted separately from plugin installs.
+
+After installation, ask for **“Skill Relay, plan an online store”** or **“Skill Relay로 쇼핑몰 시작에 필요한 스킬을 추천해 줘.”** You can decline sharing and still get a plan. To remove shared records, request withdrawal on the same device and agent before removing the plugin.
+
 [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli)
 
 Choose one installation method to avoid duplicate skills. 중복 설치를 피하려면 아래 방법 중 하나만 선택하세요.
