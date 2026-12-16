@@ -6,6 +6,12 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 **[Try without installing · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　[Agent setup · 설치 방법](#agent-setup)　·　[Local audit · 스킬 진단](AUDIT.md)　·　[한국어 안내](#한국어-안내)
 
+[Search public candidates · 공개 스킬 검토 후보](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) · [Candidate API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates)
+
+Search public project lockfiles by skill or repository. Where available, check the pinned SKILL.md and repository license documents with individual SHA-256 checksums. Candidates await review and are excluded from automatic recommendations. Category labels are inferred from names.
+
+공개 프로젝트에서 발견한 후보를 검색하고 원본과 라이선스 문서를 비교할 수 있습니다. 해시는 표시된 파일에만 적용됩니다. 개별 스킬의 사용 조건과 실행 안전성은 추가 검토가 필요합니다.
+
 | Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
 | --- | --- | --- |
 | [v0.4.2 Stable · 안정판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme) | 12 catalog skills · 등록 12종 [Chat settings](https://github.com/mr77555-debug/skill-relay/blob/v0.4.2/CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1) |
