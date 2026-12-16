@@ -166,6 +166,10 @@ node scripts/verify.mjs pdf "/path/to/downloaded/SKILL.md"
 
 ## Privacy and contributions
 
+On the [web demo](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en), you can opt in for one download to check the ZIP in your browser and report a match. The browser checks the full file size and SHA-256 before requesting a save. On success it sends back a single-use code valid for five minutes. The server stores its hash until use or cleanup. The aggregate counts successful reports within ZIP requests. They do not establish a disk save or installation. Direct ZIP links skip this step.
+
+[웹 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko)에서 다운로드할 때마다 파일 검증과 성공 결과 공유를 선택할 수 있습니다. 크기와 SHA-256이 일치하면 브라우저가 저장을 요청하고 5분간 유효한 일회용 코드를 돌려보냅니다. 서버는 사용 또는 정리 시점까지 코드의 해시를 보관합니다. 검증 성공은 ZIP 요청 중 일부이며 기기 저장이나 설치를 확인하지 않습니다. 직접 다운로드 링크에서는 검증 결과를 보내지 않습니다.
+
 Sharing events with a separate dashboard is optional and requires consent. Never include prompts, private paths or credentials. The local CLI sends nothing. For a catalog update, review the source and update the link, commit lock, hash, related phrases and positive and negative tests together.
 
 ## v0.3 beta · optional online ranking
