@@ -49,9 +49,9 @@ Sharing is off by default. You can decline, customize or withdraw in chat. 기�
 
 [Search public candidates · 공개 스킬 검토 후보](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates) · [Candidate API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates)
 
-The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) and main-branch planner link to two text-reviewed resources. Try `node scripts/plan.mjs "agent handoff"` or `node scripts/plan.mjs "요구사항 질문지"`. These references are separate from the 12 catalog IDs. They require explicit invocation and can write local files. Check compatibility before use.
+The [manual reference API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references) and main-branch planner link to three text-reviewed resources outside the 12 ranked skills. Try `node scripts/plan.mjs "stress-test my plan"` on main. This suggests a planning interview that asks subagents to check facts using files or tools. Review permissions before invoking it. The v0.5.2 ZIP includes only handoff and questionnaire references. To reproduce that ZIP, build from the v0.5.2 tag.
 
-웹과 main 브랜치에서 ‘대화 인수인계’와 ‘요구사항 질문지’를 검색할 수 있습니다. 원본 문서와 저장소 라이선스를 검토했으며 실행 환경별 테스트는 하지 않았습니다. 검색으로 파일이 생성되거나 사용 기록이 전송되지 않습니다.
+웹과 main 브랜치에서 ‘계획 검토 질문’을 검색하면 계획의 허점을 점검할 수 있는 자료가 나옵니다. 하위 에이전트가 파일이나 도구에 접근할 수 있으므로 실행 전 권한을 확인하세요. v0.5.2 ZIP에는 ‘대화 인수인계’와 ‘요구사항 질문지’만 포함됩니다. 세 자료 모두 원본 문서와 저장소 라이선스를 검토했으며 실행 환경별 테스트는 하지 않았습니다. 검색으로 파일이 생성되거나 사용 기록이 전송되지 않습니다.
 
 Search public project lockfiles by skill or repository. Where available, check the pinned SKILL.md and repository license documents with individual SHA-256 checksums. Candidates await review and are excluded from automatic recommendations. Category labels are inferred from names.
 

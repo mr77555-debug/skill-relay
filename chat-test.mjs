@@ -41,7 +41,7 @@ try{
  assert.equal((await plan()).sharing,'skipped')
  await grant('both')
  const before=calls.length
- for(const [query,name] of [['대화 인수인계','handoff'],['stakeholder questionnaire','to-questionnaire']]){
+ for(const [query,name] of [['대화 인수인계','handoff'],['stakeholder questionnaire','to-questionnaire'],['계획 검토 질문','grilling'],['stress-test my plan','grilling']]){
   const result=await run('plan',query)
   assert.equal(result.plan.manualReferences[0].name,name)
   assert.equal(result.sharing,'skipped')
