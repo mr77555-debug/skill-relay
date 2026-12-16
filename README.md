@@ -25,6 +25,10 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 [Review this plan](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) · [쇼핑몰 예시 보기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store). The ZIP includes the planner and links to the original skills. 추천된 스킬은 자동 설치되지 않습니다.
 
+**Already have a product page?** On the [website](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en) or GitHub main, try `start an online store without product page`. You get the product catalog and checkout tests. The planner understands the displayed step names in all seven workflows.
+
+**상세페이지가 이미 있다면** [웹](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) 또는 GitHub main에서 `쇼핑몰 시작 디자인 제외`를 입력하세요. 상품 관리표와 구매 흐름 검사만 남습니다. v0.5.5 ZIP에서는 `쇼핑몰 시작 상세페이지 제외`를 사용하세요.
+
 <details>
 <summary>Other versions and checksums · 버전별 안내와 검증값</summary>
 

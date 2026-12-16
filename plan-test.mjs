@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict'
 import {recommendPlan} from './scripts/plan.mjs'
 const cases=[
+ ['쇼핑몰 시작 디자인 제외','xlsx webapp-testing'],
+ ['쇼핑몰 시작 상품 상세페이지 빼 주세요','xlsx webapp-testing'],
+ ['쇼핑몰 시작 상품 관리표와 상품 상세페이지 제외','webapp-testing'],
+ ['쇼핑몰 시작 디자인과 구매 흐름 검사 제외','xlsx'],
+ ['온라인 쇼핑몰 디자인은 필요 없어','xlsx webapp-testing'],
+ ['매출 보고서 발표 자료는 필요하지 않습니다','xlsx docx'],
+ ['쇼핑몰 시작 디자인 제외하지 마','xlsx frontend-design webapp-testing'],
+ ['start an online store without design experience','xlsx frontend-design webapp-testing'],
+ ['online store without product catalog or product page','webapp-testing'],
+ ['website launch without web design','webapp-testing playwright'],
  ['inventory without PDF','xlsx docx'],
  ['쇼핑몰 시작 엑셀 제외','frontend-design webapp-testing'],
  ['회의록 작성 녹음 없이','docx'],
@@ -47,3 +57,22 @@ for(const [q,want] of cases){
 const privateText='example-private-line'
 assert.ok(!JSON.stringify(recommendPlan('재고관리 '+privateText)).includes(privateText))
 console.log(cases.length,'goal cases and local privacy passed')
+
+// Every displayed step must be removable by name, preserving the rest in order.
+const prompts={"inventory": ["재고 관리", "Inventory management"], "store": ["쇼핑몰 시작", "Online store"], "site": ["웹 서비스 출시", "Website launch"], "pitch": ["투자 유치", "Pitch deck"], "report": ["매출 보고서", "Sales report"], "meeting": ["회의 운영", "Meeting workflow"], "agent": ["에이전트 도구 제작", "Agent tooling"]}
+let checks=0
+for(const [id,queries] of Object.entries(prompts)){
+ for(const [i,q] of queries.entries()){
+  const base=recommendPlan(q,!!i)
+  assert.equal(base.id,id)
+  for(const step of base.items){
+   const input=i?q+' without '+step.step:q+' '+step.step+' 제외'
+   const next=recommendPlan(input,!!i)
+   assert.equal(next.id,id,input)
+   assert.deepEqual(next.items,base.items.filter(x=>x.name!==step.name),input)
+   checks++
+  }
+ }
+}
+assert.equal(checks,40)
+console.log(checks,'bilingual step exclusions passed')

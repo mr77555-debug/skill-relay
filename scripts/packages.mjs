@@ -64,10 +64,20 @@ const aliases={
  'mcp-builder':'mcp-builder|mcp 서버',
  'skill-creator':'skill-creator|스킬 제작'
 }
-const labels=Object.entries(aliases).map(([id,pattern])=>({id,rx:new RegExp('^(?:'+pattern+')$')}))
-const token='(?<![a-z0-9])(?:'+Object.values(aliases).join('|')+')(?![a-z0-9])'
+// Include the exact step names shown in both languages and prefer whole labels.
+const terms=new Map(Object.entries(aliases).map(([id,pattern])=>[id,new Set(pattern.split('|'))]))
+for(const [id,ko,en] of Object.values(roles)){
+ for(const label of [ko,en]){
+  const literal=label.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+  terms.get(id).add(literal.replaceAll(' ',' ?'))
+ }
+}
+terms.get('frontend-design').add('(?:웹 ?|화면 ?|ui ?)?디자인').add('(?:web |ui |frontend )?design(?! (?:experience|skills|background|knowledge|expertise)\\b)')
+const labels=[...terms].map(([id,patterns])=>({id,rx:new RegExp('^(?:'+[...patterns].join('|')+')$')}))
+const tokens=[...new Set([...terms.values()].flatMap(patterns=>[...patterns]))].sort((a,b)=>b.length-a.length)
+const token='(?<![a-z0-9])(?:'+tokens.join('|')+')(?![a-z0-9])'
 const group=token+'(?: *(?:, *(?:and |or )?|/|와|과|및|하고|and |or |&) *'+token+'){0,11}'
-const negative=new RegExp('\\b(?:without|excluding|exclude|skip|omit|no) +'+group+'|'+group+'(?:은|는|을|를|도)? *(?:빼고|제외(?!하지)|없이)','g')
+const negative=new RegExp('\\b(?:without|excluding|exclude|skip|omit|no) +'+group+'|'+group+'(?:은|는|을|를|도)? *(?:빼고|빼 *줘|빼 *주(?:세요|면|실)|제외(?! *(?:하지|안|없이))|없이|필요 *없(?:어|습니다|음|다|고|는|$)|필요하지 *않(?:아|습니다|음|다|고|는|$))','g')
 export function constraints(scope){
  const excluded=new Set()
  let ambiguousList=false
