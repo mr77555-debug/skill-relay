@@ -4,7 +4,7 @@ Describe your goal and get a short list of GitHub skills for Codex, Claude Code 
 
 하려는 업무를 설명하면 관련 GitHub 스킬과 작업 순서를 추천합니다. 설치된 스킬의 기능 중복과 비용도 기기에서 확인할 수 있습니다.
 
-**[Download ZIP · v0.5.1 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
+**[Download ZIP · v0.5.2 받기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.2&src=readme)** · [SHA-256](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.2&verify=1) · [Try in browser · 바로 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) · [한국어 안내](#한국어-안내)
 
 [Agent setup · 설치 방법](#agent-setup) · [Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli) · [Local audit · 스킬 진단](AUDIT.md)
 
@@ -30,12 +30,14 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 | Download · 다운로드 | Scope · 지원 범위 | SHA-256 |
 | --- | --- | --- |
-| [v0.5.1 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme) | Goal packages, local audits, manual references and opt-in discovery · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) |
+| [v0.5.2 Latest · 최신판](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.2&src=readme) | Korean and English exclusions in goal plans · 추천 단계 제외 개선 · [시작 안내 / Start](START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.2&verify=1) |
+| [v0.5.1 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&src=readme) | Goal packages, local audits, manual references and opt-in discovery · [시작 안내 / Start](https://github.com/mr77555-debug/skill-relay/blob/v0.5.1/START.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.1&verify=1) |
 | [v0.4.2 Previous · 이전 버전](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&src=readme) | 12 catalog skills · 등록 12종 [Chat settings](https://github.com/mr77555-debug/skill-relay/blob/v0.4.2/CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.2&verify=1) |
 | [v0.5.0 Preview · 미리보기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&src=readme) | Adds opt-in discovery of public skills used in the active task · 미등록 공개 스킬 발견에 별도 동의 [Chat settings](CHAT.md) | [Verify](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.5.0&verify=1) |
 
 Sharing is off by default. You can decline, customize or withdraw in chat. 기존 웹 공유 기록은 [웹에서 별도 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect)합니다.
 
+- v0.5.2 · 34,453 bytes · `240f9a6919613f51a743d5e45b9b32feed5d4d9198e355ea2849c7d20c959067`
 - v0.5.1 · 33,885 bytes · `783b22868800ee06224f976c612b58ae9b0ef3c7b6811b43ec1a3d0885d2ecc7`
 - v0.4.2 · 27,892 bytes · `386007a97004ecf1a410065bb55e39842b45d13dd4b64c07d20f98945f821512`
 - v0.5.0 · 37,141 bytes · `ee39f756c17f95437d2f2c9b0a5e0e691ffa023415ec7e159ee15307ba7a76fc`
@@ -248,7 +250,7 @@ npx skills@1.11.0 add mr77555-debug/skill-relay --skill skill-relay
 
 ## Quick start
 
-Use Node.js 20+ for the local CLI. Extract the v0.5.1 ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
+Use Node.js 20+ for the local CLI. Extract the v0.5.2 ZIP above, open a terminal in that folder and run the following commands. No npm packages, login or network access are needed for local search.
 
 ```sh
 node scripts/relay.mjs "fix GitHub Actions CI"

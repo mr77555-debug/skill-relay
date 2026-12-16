@@ -1,4 +1,4 @@
-# Skill Relay 0.5.1
+# Skill Relay 0.5.2
 
 ## 빠른 시작
 
@@ -6,7 +6,7 @@ Node.js 20 이상에서 새 폴더에 압축을 풀고 그 폴더에서 실행�
 
 ```sh
 node scripts/plan.mjs "쇼핑몰 시작"
-node scripts/plan.mjs "재고 관리 PDF 없이"
+node scripts/plan.mjs "재고 관리 PDF와 발주서 제외"
 node scripts/plan.mjs "대화 인수인계"
 ```
 
@@ -30,6 +30,7 @@ Extract to a fresh folder. Use Node.js 20 or later. Run the offline planner ther
 
 ```sh
 node scripts/plan.mjs --en "start an online store"
+node scripts/plan.mjs --en "inventory without PDFs and purchase orders"
 node scripts/plan.mjs --en "agent handoff"
 ```
 

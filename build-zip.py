@@ -1,4 +1,4 @@
-"""Reproduce the Skill Relay v0.5.1 CLI archive from the checked-out sources."""
+"""Reproduce the Skill Relay v0.5.2 CLI archive from the checked-out sources."""
 from pathlib import Path
 import hashlib
 import sys
@@ -11,7 +11,7 @@ names.extend("scripts/" + filename for filename in (
     "manual-references.mjs", "online.mjs", "packages.mjs", "plan.mjs", "relay.mjs",
     "sources.lock.json", "verify.mjs",
 ))
-out = Path(sys.argv[1] if len(sys.argv) == 2 else "skill-relay-v0.5.1.zip")
+out = Path(sys.argv[1] if len(sys.argv) == 2 else "skill-relay-v0.5.2.zip")
 with zipfile.ZipFile(out, "x") as archive:
     for name in sorted(names):
         source = root / name
