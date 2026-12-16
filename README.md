@@ -1,6 +1,6 @@
 # Skill Relay
 
-**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.3.0-beta.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download)**　·　[한국어 안내](#한국어-안내)
+**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.3.0-beta.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
 
 Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in English or Korean to compare up to three candidates from 12 GitHub skills. See why each matched and inspect its source at a pinned commit.
 
@@ -46,6 +46,26 @@ bfc5be55c3c0cb4b03f5c50066d7dc1e243004a4ee66a61a519c9640a36313b8
 ```
 
 </details>
+
+## Agent setup
+
+To use Skill Relay from an agent, review [SKILL.md](./SKILL.md) and [scripts](./scripts) first. With Node.js 22.20+ and npm, the first command fetches the repository and lists available skills without installing them. The second starts interactive setup. Choose your agent and project before confirming.
+
+에이전트에서 사용하려면 먼저 위 파일을 검토하세요. Node.js 22.20 이상과 npm 환경에서 첫 명령은 저장소를 가져와 목록만 보여줍니다. 설치를 원할 때만 두 번째 명령을 실행하고 대상 에이전트와 프로젝트를 확인하세요.
+
+The third-party [skills CLI](https://github.com/vercel-labs/skills) has its own telemetry. To opt out, set `DISABLE_TELEMETRY=1` before either command. 외부 도구의 통계 전송을 원하지 않으면 실행 전에 해당 환경 변수를 설정하거나 ZIP을 사용하세요.
+
+**Preview · 목록 확인**
+
+```sh
+npx skills@1.11.0 add mr77555-debug/skill-relay --list
+```
+
+**Optional install · 선택 설치**
+
+```sh
+npx skills@1.11.0 add mr77555-debug/skill-relay --skill skill-relay
+```
 
 ## Quick start
 
