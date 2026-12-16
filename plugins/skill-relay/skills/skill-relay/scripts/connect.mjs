@@ -8,12 +8,32 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 const names=catalog.map(s=>s.name)
 const tasks=['documents','development','design','meetings','automation','other']
+function checkRoot(root){
+ if(!root||!lstatSync(root).isDirectory())throw Error('Select a local skills directory')
+}
+function presence(root,name){
+ // Only inspect metadata for literal catalog IDs. Never open the skill.
+ if(!names.includes(name))return 'unknown'
+ try{
+  if(!lstatSync(join(root,name)).isDirectory())return 'unknown'
+  return lstatSync(join(root,name,'SKILL.md')).isFile()?'found':'unknown'
+ }catch(e){return e.code==='ENOENT'?'notFound':'unknown'}
+}
 export function inventory(root){
- // Only check public catalog names. Never open skill contents or follow skill symlinks.
- if(!lstatSync(root).isDirectory())throw Error('Select a local skills directory')
- return names.filter(n=>{
-  try{return lstatSync(join(root,n)).isDirectory()&&lstatSync(join(root,n,'SKILL.md')).isFile()}catch{return false}
- })
+ checkRoot(root)
+ return names.filter(n=>presence(root,n)==='found')
+}
+export function checkPlan(root,query,en=false){
+ if(typeof query!=='string'||!query.trim())throw Error('Enter a task')
+ checkRoot(root)
+ const plan=recommendPlan(query,en)
+ const steps=plan.items.map(x=>({name:x.name,step:x.step,optional:x.optional===true,status:presence(root,x.name)}))
+ return {goal:plan.id,unsupported:!!plan.unsupported,steps,
+  found:steps.filter(x=>x.status==='found').map(x=>x.name),
+  checkCore:steps.filter(x=>!x.optional&&x.status!=='found').map(x=>x.name),
+  checkOptional:steps.filter(x=>x.optional&&x.status!=='found').map(x=>x.name),
+  note:!steps.length?(en?'No catalog steps to check.':'확인할 등록 스킬 단계가 없습니다.'):
+   (en?'Only matching folder and SKILL.md names were checked. Confirm the source, version and agent availability before installing.':'폴더명과 SKILL.md 파일 존재 여부만 확인했습니다. 설치 전 출처와 버전, 에이전트에서의 사용 가능 여부를 확인하세요.')}
 }
 export function preview([agent,task,field,...skills]){
  if(!['codex','claude','copilot','other'].includes(agent)||!tasks.includes(task)||
@@ -82,9 +102,13 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
    const en=args[0]==='--en'
    console.log(JSON.stringify(await suggestPackage(args.slice(Number(en)).join(' '),en),null,2))
   }
+  else if(cmd==='check-plan'){
+   const en=args[1]==='--en'
+   console.log(JSON.stringify(checkPlan(args[0],args.slice(1+Number(en)).join(' '),en),null,2))
+  }
   else if(cmd==='inventory'&&args.length===1)console.log(JSON.stringify(inventory(args[0])))
   else if(cmd==='preview')console.log(preview(args))
   else if(cmd==='recommend'&&args.length>=2)console.log(JSON.stringify(await suggest(args[0],args.slice(1).join(' '))))
-  else console.log('package --en "start an online store" (public package rankings only)\ninventory <skills-directory> (local only)\npreview codex documents used xlsx pdf (local only)\nReview and submit one record at '+site+'/connect\nrecommend documents "Excel" (downloads public rankings, query stays local)')
+  else console.log('package --en "start an online store" (public package rankings only)\ninventory <skills-directory> (local only)\ncheck-plan <skills-directory> [--en] "task" (local only)\npreview codex documents used xlsx pdf (local only)\nReview and submit one record at '+site+'/connect\nrecommend documents "Excel" (downloads public rankings, query stays local)')
  }catch{console.error('Check arguments and local folder. No observation was sent.');process.exitCode=1}
 }

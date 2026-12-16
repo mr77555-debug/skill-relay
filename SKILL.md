@@ -49,4 +49,6 @@ Only when asked to inspect a specified skills folder, run node scripts/connect.m
 
 ## Local skill audit
 
+When asked to check a workflow against a specific local skills folder, run `node scripts/connect.mjs check-plan "<skills-directory>" "generic task"` (use --en after the folder for English). Never guess a folder. Separate matching names, core checks and optional checks. A file name cannot confirm identity or usability. Keep unknowns explicit. Do not transmit this inventory, infer use or install anything.
+
 Only on request, use the user-selected skills directory with `node scripts/connect.mjs inventory "<skills-directory>" | node scripts/audit.mjs` or pipe user-confirmed measurements into the audit command. Never inspect chat logs or infer zero usage from missing data. Ask about required skills and dependencies before suggesting changes. Explain overlaps as hints and conflicts as declarations. Do not disable or upload anything. The optional web audit runs locally at https://skill-relay-online-v03.kisikisi89.chatgpt.site/audit.

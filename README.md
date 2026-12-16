@@ -29,6 +29,10 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 **상세페이지가 이미 있다면** [웹](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) 또는 v0.5.6에서 `쇼핑몰 시작 디자인 제외`를 입력하세요. 상품 관리표와 구매 흐름 검사만 남습니다. v0.5.5 ZIP에서는 `쇼핑몰 시작 상세페이지 제외`를 사용하세요.
 
+**Already have some skills?** [Check one workflow locally](AUDIT.md) on GitHub main, or mark available skills in the web planner. The v0.5.6 ZIP supports the separate inventory command.
+
+이미 쓰고 있는 스킬이 있다면 웹에서 **이미 사용 가능한 스킬 확인**을 펼치세요. GitHub main에서는 [업무별 확인 명령](AUDIT.md)으로 지정한 폴더와 대조할 수 있습니다.
+
 ## Compare workflows · 업무별 구성 비교
 
 **Continue a task · 이어서 하기** (web and GitHub main)
