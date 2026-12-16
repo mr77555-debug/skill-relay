@@ -29,6 +29,32 @@ node scripts/plan.mjs "쇼핑몰 시작"
 
 **상세페이지가 이미 있다면** [웹](https://skill-relay-online-v03.kisikisi89.chatgpt.site/) 또는 GitHub main에서 `쇼핑몰 시작 디자인 제외`를 입력하세요. 상품 관리표와 구매 흐름 검사만 남습니다. v0.5.5 ZIP에서는 `쇼핑몰 시작 상세페이지 제외`를 사용하세요.
 
+## Compare workflows · 업무별 구성 비교
+
+Open a full example or edit a shorter plan in your browser. No installation required.
+전체 예시와 일부 단계를 뺀 구성을 비교하세요. 웹에서 필요한 단계만 남긴 뒤 실행 요청을 복사할 수 있습니다.
+
+| English | 한국어 |
+| --- | --- |
+| [Launch an online store](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) · [Skip design](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=store:xlsx,webapp-testing) | [쇼핑몰 시작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store) · [디자인 제외](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=store:xlsx,webapp-testing) |
+| [Manage inventory](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/inventory) · [Skip PDFs](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=inventory:xlsx,docx~) | [재고 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/inventory) · [PDF 제외](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=inventory:xlsx,docx~) |
+| [Launch a website](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/site) · [Skip browser automation](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=site:frontend-design,webapp-testing) | [웹 서비스 출시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/site) · [브라우저 자동화 제외](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=site:frontend-design,webapp-testing) |
+| [Prepare a pitch](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/pitch) · [Skip slides](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=pitch:xlsx,docx) | [사업 계획과 투자 발표](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/pitch) · [발표 자료 제외](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=pitch:xlsx,docx) |
+| [Analyze data](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/report) · [Data and slides only](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=report:xlsx,pptx) | [분석 보고서](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report) · [데이터 분석과 발표만](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=report:xlsx,pptx) |
+| [Plan a meeting](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/meeting) · [No recording](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=meeting:notion-meeting-intelligence,docx) | [회의 운영](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/meeting) · [녹음 전사 제외](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=meeting:notion-meeting-intelligence,docx) |
+| [Build agent tools](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/agent) · [Skill only](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en#plan1=agent:skill-creator) | [에이전트 도구 제작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/agent) · [스킬 제작만](https://skill-relay-online-v03.kisikisi89.chatgpt.site/?lang=ko#plan1=agent:skill-creator) |
+
+**Create a review link locally · 검토 링크 만들기** (GitHub main)
+
+```sh
+node scripts/plan.mjs --en --link "meeting workflow without transcription"
+node scripts/plan.mjs --link "회의 운영 녹음 전사 없이"
+```
+
+The command prints a review URL without contacting the website. Anyone with the link can see the goal and steps. It leaves out your wording and optional reading. Check the link before sharing. ZIP v0.5.5 users can create links in the web planner.
+
+링크는 기기에서 생성되며 자동으로 열리거나 전송되지 않습니다. 링크를 받은 사람에게 업무와 스킬 구성이 보입니다. 입력 문장과 참고 자료는 포함되지 않습니다. v0.5.5 ZIP 사용자는 웹에서 링크를 만들 수 있습니다.
+
 <details>
 <summary>Other versions and checksums · 버전별 안내와 검증값</summary>
 
@@ -102,16 +128,6 @@ The web app and GitHub main can suggest optional reading when at least five dist
 The web app and v0.5.3 CLI use `pairOptions.account` and `pairOptions.chat` to find the highest-ranked eligible pair after exclusions. Each list uses its own five-source threshold. Empty lists indicate insufficient evidence. A null source indicates unavailable data. The v0.5.2 ZIP still reads only the top pair per source.
 
 The response keeps the local plan. Account evidence requires five accounts in a relevant task category. Chat evidence requires five distinct sharing keys and carries no task or success claim. Neither can restore an excluded skill. Use `node scripts/plan.mjs` for fully offline planning.
-
-| English | 한국어 |
-| --- | --- |
-| [Launch an online store](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) | [쇼핑몰 시작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store) |
-| [Manage inventory](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/inventory) | [재고 관리](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/inventory) |
-| [Launch a website](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/site) | [웹 서비스 출시](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/site) |
-| [Prepare a pitch](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/pitch) | [사업 계획과 투자 발표](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/pitch) |
-| [Analyze data](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/report) | [분석 보고서](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report) |
-| [Plan a meeting](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/meeting) | [회의 운영](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/meeting) |
-| [Build agent tools](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/agent) | [에이전트 도구 제작](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/agent) |
 
 Describe the outcome in the current conversation and ask Skill Relay for a package. The agent can use the relevant task terms locally, or you can paste selected task descriptions in the [web planner](https://skill-relay-online-v03.kisikisi89.chatgpt.site/). Review the steps, remove optional skills and copy the plan. No chat upload is required.
 
