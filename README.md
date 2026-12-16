@@ -68,7 +68,9 @@ node scripts/connect.mjs package --en "start an online store"
 node scripts/connect.mjs package "재고 관리 PDF 없이"
 ```
 
-웹 계정 5개 이상이 해당 업무에서 함께 사용한 조합을 우선합니다. 이 근거가 없으면 서로 다른 공유 키 5개 이상에서 함께 사용한 조합을 따로 표시합니다. 공유 키는 사용자 수를 뜻하지 않으며 원래 업무나 성공 여부는 알 수 없습니다. 두 경우 모두 선택한 단계에 포함되는 스킬만 비교합니다. 자료가 부족하거나 연결이 끊기면 기존 로컬 계획을 유지합니다.
+웹과 main 브랜치에서는 1위 조합에 제외한 스킬이 있으면 남은 단계에서 다음 조합을 찾습니다. 웹 계정 5개 이상이 해당 업무에서 함께 사용한 조합을 우선합니다. 이 근거가 없으면 서로 다른 공유 키 5개 이상에서 함께 사용한 조합을 따로 표시합니다. 공유 키는 사용자 수를 뜻하지 않으며 원래 업무나 성공 여부는 알 수 없습니다. 자료가 부족하거나 연결이 끊기면 기존 로컬 계획을 유지합니다.
+
+The web app and main-branch CLI use `pairOptions.account` and `pairOptions.chat` to find the highest-ranked eligible pair after exclusions. Each list uses its own five-source threshold. Empty lists indicate insufficient evidence. A null source indicates unavailable data. The v0.5.2 ZIP still reads only the top pair per source.
 
 The response keeps the local plan. Account evidence requires five accounts in a relevant task category. Chat evidence requires five distinct sharing keys and carries no task or success claim. Neither can restore an excluded skill. Use `node scripts/plan.mjs` for fully offline planning.
 

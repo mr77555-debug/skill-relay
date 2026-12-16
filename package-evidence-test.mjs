@@ -25,6 +25,18 @@ for(const bad of [{score:3},{skills:['pdf','pdf']},{skills:['xlsx','remote']},{t
  assert.equal((await run({...data,chatPairs:{inventory:{...row,...bad}}})).pair,null)
 }
 const local=await suggestPackage('재고 관리',false,async()=>{throw Error()})
+const pdf={...row,task:'documents',score:0.8}
+const alternatives={...data,community:{inventory:pdf},pairOptions:{
+ account:{inventory:[doc,pdf]},chat:{inventory:[row,{...doc,task:'other'}]}
+}}
+assert.deepEqual((await run(alternatives)).pair.skills,['xlsx','pdf'])
+const second=await run(alternatives,'재고 관리 PDF 제외')
+assert.equal(second.mode,'account')
+assert.deepEqual(second.pair.skills,['xlsx','docx'])
+alternatives.pairOptions.account.inventory=[]
+assert.equal((await run(alternatives,'재고 관리 PDF 제외')).mode,'chat')
+alternatives.pairOptions.chat.inventory=[]
+assert.equal((await run(alternatives)).mode,'local')
 assert.equal(local.mode,'local')
 assert.deepEqual(local.plan,(await run()).plan)
 console.log('Package matching, exclusions, scoped evidence and fallback passed')

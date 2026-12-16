@@ -52,13 +52,18 @@ export async function suggestPackage(query,en=false,request=fetch){
   if(d.version!==1||d.threshold!==5)return fallback
   for(const mode of ['account','chat']){
    const chat=mode==='chat'
-   const row=(chat?d.chatPairs:d.community)?.[plan.id]
-   if(!row||(chat?d.chatThreshold!==5||row.task!=='other':!categories[plan.id].includes(row.task)))continue
-   const {skills,score}=row
-   if(!Array.isArray(skills)||skills.length!==2||new Set(skills).size!==2||
-    !skills.every(n=>allowed.includes(n))||!Number.isFinite(score)||score<0||score>1)continue
-   return {plan,mode,pair:{skills:allowed.filter(n=>skills.includes(n)),score,threshold:5,
-    unit:chat?'sharing keys':'accounts',task:chat?null:row.task}}
+   const options=d.pairOptions?.[mode]?.[plan.id]
+   const rows=Array.isArray(options)?options:[(chat?d.chatPairs:d.community)?.[plan.id]]
+   let best=null
+   for(const row of rows){
+    if(!row||(chat?d.chatThreshold!==5||row.task!=='other':!categories[plan.id].includes(row.task)))continue
+    const {skills,score}=row
+    if(!Array.isArray(skills)||skills.length!==2||new Set(skills).size!==2||
+     !skills.every(n=>allowed.includes(n))||!Number.isFinite(score)||score<0||score>1)continue
+    if(!best||score>best.score)best={skills:allowed.filter(n=>skills.includes(n)),score,threshold:5,
+     unit:chat?'sharing keys':'accounts',task:chat?null:row.task}
+   }
+   if(best)return {plan,mode,pair:best}
   }
  }catch{}
  return fallback
