@@ -1,10 +1,19 @@
 # Skill Relay
 
-**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.4.0](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.0&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
+**[Try in your browser · 설치 없이 체험](https://skill-relay-online-v03.kisikisi89.chatgpt.site/)**　·　**[Download ZIP · v0.4.1](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.1&src=readme)**　·　[Install for an agent · 에이전트 설치](#agent-setup)　·　[한국어 안내](#한국어-안내)
 
-**0.4.0** · [Skill combinations and consent · 조합 추천과 동의](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect) · [CLI guide · 설치본 연동](CONNECT.md) · [Verify ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.0&verify=1)
+**0.4.1** · [Skill combinations and consent · 조합 추천과 동의](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect) · [CLI guide · 설치본 연동](CONNECT.md) · [Verify ZIP](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/download?version=0.4.1&verify=1)
 
-SHA-256 `ccbf5d51d84050f8e522c813c881b6419c3b6590312d88802bf975543f7eab91`
+SHA-256 `0fa102e63233289b59801360a5b2cbce20e77afb17427c96b760d4b9aacc0be8`
+
+## Goal packages · 목표를 스킬 조합으로
+
+Describe the outcome in the current conversation and ask Skill Relay for a package. The agent can use the relevant task terms locally, or you can paste selected task descriptions in the [web planner](https://skill-relay-online-v03.kisikisi89.chatgpt.site/). Review the steps, remove optional skills and copy the plan. No chat upload is required.
+
+    node scripts/plan.mjs "재고 관리"
+    node scripts/plan.mjs --en "interview recording and PowerPoint"
+
+재고 관리는 엑셀 수불표를 중심으로 필요한 경우에만 거래명세서와 발주서를 추가합니다. 쇼핑몰 창업, 웹 서비스, 회의, 보고서 등 다른 목표에도 사용할 수 있습니다. [패키지 템플릿 API](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/packages)
 
 Skill discovery for Codex, Claude Code and GitHub Copilot. Describe a task in English or Korean to compare up to three candidates from 12 GitHub skills. See why each matched and inspect its source at a pinned commit.
 

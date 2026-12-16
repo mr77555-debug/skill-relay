@@ -17,7 +17,7 @@ export function preview(root, agent) {
   if (scripts && (!scripts.isDirectory() || scripts.isSymbolicLink()))
     throw Error('Review linked or conflicting scripts directory.')
   const files=['SKILL.md','LICENSE','scripts/relay.mjs','scripts/verify.mjs',
-    'scripts/catalog.json','scripts/online.mjs','scripts/sources.lock.json']
+    'scripts/catalog.json','scripts/online.mjs','scripts/sources.lock.json','scripts/connect.mjs','scripts/packages.mjs','scripts/plan.mjs']
   const missing=files.filter(file=>!lstatSync(join(dir,file),{throwIfNoEntry:false})?.isFile())
   const status=missing.length?'incomplete or linked files, review before repair':'expected files present, contents not verified'
   return {agent,target:dir,status:status+' · do not overwrite',missing}
