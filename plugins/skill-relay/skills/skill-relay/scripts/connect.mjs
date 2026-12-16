@@ -1,6 +1,7 @@
 import {catalog} from './verify.mjs'
 import {site} from './online.mjs'
 import {match} from './relay.mjs'
+import {evidenceScope} from './packages.mjs'
 import {recommendPlan} from './plan.mjs'
 import {allowExtras,eligibleReferences,references} from './manual-references.mjs'
 import {lstatSync} from 'node:fs'
@@ -56,15 +57,11 @@ export async function suggest(task,query,request=fetch){
  }catch{}
  return {mode:'local',local}
 }
-const categories={
- inventory:['documents','automation'],store:['design','development','automation','documents'],
- site:['design','development','automation'],pitch:['documents'],report:['documents'],
- meeting:['meetings'],agent:['development','automation']
-}
 export async function suggestPackage(query,en=false,request=fetch){
  const plan=recommendPlan(query,en)
  const fallback={plan,mode:'local',pair:null}
- if(plan.unsupported||plan.items.length<2||!Object.hasOwn(categories,plan.id))return fallback
+ const scope=evidenceScope(plan.id)
+ if(plan.unsupported||plan.items.length<2||!scope)return fallback
  const allowed=plan.items.map(x=>x.name)
  try{
   const r=await request(site+'/api/packages',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000)})
@@ -78,11 +75,11 @@ export async function suggestPackage(query,en=false,request=fetch){
   const extra=optionalReferences.length?{optionalReferences}:{}
   for(const mode of ['account','chat']){
    const chat=mode==='chat'
-   const options=d.pairOptions?.[mode]?.[plan.id]
+   const options=d.pairOptions?.[mode]?.[scope.key]
    const rows=Array.isArray(options)?options:[(chat?d.chatPairs:d.community)?.[plan.id]]
    let best=null
    for(const row of rows){
-    if(!row||(chat?d.chatThreshold!==5||row.task!=='other':!categories[plan.id].includes(row.task)))continue
+    if(!row||(chat?d.chatThreshold!==5||row.task!=='other':!scope.accepts(row.task,row.skills)))continue
     const {skills,score}=row
     if(!Array.isArray(skills)||skills.length!==2||new Set(skills).size!==2||
      !skills.every(n=>allowed.includes(n))||!Number.isFinite(score)||score<0||score>1)continue

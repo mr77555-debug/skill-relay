@@ -125,6 +125,32 @@ export function constraints(scope,record=(_id,_phrase)=>{}){
  return {excluded,q:query.trim(),ambiguousList}
 }
 
+const groups={
+ inventory:['documents','automation'],
+ store:['design','development','automation','documents'],
+ site:['design','development','automation'],
+ pitch:['documents'],
+ report:['documents'],
+ meeting:['meetings'],
+ agent:['development','automation']
+}
+
+// A combined plan is a template, not an observed user goal. An account
+// category must cover both skills in their remaining workflow roles.
+export function evidenceScope(id){
+ if(typeof id!=='string')return null
+ if(Object.hasOwn(groups,id))return {key:id,tasks:groups[id],accepts:(task,_names)=>groups[id].includes(task)}
+ const match=/^(joint-([a-z]+)-([a-z]+))(?:-([a-f]{1,3}))?$/.exec(id)
+ if(!match||match[2]===match[3])return null
+ const parts=match.slice(2,4).map(k=>goals.find(g=>g[0]===k))
+ if(!parts[0]||!parts[1])return null
+ const tasks=[...new Set(parts.flatMap(p=>groups[p[0]]))]
+ const skip=match[4]||''
+ const accepts=(task,names)=>Array.isArray(names)&&names.every(name=>parts.some((p,n)=>
+  groups[p[0]].includes(task)&&p[4].some((key,i)=>roles[key][0]===name&&!skip.includes('abcdef'[3*n+i]))))
+ return {key:match[1],tasks,accepts}
+}
+
 // Compose exactly two named workflows. The link carries only known workflow IDs.
 export function resolveWorkflow(id,list,en=false){
  if(typeof id!=="string")return null

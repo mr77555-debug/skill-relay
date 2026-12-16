@@ -60,3 +60,20 @@ for(const patch of [{name:'unknown'},{task:'research'},{revision:'main'},{sha256
 assert.equal((await run({...payload,referenceThreshold:1})).optionalReferences,undefined)
 assert.equal((await run({...payload,referenceThreshold:undefined})).optionalReferences,undefined)
 console.log('Package matching, exclusions, scoped evidence and fallback passed')
+
+const jointId='joint-store-inventory'
+const combinedQuery='쇼핑몰 시작과 재고 관리'
+const combinedData={version:1,threshold:5,chatThreshold:5,pairOptions:{account:{[jointId]:[
+ {skills:['pdf','frontend-design'],task:'design',score:1},
+ {skills:['frontend-design','xlsx'],task:'design',score:0.9},
+ {skills:['pdf','frontend-design'],task:'automation',score:0.8}
+]},chat:{[jointId]:[row]}}}
+assert.deepEqual((await run(combinedData,combinedQuery)).pair.skills,['xlsx','frontend-design'])
+const partial=await run(combinedData,combinedQuery+' 상품 관리표는 이미 만들었어')
+assert.equal(partial.pair.task,'automation')
+assert.deepEqual(partial.pair.skills,['frontend-design','pdf'])
+assert.equal((await run(combinedData,combinedQuery+' 디자인 제외')).mode,'chat')
+assert.equal((await run(combinedData,combinedQuery+' 디자인과 PDF 제외')).mode,'local')
+assert.equal((await run(data,combinedQuery)).mode,'local')
+assert.equal((await suggestPackage(combinedQuery,false,async()=>{throw Error()})).mode,'local')
+console.log('Combined plans use only eligible pairs and keep user text offline')

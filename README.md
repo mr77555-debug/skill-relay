@@ -225,6 +225,35 @@ The browser demo includes related matches by default. Use `--broad` for the same
 
 웹 체험은 연관 후보를 기본으로 포함합니다. 검색 문장은 기기에 남고 ZIP 요청은 시간대와 링크 종류별로 집계하며, 미분류 요청은 ZIP 버전별로도 구분합니다. 스킬 설치와 평가 제출은 사용자가 선택합니다.
 
+## Combined workflow API · 복합 업무 추천 API
+
+Fetch [all workflow templates](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/packages) once. Choose the two goals locally. The same request works for every combination, so the agent can keep the conversation and selected goals on the device.
+
+```js
+const site = "https://skill-relay-online-v03.kisikisi89.chatgpt.site"
+const response = await fetch(site + "/api/packages", {
+  credentials: "omit", redirect: "error", signal: AbortSignal.timeout(5000)
+})
+if (!response.ok) throw Error("Package service unavailable")
+const data = await response.json()
+const key = "joint-store-inventory"
+const plan = data.combined[key]
+console.log(plan.steps, site + "/en" + plan.fragment)
+```
+
+- `ko` and `en` contain instructions and source links for seven workflows. Look up the IDs in `plan.goals` and keep each matching instruction for a shared skill.
+- `combined` covers 42 ordered pairs. Each entry lists unique steps, optional flags and a review link fragment. A template does not establish that anyone used it.
+- `pairOptions.account[key]` and `pairOptions.chat[key]` contain eligible pairs reported by at least five distinct accounts or sharing keys respectively. Account evidence includes a task category. Chat evidence has no task context. Empty arrays mean no eligible signals. A null source means data is unavailable. Check that both skills remain in the user's plan before suggesting a pair.
+
+두 업무를 입력할 때 대화 원문이나 업무명을 서버로 보내지 마세요. 전체 목록을 한 번 조회한 후 기기에서 두 업무를 선택하세요. 42개는 일곱 가지 기본 업무를 순서에 따라 두 개씩 묶은 구성입니다. 사용 통계는 개별 스킬 두 개에만 해당하며, 전체 구성을 사용한 사람 수는 알 수 없습니다.
+
+GitHub main supports the optional online comparison below. The v0.5.8 ZIP supports local combined plans. 온라인 조합 비교는 GitHub main에서 실행하세요. v0.5.8 ZIP에서는 두 업무를 기기에서 조합할 수 있습니다.
+
+```sh
+node scripts/connect.mjs package "쇼핑몰 시작과 재고 관리"
+node scripts/connect.mjs package --en "sales report and meeting workflow"
+```
+
 ## Catalog API
 
 [Read the public JSON catalog](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/catalog) without signing in. Fetch the list once and filter on your device. No prompt or API key is required. Use the offline CLI for task matching, related terms and setup checks.
