@@ -70,6 +70,8 @@ for (const s of skills.filter(s => s.keywords.includes("pdf"))) {
 
 ## Agent setup
 
+[Codex](#codex-plugin) · [Claude Code](#claude-code-plugin) · [GitHub Copilot CLI](#github-copilot-cli-plugin) · [Skills CLI](#skills-cli)
+
 Choose one installation method to avoid duplicate skills. 중복 설치를 피하려면 아래 방법 중 하나만 선택하세요.
 
 ### Codex plugin
@@ -111,6 +113,29 @@ Start a new Claude Code session in that project and try `/skill-relay:skill-rela
 claude plugin uninstall skill-relay@skill-relay-tools --scope local
 claude plugin marketplace remove skill-relay-tools --scope local
 ```
+
+### GitHub Copilot CLI plugin
+
+GitHub Copilot CLI can read this repository’s [marketplace manifest](.claude-plugin/marketplace.json). Review the [plugin](.claude-plugin/plugin.json) and [skill](SKILL.md) before installing. The first command registers the marketplace with Copilot CLI. The second previews its contents. Only the last command installs the plugin. Node.js 20+ is required for local search.
+
+GitHub Copilot CLI에서 첫 명령으로 저장소를 등록하고 두 번째 명령으로 스킬을 확인하세요. 설치를 원할 때만 마지막 명령을 실행하세요. 프로젝트에 직접 복사하는 방식은 아래 수동 설치 안내를 참고하세요.
+
+```sh
+copilot plugin marketplace add mr77555-debug/skill-relay
+copilot plugin marketplace browse skill-relay-tools
+copilot plugin install skill-relay@skill-relay-tools
+```
+
+Check with `copilot skill list` and look for `skill-relay`. 목록에 표시되면 새 세션에서 “Skill Relay로 회의 안건 작성에 맞는 스킬을 찾아줘”라고 요청하세요.
+
+**Remove · 제거**
+
+```sh
+copilot plugin uninstall skill-relay@skill-relay-tools
+copilot plugin marketplace remove skill-relay-tools
+```
+
+[Copilot CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)
 
 ### Skills CLI
 
